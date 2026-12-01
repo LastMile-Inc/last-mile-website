@@ -1,5 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ProductViewFigure } from "@/app/components/makeover/ProductViews";
 import { SEO } from "@/app/components/SEO";
+import { incidentViews } from "@/app/content/transformerIncident";
 import { trackEvent } from "@/app/lib/analytics";
 import {
   createBreadcrumbSchema,
@@ -203,19 +205,27 @@ export function InfinitFlowPage() {
         aria-labelledby="flow-routing-title"
       >
         <div className="wrap">
-          <div className="flow-section-header flow-section-header--wide">
-            <p className="eyebrow">
-              <span className="little-line" />
-              COORDINATED RESPONSE ROUTING
-            </p>
-            <h2 id="flow-routing-title">
-              You got workflows?  We do workflows.
-            </h2>
-            <p className="flow-section-lead">
-              When an issue crosses operations, maintenance, and service
-              providers, responsibility can become unclear. Infinit-Flow keeps
-              the owner, approvals, work, and next step connected.
-            </p>
+          <div className="flow-routing-intro">
+            <div className="flow-section-header flow-section-header--wide">
+              <p className="eyebrow">
+                <span className="little-line" />
+                COORDINATED RESPONSE ROUTING
+              </p>
+              <h2 id="flow-routing-title">
+                You got workflows?  We do workflows.
+              </h2>
+              <p className="flow-section-lead">
+                When an issue crosses operations, maintenance, and service
+                providers, responsibility can become unclear. Infinit-Flow keeps
+                the owner, approvals, work, and next step connected.
+              </p>
+            </div>
+
+            <ProductViewFigure
+              view={incidentViews.workflowRules}
+              caption="The power distribution workflow connects T2’s readings to the rules that open a ticket and notify the on-call operator."
+              sizes="(max-width: 640px) calc(100vw - 34px), 520px"
+            />
           </div>
 
           <figure

@@ -2,8 +2,8 @@
 content_id: PAGE-FLOW-001
 status: approved
 owner: Infinit-Flow Product Marketing
-last_reviewed: 2026-10-16
-claim_maturity: [designed, reference_architecture]
+last_reviewed: 2026-12-01
+claim_maturity: [designed, demonstrated, reference_architecture]
 depends_on: [PROD-FLOW-001, CLAIMS-REGISTRY-001]
 used_by: [/infinit-flow]
 ---
@@ -37,6 +37,14 @@ Directly below the hero introduction, render `Industrial Data Flow Network.png` 
 - Central branching area: `Response rules and approvals`
 - Destination area: `People and connected systems`
 - Right return junction: `Progress and return evidence`
+
+**Product view beside the introduction (2026-12-01):** beside this section’s heading and paragraph (`You got workflows?  We do workflows.`), show the power distribution workflow crop from `website-lc2-infinite-flow.png` (LC2; the Transformer T1 and T2 asset steps with the hot-spot and top-oil rule steps), delivered as `/images/product-views/transformer-workflow-rules-{480,640,803}.{avif,webp}` with a `.jpg` fallback through the shared `ProductViewFigure` component.
+
+**Product view caption:** The power distribution workflow connects T2’s readings to the rules that open a ticket and notify the on-call operator.
+
+**Audience line:** Product screenshot · Example operating data.
+
+The crop shows example operating data from the Transformer T2 example (`CLM-CTRL-005`). It excludes the step that names a third-party ticket system. The full incident is told only on `/how-it-works#transformer-incident`. The routing illustration and its four columns stay below as the architectural explanation.
 
 Preserve the three destination scenes and the right-hand return junction. Do not label the junction `Verified recovery`—returned updates and completed work do not automatically establish recovery. Do not imply that the illustration documents support for every enterprise integration.
 

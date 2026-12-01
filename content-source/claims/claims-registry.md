@@ -2,7 +2,7 @@
 content_id: CLAIMS-REGISTRY-001
 status: approved
 owner: Product and Content Governance
-last_reviewed: 2026-11-22
+last_reviewed: 2026-12-01
 claim_maturity: [implemented, demonstrated, designed, reference_architecture, customer_specific, perspective, do_not_publish]
 depends_on: [GOV-CLAIMS-001]
 used_by: [all]
@@ -100,6 +100,14 @@ Product screenshots were supplied on 2026-11-22 for the review site. They show e
 |---|---|---|---|---|
 | CLM-CTRL-004 | Product views bring site status, equipment information, operating conditions, and the right contacts into one connected view, from the wider operation to the individual asset. | Demonstrated | Supplied product screenshots with example operating data, 2026-11-22 (`Ops.png`, `hud.png`, `Asset_detail.png`, corrected `Asset_Trend.png`) | Customer traction or deployments; example values as statistics or benchmarks; a functioning application on the page; completed work, approvals, or verified recovery; separate products for the globe and map presentations |
 | CLM-SERVICE-007 | The Last Mile Cloud Operations team can review site connectivity, incoming data, and operational issues in one place, with site details and named contacts. | Demonstrated | Supplied Cloud Operations team screenshots with example operating data, 2026-11-22 (`cloud_OPS_hud.png`, `cloud_OPS_global.png`) | A view available to every customer role; guaranteed response time; all-hours coverage; unrestricted access to customer systems; automatic equipment control |
+
+## Transformer incident walkthrough — December 2026
+
+Seven product captures (LC1 to LC7) were supplied on 2026-12-01 for the review site. They follow one example incident with example operating data: a cooling failure on Transformer T2 at a Wichita substation while Transformer T1 is out for planned maintenance. Only crops cut on the interface's own panel edges are published; the full captures stay outside `public/` because, outside those panels, they name a third-party ticket system and spell the product names differently from the public website. Explanatory text is HTML outside the images. Nothing is redrawn and no displayed value is changed.
+
+| Claim ID | Approved language | Maturity | Scope/evidence | Prohibited inference |
+|---|---|---|---|---|
+| CLM-CTRL-005 | Product screens follow one example transformer incident from the first thermal warning to a verified repair: the workflow rules that fired, the ticket and its on-call owner, a crew recommendation with its stated reasons, and the checks that passed before the operator closed the ticket. | Demonstrated | Seven supplied product captures with example operating data, 2026-12-01 (`website-lc1-operations-overview` through `website-lc7-validated-fix`), published as panel crops | A customer result, testimonial, or field performance; an outage prevented or any quantified saving; a loss of power to customers (T2 kept carrying load, and the 18,400 customers are those served by feeders F1–F4); the 91% score as anything other than the confidence shown for this crew recommendation; the 128.5 °C projection as an observed temperature (the observed peak is 127.7 °C); T2 back to normal when the ticket closed (it stayed amber while T1 was out); a functioning application on the page; support for a named third-party ticket system |
 
 ## Explicit do-not-publish claims
 

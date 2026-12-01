@@ -2,7 +2,10 @@ import { useState, useRef, type KeyboardEvent } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ProductViewFigure } from "@/app/components/makeover/ProductViews";
 import { SEO } from "@/app/components/SEO";
-import { productViews } from "@/app/content/productViews";
+import {
+  incidentViews,
+  incidentWalkthroughPath,
+} from "@/app/content/transformerIncident";
 import { trackEvent } from "@/app/lib/analytics";
 import {
   createBreadcrumbSchema,
@@ -212,8 +215,9 @@ export function InfinitControlPage() {
         </div>
 
         <ProductViewFigure
-          view={productViews.assetDetail}
+          view={incidentViews.decisionQueue}
           className="control-hero-shot"
+          sizes="(max-width: 640px) calc(100vw - 34px), (max-width: 1080px) calc(100vw - 74px), 680px"
           priority
         />
       </section>
@@ -290,36 +294,10 @@ export function InfinitControlPage() {
         </div>
       </section>
 
-      {/* C. Shared oversight: operations overview, map view */}
-      <section
-        className="control-section"
-        aria-labelledby="control-oversight-title"
-      >
-        <div className="wrap">
-          <div className="control-section-header control-section-header--wide">
-            <p className="eyebrow">
-              <span className="little-line" />
-              SHARED OPERATIONAL OVERSIGHT
-            </p>
-            <h2 id="control-oversight-title">
-              Keep the wider operation in view.
-            </h2>
-            <p className="control-section-lead">
-              See site status across your operation, then bring the selected
-              site’s information and contacts into view. Give your team a
-              shared starting point for understanding where attention is
-              needed.
-            </p>
-          </div>
-
-          <ProductViewFigure view={productViews.operationsOverviewMap} />
-        </div>
-      </section>
-
-      {/* D. Work Status Versus Operating Result */}
+      {/* C. Work Status Versus Operating Result */}
       <section
         id="work-completion-vs-recovery"
-        className="control-section control-section--canvas"
+        className="control-section"
         aria-labelledby="control-milestone-title"
       >
         <div className="wrap">
@@ -335,6 +313,24 @@ export function InfinitControlPage() {
               Completed work is one milestone. Operating evidence determines
               whether recovery is established or further response is needed.
             </p>
+          </div>
+
+          <div className="control-recovery-evidence">
+            <ProductViewFigure
+              view={incidentViews.verifiedRepair}
+              sizes="(max-width: 640px) calc(100vw - 34px), (max-width: 1080px) calc(100vw - 74px), 830px"
+            />
+            <div className="control-recovery-note">
+              <p>
+                Transformer T2 after the fan bank B repair. Both temperatures
+                fell below their warning levels and stayed there for 30
+                minutes before the ticket was closed.
+              </p>
+              <a href={incidentWalkthroughPath} className="text-link">
+                Follow the transformer incident{" "}
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <div

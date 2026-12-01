@@ -4,11 +4,11 @@ import { ArrowUpRight, ArrowRight, Factory, Server, Snowflake } from "lucide-rea
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/app/components/ui/tabs";
 import { ProductViewFigure } from "@/app/components/makeover/ProductViews";
 import { ServiceTeaser } from "@/app/components/makeover/SiteShell";
-import { productViews } from "@/app/content/productViews";
+import { incidentViews, incidentWalkthroughPath } from "@/app/content/transformerIncident";
 import { trackEvent } from "@/app/lib/analytics";
 
 const demoUrl = "/demo";
-const productTourUrl = "/platform#product-tour";
+const decisionSizes = "(max-width: 640px) calc(100vw - 34px), (max-width: 1020px) calc(100vw - 74px), 600px";
 const industries = [
   { name: "Manufacturing", icon: Factory, title: "Keep the line moving.", text: "When a machine shows signs of trouble, help production and maintenance see the same information, agree on the next step, and keep each other informed.", challenge: "Equipment condition · Production uptime · Clear responsibilities" },
   { name: "Data centers", icon: Server, title: "Keep cooling problems from escalating.", text: "When temperatures rise or cooling equipment needs attention, help the team see what changed, organize the response, and check that temperatures return to the expected range.", challenge: "Cooling performance · Temperature checks · Clear responsibilities" },
@@ -57,25 +57,21 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="home-response wrap" aria-labelledby="product-title">
+      <section className="home-response home-decision wrap" aria-labelledby="product-title">
         <div className="home-response-header">
           <p className="eyebrow"><span className="little-line" /> INSIDE LAST MILE</p>
-          <h2 id="product-title">See the whole operation. Know where to look next.</h2>
-          <p className="home-response-lead">Bring site status, equipment information and the right contacts into one connected view. Start with the wider operation, then look more closely at the assets that need attention.</p>
-        </div>
-
-        <ProductViewFigure view={productViews.operationsOverview} />
-
-        <div className="home-response-links">
-          <a className="button" href={demoUrl} onClick={() => trackEvent("cta_demo_click", { placement: "home_product", destination: demoUrl })}>Request a demo <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <h2 id="product-title">See why Crew&nbsp;2 is the right call.</h2>
+          <p className="home-response-lead">A transformer is overheating while its backup is out for maintenance. Last Mile recommends Crew 2. They’re 18 minutes away, know the cooling equipment, and have fan-motor parts on the truck.</p>
           <a
-            href={productTourUrl}
+            href={incidentWalkthroughPath}
             className="text-link"
-            onClick={() => trackEvent("cta_explore_platform_click", { placement: "home_product", destination: productTourUrl })}
+            onClick={() => trackEvent("cta_explore_platform_click", { placement: "home_product", destination: incidentWalkthroughPath })}
           >
-            Explore the product views <ArrowRight size={17} aria-hidden="true" />
+            Follow the transformer incident <ArrowRight size={17} aria-hidden="true" />
           </a>
         </div>
+
+        <ProductViewFigure view={incidentViews.recommendedAction} sizes={decisionSizes} enlarge={false} />
       </section>
 
       <section className="industries-section" id="your-industry" aria-labelledby="industries-title">

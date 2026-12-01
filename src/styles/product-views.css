@@ -9,6 +9,9 @@ body.lm-makeover .lm-shot {
 
 body.lm-makeover .lm-shot-frame {
   width: 100%;
+  /* Crops narrower than their column set --lm-shot-max so they are not drawn larger than they read well. */
+  max-width: var(--lm-shot-max, none);
+  aspect-ratio: var(--lm-shot-aspect);
   overflow: hidden;
   border: 1px solid var(--lm-ink);
   border-radius: 10px;
@@ -259,14 +262,14 @@ body.lm-makeover .lm-shot-dialog-scroll picture {
 /* Fit: the full width on a desktop; on a phone the capture keeps a readable width and pans. */
 body.lm-makeover .lm-shot-dialog-scroll img {
   display: block;
-  width: max(100%, 1000px);
+  width: max(100%, min(1000px, var(--lm-shot-native, 2880px)));
   max-width: none;
   height: auto;
 }
 
 /* Zoomed: never wider than the capture's own pixels. */
 body.lm-makeover .lm-shot-dialog-scroll[data-zoomed="true"] img {
-  width: min(2880px, max(180%, 1800px));
+  width: min(var(--lm-shot-native, 2880px), max(180%, 1800px));
 }
 
 body.lm-makeover .lm-shot-dialog-hint {
@@ -287,6 +290,8 @@ body.lm-makeover .lm-shot-dialog-hint {
 @media (max-width: 640px) {
   body.lm-makeover .lm-shot-frame {
     border-radius: 7px;
+    /* A view with a phone crop takes that crop's proportion here. Matches phoneCrop in ProductViews.tsx. */
+    aspect-ratio: var(--lm-shot-aspect-phone, var(--lm-shot-aspect));
   }
 
   body.lm-makeover .lm-shot-meta {

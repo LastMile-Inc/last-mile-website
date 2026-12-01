@@ -12,10 +12,16 @@ function srcSet(image: ProductViewImage, extension: "avif" | "webp") {
   return image.widths.map((width) => `${image.basePath}-${width}.${extension} ${width}w`).join(", ");
 }
 
+/** Width at or below which a view's phone crop replaces the main image. Matches product-views.css. */
+const phoneCrop = "(max-width: 640px)";
+const phoneSizes = "calc(100vw - 34px)";
+
 function ViewPicture({ view, sizes, priority = false }: { view: ProductView; sizes: string; priority?: boolean }) {
-  const { image } = view;
+  const { image, mobileImage } = view;
   return (
     <picture>
+      {mobileImage && <source media={phoneCrop} type="image/avif" srcSet={srcSet(mobileImage, "avif")} sizes={phoneSizes} />}
+      {mobileImage && <source media={phoneCrop} type="image/webp" srcSet={srcSet(mobileImage, "webp")} sizes={phoneSizes} />}
       <source type="image/avif" srcSet={srcSet(image, "avif")} sizes={sizes} />
       <source type="image/webp" srcSet={srcSet(image, "webp")} sizes={sizes} />
       <img
@@ -54,7 +60,7 @@ function EnlargedView({ view }: { view: ProductView }) {
       </DialogTrigger>
       <DialogPortal>
         <DialogOverlay className="lm-shot-overlay" />
-        <DialogPrimitive.Content className="lm-shot-dialog" style={{ "--lm-shot-ratio": image.width / image.height } as CSSProperties}>
+        <DialogPrimitive.Content className="lm-shot-dialog" style={{ "--lm-shot-ratio": image.width / image.height, "--lm-shot-native": `${largestWidth}px` } as CSSProperties}>
           <div className="lm-shot-dialog-bar">
             <div className="lm-shot-dialog-heading">
               <DialogTitle className="lm-shot-dialog-title">{view.label}</DialogTitle>
@@ -91,26 +97,40 @@ type ProductViewFigureProps = {
   priority?: boolean;
   sizes?: string;
   className?: string;
+  /** Pass false where the page already states once that the screens use example data. */
+  showAudience?: boolean;
+  /** Pass false to leave out the Enlarge control. */
+  enlarge?: boolean;
 };
 
 /** One framed screenshot with its caption, audience line and an Enlarge control. */
-export function ProductViewFigure({ view, caption, priority = false, sizes = defaultSizes, className }: ProductViewFigureProps) {
+export function ProductViewFigure({ view, caption, priority = false, sizes = defaultSizes, className, showAudience = true, enlarge = true }: ProductViewFigureProps) {
   if (!view.published) return null;
   const captionText = caption === undefined ? view.caption : caption;
-  const { image } = view;
+  const { image, mobileImage } = view;
+  const hasCaptions = Boolean(captionText) || showAudience;
+  const style = {
+    "--lm-shot-aspect": `${image.width} / ${image.height}`,
+    "--lm-shot-aspect-phone": mobileImage ? `${mobileImage.width} / ${mobileImage.height}` : undefined,
+    "--lm-shot-max": view.maxDisplayWidth ? `${view.maxDisplayWidth}px` : undefined,
+  } as CSSProperties;
 
   return (
-    <figure className={["lm-shot", className].filter(Boolean).join(" ")} data-audience={view.audience}>
-      <div className="lm-shot-frame" style={{ aspectRatio: `${image.width} / ${image.height}` }}>
+    <figure className={["lm-shot", className].filter(Boolean).join(" ")} data-audience={view.audience} style={style}>
+      <div className="lm-shot-frame">
         <ViewPicture view={view} sizes={sizes} priority={priority} />
       </div>
-      <div className="lm-shot-meta">
-        <figcaption className="lm-shot-captions">
-          {captionText && <span className="lm-shot-caption">{captionText}</span>}
-          <span className="lm-shot-audience">{audienceCaptions[view.audience]}</span>
-        </figcaption>
-        <EnlargedView view={view} />
-      </div>
+      {(hasCaptions || enlarge) && (
+        <div className="lm-shot-meta">
+          {hasCaptions && (
+            <figcaption className="lm-shot-captions">
+              {captionText && <span className="lm-shot-caption">{captionText}</span>}
+              {showAudience && <span className="lm-shot-audience">{audienceCaptions[view.audience]}</span>}
+            </figcaption>
+          )}
+          {enlarge && <EnlargedView view={view} />}
+        </div>
+      )}
     </figure>
   );
 }
@@ -124,6 +144,7 @@ type ProductViewExplorerProps = {
   priority?: boolean;
   sizes?: string;
   className?: string;
+  showAudience?: boolean;
 };
 
 /**
@@ -131,7 +152,7 @@ type ProductViewExplorerProps = {
  * Selection is manual: arrow keys move focus between selectors, and Enter,
  * Space or a click chooses one. Nothing rotates on its own.
  */
-export function ProductViewExplorer({ views, label, groupLabel, priority = false, sizes, className }: ProductViewExplorerProps) {
+export function ProductViewExplorer({ views, label, groupLabel, priority = false, sizes, className, showAudience }: ProductViewExplorerProps) {
   const published = views.filter((view) => view.published);
   const [selectedId, setSelectedId] = useState(published[0]?.id);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -143,7 +164,19 @@ export function ProductViewExplorer({ views, label, groupLabel, priority = false
   const tabId = (view: ProductView) => `${baseId}-tab-${view.id}`;
   const panelId = `${baseId}-panel`;
 
+  const select = (view: ProductView) => {
+    if (view.id === active.id) return;
+    setSelectedId(view.id);
+    trackEvent("product_view_select", { view: view.id });
+  };
+
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (event.key === "Enter" || event.key === " ") {
+      // Handled here as well as by the button's own click so the choice does not depend on how the key press is delivered.
+      event.preventDefault();
+      select(published[index]);
+      return;
+    }
     let next: number | null = null;
     if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % published.length;
     else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + published.length) % published.length;
@@ -174,11 +207,7 @@ export function ProductViewExplorer({ views, label, groupLabel, priority = false
                 aria-controls={panelId}
                 tabIndex={selected ? 0 : -1}
                 onKeyDown={(event) => onKeyDown(event, index)}
-                onClick={() => {
-                  if (selected) return;
-                  setSelectedId(view.id);
-                  trackEvent("product_view_select", { view: view.id });
-                }}
+                onClick={() => select(view)}
               >
                 {view.label}
               </button>
@@ -207,7 +236,7 @@ export function ProductViewExplorer({ views, label, groupLabel, priority = false
             })}
           </div>
         )}
-        <ProductViewFigure key={active.id} view={active} caption={hasCopy ? null : undefined} priority={priority && active.id === published[0].id} sizes={sizes} />
+        <ProductViewFigure key={active.id} view={active} caption={hasCopy ? null : undefined} priority={priority && active.id === published[0].id} sizes={sizes} showAudience={showAudience} />
       </div>
     </div>
   );

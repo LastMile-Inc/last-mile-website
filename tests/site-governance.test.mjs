@@ -4,6 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { audienceCaptions, productViews, productViewSets } from "../src/app/content/productViews.ts";
+import { incidentChapters, incidentViews, incidentWalkthroughPath } from "../src/app/content/transformerIncident.ts";
 import { coolingReference, operatingScenarioList, operatingScenarios } from "../src/app/pages/platformReferenceData.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -86,9 +87,11 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.doesNotMatch(home, /robots="noindex,\s*nofollow"/);
   assert.doesNotMatch(home, /not a product screenshot|24\/7|response-time SLA/i);
   assert.match(home, /<ServiceTeaser/);
-  assert.match(home, /See the whole operation\. Know where to look next\./);
-  assert.match(home, /<ProductViewFigure view=\{productViews\.operationsOverview\}/);
-  assert.match(home, /href=\{productTourUrl\}/);
+  // The non-breaking space keeps "Crew 2" on one line.
+  assert.match(home, /See why Crew&nbsp;2 is the right call\./);
+  assert.match(home, /<ProductViewFigure view=\{incidentViews\.recommendedAction\}[^>]*enlarge=\{false\}/);
+  assert.match(home, /href=\{incidentWalkthroughPath\}/);
+  assert.doesNotMatch(home, /productViews\.operationsOverview|productTourUrl/);
   assert.doesNotMatch(home, /platform-overview-illustration/);
   for (const basename of ["platform-overview-illustration", "platform-infinit-signal", "platform-singularity", "platform-infinit-flow", "platform-infinit-control"]) {
     assert.ok(platform.includes(basename), `PlatformPage missing ${basename}`);
@@ -113,11 +116,13 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   for (const label of ["Operating context", "Rules and approvals", "People and systems", "Progress and evidence"]) {
     assert.ok(infinitFlow.includes(label), `InfinitFlowPage missing ${label}`);
   }
-  assert.match(infinitControl, /view=\{productViews\.assetDetail\}/);
-  assert.match(infinitControl, /view=\{productViews\.operationsOverviewMap\}/);
+  assert.match(infinitFlow, /view=\{incidentViews\.workflowRules\}/);
+  assert.match(infinitControl, /view=\{incidentViews\.decisionQueue\}/);
+  assert.match(infinitControl, /view=\{incidentViews\.verifiedRepair\}/);
+  assert.match(infinitControl, /href=\{incidentWalkthroughPath\}/);
+  assert.doesNotMatch(infinitControl, /productViews\.(?:assetDetail|operationsOverviewMap)/);
   assert.doesNotMatch(infinitControl, /field-command-v2|mission-control-v2|control room/i);
   assert.match(infinitControl, /Know what needs action\. See what changed\./);
-  assert.match(infinitControl, /Keep the wider operation in view\./);
   assert.match(infinitControl, /The work is complete but, is the operation recovered\?/);
   assert.match(infinitControl, /Completed work is one milestone\. Operating evidence determines\s+whether recovery is established or further response is needed\./);
   const useCasePage = read("src/app/pages/OperatingUseCasePage.tsx");
@@ -127,7 +132,7 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.match(useCasePage, /Keep compressed-air issues connected to the response\./);
   assert.match(useCasePage, /Carry refrigeration issues through to verified recovery\./);
   assert.match(useCasePage, /Keep lift-station response coordinated\./);
-  assert.equal(inventory.activeAssets.length, 19);
+  assert.equal(inventory.activeAssets.length, 25);
   assert.equal(inventory.reservedAssets.length, 6);
   assert.match(howItWorks, /accountable-operations-loop-v3\.png/);
   assert.match(howItWorks, /Keep evidence, decisions, coordinated work, and verification\s+connected throughout the response\./);
@@ -220,4 +225,61 @@ test("product screenshots: unpublished views ship nothing, team views stay cropp
   for (const page of ["HomePage", "PlatformPage", "InfinitControlPage", "OurServicePage"]) {
     assert.doesNotMatch(read(`src/app/pages/${page}.tsx`), /coming soon/i);
   }
+});
+
+test("transformer incident: all seven captures appear in the walkthrough as crops, with accurate and vendor-free text", () => {
+  const publicDir = path.join(root, "public");
+  const howItWorks = read("src/app/pages/HowItWorksPage.tsx");
+  const incidentContent = read("src/app/content/transformerIncident.ts");
+
+  // Four chapters: three with two selectable views, then the repair chart and its checks.
+  assert.deepEqual(incidentChapters.map((chapter) => chapter.views.map((view) => view.source)), [["LC1", "LC2"], ["LC4", "LC3"], ["LC6", "LC5"]]);
+  assert.match(howItWorks, /view=\{incidentViews\.verifiedRepair\}/);
+  assert.match(howItWorks, /view=\{incidentViews\.validationChecks\}/);
+  assert.equal(incidentViews.verifiedRepair.source, "LC7");
+  assert.equal(incidentViews.validationChecks.source, "LC7");
+  for (const chapter of incidentChapters) {
+    for (const view of chapter.views) assert.ok(view.caption, `${view.id} needs its walkthrough caption`);
+  }
+
+  // Every crop is smaller than a full capture and has every delivery file.
+  const images = Object.values(incidentViews).flatMap((view) => [view.image, view.mobileImage].filter(Boolean));
+  for (const view of Object.values(incidentViews)) {
+    assert.equal(view.audience, "customer");
+    assert.ok(view.published);
+    assert.ok(view.alt.length > 80, `${view.id} needs descriptive alt text`);
+  }
+  for (const image of images) {
+    assert.ok(image.width < 2880 && image.height < 1800, `${image.basePath} must be a crop, not a full capture`);
+    assert.equal(image.widths.at(-1), image.width);
+    for (const width of image.widths) {
+      for (const extension of ["avif", "webp"]) assert.ok(fs.existsSync(path.join(publicDir, `${image.basePath}-${width}.${extension}`)), `${image.basePath} missing ${width}.${extension}`);
+    }
+    assert.ok(fs.existsSync(path.join(publicDir, `${image.basePath}.jpg`)), `${image.basePath} missing fallback`);
+  }
+  // The full captures name a third-party ticket system outside the cropped panels, so they stay out of public/.
+  assert.ok(!fs.readdirSync(path.join(publicDir, "images", "product-views")).some((file) => /website-lc\d/i.test(file)));
+
+  // Anchor, heading, and the one place the example is introduced.
+  assert.equal(incidentWalkthroughPath, "/how-it-works#transformer-incident");
+  assert.match(howItWorks, /id="transformer-incident"/);
+  assert.match(howItWorks, /Follow a transformer incident from warning to verified repair\./);
+  assert.equal(howItWorks.match(/Product screens shown with example operating data\./g)?.length, 1);
+  assert.match(howItWorks, /\/use-cases\/data-center-cooling/);
+
+  // The closed ticket and the remaining equipment status are both stated in page text.
+  assert.match(howItWorks, /<dd>Closed<\/dd>/);
+  assert.match(howItWorks, /<dd>Amber<\/dd>/);
+  assert.match(howItWorks, /The cooling fault was resolved\. T2 remained amber because T1\s+was still out for maintenance and T2 was still carrying nearly\s+its full load\./);
+
+  // Editorial accuracy across every page that tells part of the story.
+  const pages = ["HomePage", "HowItWorksPage", "InfinitFlowPage", "InfinitControlPage"].map((page) => read(`src/app/pages/${page}.tsx`));
+  for (const text of [incidentContent, ...pages]) {
+    assert.doesNotMatch(text, /service\s*now/i, "third-party ticket-system branding must stay out of copy, captions, and alt text");
+    assert.doesNotMatch(text, /Infinite[- ](?:Flow|Control|Signal)/, "use the approved product names");
+    assert.doesNotMatch(text, /outage (?:was )?(?:prevented|avoided)|prevented an outage|lost power|blackout|saved \$|\bMST\b|\bCST\b/i);
+  }
+  assert.match(incidentContent, /18,400 customers served by feeders F1–F4/);
+  assert.doesNotMatch(incidentContent.replace(/18,400 customers served by feeders F1–F4/g, ""), /18,400/);
+  assert.match(howItWorks, /peaked\s+at 127\.7 °C\. The earlier projection if the fault continued was\s+128\.5 °C\./);
 });

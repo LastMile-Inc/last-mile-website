@@ -1,6 +1,27 @@
 # Latest handoff
 
-Updated: 2026-11-22
+Updated: 2026-12-01
+
+## Transformer incident walkthrough (2026-12-01)
+
+Branch `cursor/transformer-incident-walkthrough`, based on `main` after PR #22. Not merged. Nothing was deployed by this work. Review at `preview.lastmileinc.ai` (the existing tunnel to Vite on port 5173, serving this checkout).
+
+- **`/`**: `Inside Last Mile` is now two columns: `See why Crew 2 is the right call.`, the supplied paragraph, and the single link `Follow the transformer incident` -> `/how-it-works#transformer-incident` on the left; the LC6 Recommended Action panel at 600 CSS pixels on the right, with a tighter crop on phones. The operations overview figure, its caption, its Enlarge control, and the two earlier links are gone from Home. Hero, industries, service, and closing sections are unchanged.
+- **`/how-it-works`**: the cooling-pump walkthrough is replaced at the same position by `#transformer-incident` (`INSIDE THE PLATFORM` / `Follow a transformer incident from warning to verified repair.`): four chapters. Chapters 1 to 3 each show one image with two labeled selectors (LC1/LC2, LC4/LC3, LC6/LC5). Chapter 4 shows the LC7 Temperatures chart with the LC7 Validation Checks panel, the repair paragraph, a four-line outcome record, `Ticket INC0012107: Closed` and `Transformer T2: Amber`, and the closing sentence, all without opening anything. One `Explore cooling reference` link to `/use-cases/data-center-cooling` remains after the walkthrough. The page introduction, the Accountable Operations ring, and the closing demo call to action are unchanged. `Follow one issue` in the introduction now points to `#transformer-incident`; `#follow-the-response` still resolves.
+- **`/infinit-flow`**: the LC2 workflow crop sits beside the `You got workflows?  We do workflows.` introduction with the supplied caption. The routing illustration and its four columns are unchanged below it.
+- **`/infinit-control`**: the hero is two columns with the LC5 decision list (through the Ticket column) beside the opening copy, replacing the full-width asset detail figure. The `Keep the wider operation in view.` section and its map are removed. At `#work-completion-vs-recovery`, the LC7 chart sits between the introduction and the Cooling Loop B worked example, with one sentence and the link `Follow the transformer incident`.
+- **Unchanged**: `/platform` (product tour), `/industries`, `/singularity`, `/infinit-signal`, `/use-cases/data-center-cooling` and its other incoming links.
+- **Shared implementation**: `src/app/content/transformerIncident.ts` (crops, alt text, captions, chapter order), `src/styles/transformer-incident.css`, and three additions to `ProductViews.tsx` / `productViews.ts`: an optional phone crop per view (`mobileImage`, 640 pixels and below), an optional display-width cap (`maxDisplayWidth`), and `showAudience` / `enlarge` switches. Selectors now also choose on Enter and Space in their own key handler.
+- **Assets**: originals in `assets/originals/2026-12-transformer-incident/` (seven `2880×1800` PNGs; the request named `.webp`, but PNGs with the same base names were what was supplied). `python3 scripts/prepare-product-screenshots.py --incident` writes twelve crops to `public/images/product-views/transformer-*` in AVIF and WebP at several widths plus a JPEG fallback. Crop rectangles are listed in that script and in `content-source/image-inventory.json`. The full captures are not in `public/`.
+- **Removed from `public/`**: `operations-overview-map*` (`hud.png` is unpublished; the original is kept).
+- **Governance**: claim `CLM-CTRL-005` and release-gate entry `LM-WEB-INCIDENT-001` added; `route-claims.json` updated for `/`, `/how-it-works`, `/infinit-flow`, and `/infinit-control`; a new test checks the seven sources, the crops, the anchor, the closed-versus-amber text, and the editorial rules.
+- **Checks**: `npm run validate` passes (18 tests). In a browser at 1440×900 and 390×844: no horizontal overflow on `/` or `/how-it-works`; the Home link lands with the walkthrough heading in view below the header; each of the three selectors was operated by keyboard (arrow keys, Enter) or by tap and changed image, caption, and alt text together; all seven sources loaded in their assigned views; the chapter 4 chart, outcome record, and amber sentence are visible without interaction.
+- **Open points for review**:
+  1. The LC3 `Selected Ticket` panel itself reads `Infinite Flow · Power Distribution`. It is shown as captured. A recapture with the public name, or dropping that second view, would remove it.
+  2. On a phone the two chapter 4 panels are about 325 CSS pixels wide, so their small labels are hard to read without `Enlarge screenshot`. The shape of the curves and all the facts in the HTML beside them are readable.
+  3. The LC2 crop is a region of the workflow canvas, so neighbouring paths and the top edge of the next asset step are cut at its edges.
+  4. One sentence was written for this change and was not in the request: the text beside the chart on `/infinit-control`.
+  5. `public/sitemap.xml` was already modified in the working tree before this work (regenerated dates) and is left uncommitted.
 
 ## Product screenshot update (2026-11-22)
 

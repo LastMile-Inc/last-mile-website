@@ -59,6 +59,11 @@
       "contentId": "LM-WEB-PRODUCTVIEWS-001",
       "status": "approved-for-review-site",
       "claim": "Supplied product screenshots with example operating data may show the customer operations overview, asset detail, and equipment trend views and, labeled as Last Mile Cloud Operations team views, the internal service views. Example values are not customer traction, marketing statistics, or performance benchmarks."
+    },
+    {
+      "contentId": "LM-WEB-INCIDENT-001",
+      "status": "approved-for-review-site",
+      "claim": "Panel crops of the supplied product captures may follow one example transformer cooling incident, with example operating data, from the first thermal warning through the crew recommendation and repair to ticket closure. It is an example operating scenario, not a customer result or field-performance claim; no outage prevented, saving, or loss of customer power is stated."
     }
   ]
 }

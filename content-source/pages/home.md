@@ -2,7 +2,7 @@
 content_id: PAGE-HOME-001
 status: approved
 owner: Website Product Marketing
-last_reviewed: 2026-11-22
+last_reviewed: 2026-12-01
 claim_maturity: [designed, demonstrated, perspective]
 depends_on: [GOV-DOCTRINE-001, CLAIMS-REGISTRY-001]
 used_by: [/]
@@ -30,27 +30,25 @@ Later on 2026-10-15 the founder accepted the recovered structure and design and 
 
 **Visual:** the approved industrial worker portrait card (`chuck.png` -> `/images/home/home-chuck-hero-{400,600,800,1086}.{avif,webp}` and `/images/home/home-chuck-hero.jpg`, native 1086×1448 portrait at 3:4 aspect ratio, superseding `Picture10(1).jpg`, without a caption strip over the portrait, alt `"Chuck wearing a blue hard hat and safety glasses on a factory floor."`). No screenshot placeholders, simulated dashboards, or process tables in the hero.
 
-## 2. Inside Last Mile — show the product
+## 2. Inside Last Mile — show one decision
 
-Directed on 2026-11-22: this section replaces the conceptual platform overview illustration (`FROM WARNING TO RESOLUTION` / `See how the pieces come together.`) with a real product screenshot. The platform overview illustration remains on `/platform` inside the collapsed `How the four products work together` section.
+Directed on 2026-12-01: this section shows one decision from the Transformer T2 example instead of the full-width operations overview (`See the whole operation. Know where to look next.`, `Ops.png`, its caption, its `Enlarge screenshot` control, and its two links, all directed on 2026-11-22). The operations overview stays in the `/platform` product explorer. The full incident is told only on `/how-it-works#transformer-incident`.
+
+**Layout:** two columns on desktop, copy on the left and the image on the right at 600 CSS pixels wide, both on the content grid. One column below 1021 pixels, copy first.
 
 **Eyebrow:** INSIDE LAST MILE
 
-**Heading:** See the whole operation. Know where to look next.
+**Heading:** See why Crew 2 is the right call.
 
-**Body:** Bring site status, equipment information and the right contacts into one connected view. Start with the wider operation, then look more closely at the assets that need attention.
+**Body:** A transformer is overheating while its backup is out for maintenance. Last Mile recommends Crew 2. They’re 18 minutes away, know the cooling equipment, and have fan-motor parts on the truck.
 
-**Visual:** `Ops.png` (customer Operations Overview, globe presentation) delivered as `/images/product-views/operations-overview-{640,960,1280,1920,2880}.{avif,webp}` with `/images/product-views/operations-overview.jpg` fallback, shown across the content width at its native 16:10 proportion through the shared `ProductViewFigure` component (`src/app/content/productViews.ts`), lazy-loaded, with an `Enlarge screenshot` control.
+**Link (the only one in this section):** Follow the transformer incident — /how-it-works#transformer-incident
 
-**Image caption:** Operations overview: site status, incoming data and selected-site context in one place.
+**Visual:** the Recommended Action panel cropped from `website-lc6-control-issue-detail.png` (LC6), delivered as `/images/product-views/transformer-recommended-action-{480,640,960,1186}.{avif,webp}` with a `.jpg` fallback through the shared `ProductViewFigure` component (`incidentViews.recommendedAction` in `src/app/content/transformerIncident.ts`). It keeps the 91 % confidence score, the dispatch recommendation, and the three supporting reasons together, and excludes the navigation, map, crews, and the rest of the dashboard. At 640 pixels and below, a tighter crop of the same panel (`transformer-recommended-action-compact`, below the panel’s title bar) keeps the three reasons legible. No caption and no Enlarge control. The HTML body gives the reasons and the 18-minute ETA, which the image does not show.
 
 **Audience line:** Product screenshot · Example operating data.
 
-**Links:**
-- Request a demo — /demo
-- Explore the product views — /platform#product-tour
-
-The screenshot is unaltered product imagery with example operating data. Do not reuse its site counts, message totals, or other values as marketing statistics, customer traction, or performance benchmarks, and do not present the example company or sites as customers.
+This is an example operating scenario (`CLM-CTRL-005`). Do not present it as a customer result, do not say an outage was prevented, and do not reuse the 91 % score as anything other than the confidence shown for this crew recommendation.
 
 ## 3. Industry relevance
 

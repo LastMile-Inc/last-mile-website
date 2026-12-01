@@ -11,6 +11,9 @@
  *
  * `published: false` keeps a view out of every page. Its tab is not rendered
  * and its image is never requested.
+ *
+ * The Transformer T2 incident crops are configured separately in
+ * transformerIncident.ts and use the same types and components.
  */
 
 export type ProductViewAudience = "customer" | "internal-team";
@@ -36,6 +39,10 @@ export type ProductView = {
   audience: ProductViewAudience;
   published: boolean;
   image: ProductViewImage;
+  /** A tighter crop of the same capture, served at phone widths (640px and below). */
+  mobileImage?: ProductViewImage;
+  /** Widest the image is drawn, in CSS pixels. Set for crops narrower than their column. */
+  maxDisplayWidth?: number;
 };
 
 export const audienceCaptions: Record<ProductViewAudience, string> = {
@@ -64,7 +71,8 @@ export const productViews = {
     caption: "Operations overview · Map view with selected-site context.",
     alt: "Last Mile operations overview in map view showing site status across a world map with the selected site’s details and contacts.",
     audience: "customer",
-    published: true,
+    // Not shown on any page since 2026-12-01, when its Infinit-Control section was removed.
+    published: false,
     image: { basePath: `${imageRoot}/operations-overview-map`, width: 2880, height: 1800, widths: deliveredWidths },
   },
   assetDetail: {

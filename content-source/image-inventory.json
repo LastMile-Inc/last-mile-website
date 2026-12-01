@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-11-22",
-  "scope": "Home (/), Platform (/platform), Infinit-Signal (/infinit-signal), Singularity (/singularity), Infinit-Flow (/infinit-flow), Infinit-Control (/infinit-control), Our Service (/our-service), and Use Cases (/use-cases/*) approved imagery and reserved supporting-page assets",
+  "lastUpdated": "2026-12-01",
+  "scope": "Home (/), How it works (/how-it-works), Platform (/platform), Infinit-Signal (/infinit-signal), Singularity (/singularity), Infinit-Flow (/infinit-flow), Infinit-Control (/infinit-control), Our Service (/our-service), and Use Cases (/use-cases/*) approved imagery and reserved supporting-page assets",
   "activeAssets": [
     {
       "status": "active",
@@ -437,12 +437,11 @@
       },
       "originalBytes": 1237460,
       "originalSha256": "946b268c342b1da2",
-      "route": "/, /platform",
+      "route": "/platform",
       "routes": [
-        "/",
         "/platform"
       ],
-      "placement": "Home product section; Platform product explorer (Operations overview)",
+      "placement": "Platform product explorer (Operations overview). Replaced on Home on 2026-12-01 by the transformer recommended-action crop.",
       "alt": "Last Mile operations overview showing a global site map, site status, selected-site details and contacts.",
       "caption": "Operations overview: site status, incoming data and selected-site context in one place.",
       "deliveryFiles": [
@@ -462,40 +461,6 @@
     },
     {
       "status": "active",
-      "deliveryBasename": "operations-overview-map",
-      "sourceFilename": "hud.png",
-      "canonicalSpecName": "hud.png",
-      "preservedOriginalPath": "assets/originals/2026-11-product-screenshots/hud.png",
-      "originalDimensions": {
-        "width": 2880,
-        "height": 1800
-      },
-      "originalBytes": 989498,
-      "originalSha256": "9062bea5cf54ddf9",
-      "route": "/infinit-control",
-      "routes": [
-        "/infinit-control"
-      ],
-      "placement": "Infinit-Control shared oversight section",
-      "alt": "Last Mile operations overview in map view showing site status across a world map with the selected site’s details and contacts.",
-      "caption": "Operations overview · Map view with selected-site context.",
-      "deliveryFiles": [
-        "public/images/product-views/operations-overview-map-640.avif",
-        "public/images/product-views/operations-overview-map-640.webp",
-        "public/images/product-views/operations-overview-map-960.avif",
-        "public/images/product-views/operations-overview-map-960.webp",
-        "public/images/product-views/operations-overview-map-1280.avif",
-        "public/images/product-views/operations-overview-map-1280.webp",
-        "public/images/product-views/operations-overview-map-1920.avif",
-        "public/images/product-views/operations-overview-map-1920.webp",
-        "public/images/product-views/operations-overview-map-2880.avif",
-        "public/images/product-views/operations-overview-map-2880.webp",
-        "public/images/product-views/operations-overview-map.jpg"
-      ],
-      "notes": "Customer-facing product screenshot with example operating data; audience line `Product screenshot · Example operating data.` Resized only (never upscaled); delivered at 640w, 960w, 1280w, 1920w, and 2880w in AVIF/WebP with a 1440w JPEG fallback by scripts/prepare-product-screenshots.py. Example values are not marketing statistics or customer traction. Alternative presentation of the same operations overview as Ops.png, not a separate product."
-    },
-    {
-      "status": "active",
       "deliveryBasename": "asset-detail",
       "sourceFilename": "Asset_detail.png",
       "canonicalSpecName": "Asset_detail.png",
@@ -506,12 +471,11 @@
       },
       "originalBytes": 575381,
       "originalSha256": "2185581a34b7cbcc",
-      "route": "/platform, /infinit-control",
+      "route": "/platform",
       "routes": [
-        "/platform",
-        "/infinit-control"
+        "/platform"
       ],
-      "placement": "Platform product explorer (Asset detail); Infinit-Control hero",
+      "placement": "Platform product explorer (Asset detail). Replaced on the Infinit-Control hero on 2026-12-01 by the transformer decision list crop.",
       "alt": "Last Mile asset detail showing transformer readings, operating conditions, equipment information and replacement history.",
       "caption": "Current readings, equipment details, active conditions and replacement history—together in the asset view.",
       "deliveryFiles": [
@@ -630,6 +594,170 @@
         "public/images/product-views/cloud-operations-connected-sites.jpg"
       ],
       "notes": "Internal Last Mile Cloud Operations team view with example operating data; audience line `Last Mile Cloud Operations team view · Example operating data.` The public delivery files are cropped to the top 1692 of 1800 rows to remove the administrative shortcut and shell bar; the uncropped original is preserved outside public/ and is never served. The enlarged viewer uses the same cropped files."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-operations-overview",
+      "sourceFilename": "website-lc1-operations-overview.png",
+      "canonicalSpecName": "LC1",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc1-operations-overview.png",
+      "originalDimensions": { "width": 2880, "height": 1800 },
+      "originalBytes": 1136470,
+      "originalSha256": "7ae4faf6aaaf43ba",
+      "route": "/how-it-works",
+      "routes": ["/how-it-works"],
+      "placement": "Transformer walkthrough, chapter 1, default view (Operations overview)",
+      "alt": "Operations overview with Transformer T2 first in the open issues list: thermal breach, hot-spot 121.6 °C, 115/25 kV Substation, Wichita, ticket INC0012107, opened 2:11 PM. On the globe, the substation is marked Down.",
+      "caption": "With T1 out for maintenance, T2 is carrying nearly its full load. Fan bank B loses output at 1:07 PM. At 2:10 PM, the hot-spot rule flags T2 as critical.",
+      "crops": [
+        { "basename": "transformer-operations-overview", "box": [502, 130, 2856, 1010], "size": "2354x880", "widths": [480, 640, 960, 1280, 1920, 2354], "use": "Open Issues list (top) with the Global Overview panel" },
+        { "basename": "transformer-open-issue", "box": [502, 130, 1102, 438], "size": "600x308", "widths": [480, 600], "use": "Phone crop: the Transformer T2 issue alone" }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-operations-overview.jpg",
+        "public/images/product-views/transformer-open-issue.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. Published only as crops cut on panel edges by scripts/prepare-product-screenshots.py --incident; each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback. The full capture is not published. The capture was taken at 2:12 PM; the rule fired at 2:10 PM."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-workflow-rules",
+      "sourceFilename": "website-lc2-infinite-flow.png",
+      "canonicalSpecName": "LC2",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc2-infinite-flow.png",
+      "originalDimensions": { "width": 2880, "height": 1800 },
+      "originalBytes": 659497,
+      "originalSha256": "216bdca0c1b97723",
+      "route": "/how-it-works, /infinit-flow",
+      "routes": ["/how-it-works", "/infinit-flow"],
+      "placement": "Transformer walkthrough, chapter 1, second view (Power distribution workflow); Infinit-Flow coordinated response routing introduction",
+      "alt": "Workflow canvas with two asset steps and two rule steps. Transformer T1 is paused, out since 6:00 AM. Transformer T2 is marked Down with load 39.2 MVA, top-oil 97.1 °C and hot-spot 121.8 °C. Its paths lead to Hot-Spot Limit, above 120 °C for 5 minutes, fired 2:10 PM, and Top-Oil Limit, above 95 °C for 10 minutes, fired 2:12 PM.",
+      "caption": "The power distribution workflow shows T1 paused, T2 under load, and both temperature rules firing. The hot-spot rule triggers first at 2:10 PM. The top-oil rule follows at 2:12 PM.",
+      "crops": [
+        { "basename": "transformer-workflow-rules", "box": [985, 212, 1788, 798], "size": "803x586", "widths": [480, 640, 803], "use": "T1 and T2 asset steps with the hot-spot and top-oil rule steps" }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-workflow-rules.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. The filename's `infinite` spelling is the supplied name and is kept. The crop is a region of the workflow canvas, which has no panel edge there: neighbouring paths and the top of the next asset step are cut at the edges. It excludes the navigation, the properties pane, the execution trace, and the step that names a third-party ticket system. On /infinit-flow the caption is `The power distribution workflow connects T2’s readings to the rules that open a ticket and notify the on-call operator.`"
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-selected-ticket",
+      "sourceFilename": "website-lc3-ticket-watch-list.png",
+      "canonicalSpecName": "LC3",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc3-ticket-watch-list.png",
+      "originalDimensions": { "width": 2880, "height": 1800 },
+      "originalBytes": 560911,
+      "originalSha256": "eac2a05df9ce8b08",
+      "route": "/how-it-works",
+      "routes": ["/how-it-works"],
+      "placement": "Transformer walkthrough, chapter 2, second view (Ticket Watch)",
+      "alt": "Selected ticket INC0012107, Transformer T2 thermal breach, P1 Critical, new. Asset Transformer T2, 115/25 kV, at the Wichita substation. Rule: hot-spot above 120 °C for 5 minutes. Group Substation Operations. On-call Owen Pike, paged 2:11 PM. Readings at 2:16 PM: load 39.2 MVA, top-oil 97.6 °C, hot-spot 122.3 °C.",
+      "caption": "The on-call operator can see the affected transformer, the rule that opened the ticket, and the latest load and temperature readings in one place.",
+      "crops": [
+        { "basename": "transformer-selected-ticket", "box": [502, 1122, 2022, 1776], "size": "1520x654", "widths": [480, 640, 960, 1280, 1520], "use": "Selected Ticket panel" }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-selected-ticket.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. The crop excludes the toolbar, which names a third-party ticket system, and the other ticket rows. Open point: inside this panel the `Opened By` value reads `Infinite Flow · Power Distribution`, which differs from the public product name Infinit-Flow. It cannot be removed without cutting into the panel or altering the capture, so it is shown as captured."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-temperature-trend",
+      "sourceFilename": "website-lc4-ticket-detail.png",
+      "canonicalSpecName": "LC4",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc4-ticket-detail.png",
+      "originalDimensions": { "width": 2880, "height": 1800 },
+      "originalBytes": 588642,
+      "originalSha256": "2ce52e080cfb1841",
+      "route": "/how-it-works",
+      "routes": ["/how-it-works"],
+      "placement": "Transformer walkthrough, chapter 2, default view (Ticket and temperature trend)",
+      "alt": "Temperature chart for Transformer T2 over the last three hours, with breach and warning lines. Hot-spot and top-oil climb faster after fan bank B drops to 0 % at 1:07 PM. Markers show the rule firing at 2:10 PM and the escalation at 2:19 PM, with hot-spot above 120 °C and top-oil above 95 °C.",
+      "caption": "The workflow opens INC0012107 and pages Owen Pike at 2:11 PM. He acknowledges the ticket at 2:17 PM and escalates it for a crew decision at 2:19 PM.",
+      "crops": [
+        { "basename": "transformer-temperature-trend", "box": [502, 514, 2022, 1134], "size": "1520x620", "widths": [480, 640, 960, 1280, 1520], "use": "Temperatures, Last 3 Hours panel" }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-temperature-trend.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. The crop excludes the application header, which names a third-party ticket system."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-decision-list",
+      "sourceFilename": "website-lc5-control-summary.png",
+      "canonicalSpecName": "LC5",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc5-control-summary.png",
+      "originalDimensions": { "width": 2880, "height": 1800 },
+      "originalBytes": 561673,
+      "originalSha256": "d0438b1783ae0012",
+      "route": "/how-it-works, /infinit-control",
+      "routes": ["/how-it-works", "/infinit-control"],
+      "placement": "Transformer walkthrough, chapter 3, second view (Leadership decision list); Infinit-Control hero",
+      "alt": "Open issues that need a decision. Transformer T2 thermal breach is first: 115/25 kV Substation, P1 Critical, ticket INC0012107, opened 2:11 PM, impact listed as the 18,400 customers served by feeders F1–F4. Four lower-priority issues follow.",
+      "caption": "Leadership sees the T2 thermal breach at the top of the decision list. The same ticket connects the priority, potential impact, and recommended response.",
+      "crops": [
+        { "basename": "transformer-decision-list", "box": [502, 314, 2384, 934], "size": "1882x620", "widths": [480, 640, 960, 1280, 1882], "use": "Open Issues, Decision Needed panel through the Impact column (walkthrough)" },
+        { "basename": "transformer-decision-queue", "box": [502, 314, 1844, 934], "size": "1342x620", "widths": [480, 640, 960, 1342], "use": "The same panel through the Ticket column (Infinit-Control hero; phone crop in the walkthrough)" }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-decision-list.jpg",
+        "public/images/product-views/transformer-decision-queue.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. Both crops are cut on a column rule, so the per-issue Confidence and Rec. Action columns are not shown, and neither is the dashboard's separate Average Confidence figure. The 18,400 customers are those served by feeders F1–F4; the capture does not show a loss of power."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-recommended-action",
+      "sourceFilename": "website-lc6-control-issue-detail.png",
+      "canonicalSpecName": "LC6",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc6-control-issue-detail.png",
+      "originalDimensions": { "width": 2880, "height": 1800 },
+      "originalBytes": 632556,
+      "originalSha256": "20fd1f2f8a75004a",
+      "route": "/, /how-it-works",
+      "routes": ["/", "/how-it-works"],
+      "placement": "Home Inside Last Mile section; Transformer walkthrough, chapter 3, default view (Crew recommendation)",
+      "alt": "Last Mile recommended action for Transformer T2: dispatch Crew 2 to restore fan bank B, confidence 91 %. Reasons shown: fan bank B output 0 % since 1:07 PM, load stays near rating while T1 is out, and Crew 2 has fan-motor parts on the truck.",
+      "caption": "Infinit-Control recommends Crew 2 with 91% confidence. The crew has the cooling-system skills and fan-motor parts for the job. Crew 2 is assigned at 2:31 PM and arrives at 2:49 PM.",
+      "crops": [
+        { "basename": "transformer-recommended-action", "box": [1670, 234, 2856, 706], "size": "1186x472", "widths": [480, 640, 960, 1186], "use": "Recommended Action panel (Home)" },
+        { "basename": "transformer-recommended-action-compact", "box": [1670, 320, 2650, 706], "size": "980x386", "widths": [480, 640, 980], "use": "Home phone crop: score, recommendation and reasons, below the panel's title bar" },
+        { "basename": "transformer-crew-recommendation", "box": [1670, 234, 2856, 1124], "size": "1186x890", "widths": [480, 640, 960, 1186], "use": "Recommended Action panel with the Crew 2 card (walkthrough)" }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-recommended-action.jpg",
+        "public/images/product-views/transformer-recommended-action-compact.jpg",
+        "public/images/product-views/transformer-crew-recommendation.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. The 91 % figure is the confidence shown for this crew recommendation. The Home figure has no caption and no Enlarge control; it carries the audience line `Product screenshot · Example operating data.` The pictured Assign Crew 2 button is part of the image and is not a website control."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-verified-repair",
+      "sourceFilename": "website-lc7-validated-fix.png",
+      "canonicalSpecName": "LC7",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc7-validated-fix.png",
+      "originalDimensions": { "width": 2880, "height": 1800 },
+      "originalBytes": 747301,
+      "originalSha256": "d105b101b05da987",
+      "route": "/how-it-works, /infinit-control",
+      "routes": ["/how-it-works", "/infinit-control"],
+      "placement": "Transformer walkthrough, chapter 4 (Temperatures chart with Validation Checks); Infinit-Control work status versus operating result",
+      "alt": "Temperature chart for Transformer T2 from before 1 PM to after 5 PM. Hot-spot and top-oil rise after the fan trip at 1:07 PM; the rule fires at 2:10 PM and the crew is assigned at 2:31 PM. Hot-spot peaks at 127.7 °C, below a dashed projection of 128.5 °C for the unrepaired fault. Both traces fall after fan bank B is restored at 3:14 PM. At 5:16 PM: hot-spot 100.5 °C, top-oil 82.9 °C, fan B 100 %, load 39.6 MVA.",
+      "caption": null,
+      "crops": [
+        { "basename": "transformer-verified-repair", "box": [502, 398, 2022, 998], "size": "1520x600", "widths": [480, 640, 960, 1280, 1520], "use": "Temperatures panel" },
+        { "basename": "transformer-validation-checks", "box": [502, 1312, 2022, 1776], "size": "1520x464", "widths": [480, 640, 960, 1280, 1520], "use": "Validation Checks panel (walkthrough only)" }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-verified-repair.jpg",
+        "public/images/product-views/transformer-validation-checks.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. 127.7 °C is the observed hot-spot peak; 128.5 °C is the projection if the fault had continued. The ticket closed at 5:09 PM and the capture was taken at 5:16 PM. The crops exclude the header and the activity list, which name a third-party ticket system. The amber Compromised strip in the capture is not published; the remaining T2 status is stated in HTML as Amber."
     }
   ],
   "reservedAssets": [
@@ -803,6 +931,19 @@
       "originalSha256": "50578610ee0289be",
       "displayedOn": [],
       "notes": "Superseded on 2026-11-22 on /infinit-control by the product screenshot operations-overview-map (shared oversight section). Delivery files under public/images/platform/mission-control-v2* are no longer referenced by any route."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "hud.png",
+      "preservedOriginalPath": "assets/originals/2026-11-product-screenshots/hud.png",
+      "originalDimensions": {
+        "width": 2880,
+        "height": 1800
+      },
+      "originalBytes": 989498,
+      "originalSha256": "9062bea5cf54ddf9",
+      "displayedOn": [],
+      "notes": "Operations overview, map view. Removed from /infinit-control on 2026-12-01 with its section, because it repeated the operations overview. Unpublished in src/app/content/productViews.ts and scripts/prepare-product-screenshots.py, so its delivery files (operations-overview-map*) are no longer in public/. To restore it, set published to true in both places and run the script."
     }
   ]
 }

@@ -71,3 +71,10 @@ body.lm-makeover .lm-home .hero-actions .button,body.lm-makeover .lm-home .home-
 @media(max-width:800px){body.lm-makeover .lm-home .hero-actions .button,body.lm-makeover .lm-home .home-response-links .button,body.lm-makeover .lm-home .closing-button{font-size:14px;padding:12px 15px;gap:12px}body.lm-makeover .lm-home .home-response{padding-block:56px 64px}body.lm-makeover .lm-home .home-response-lead{font-size:17px}body.lm-makeover .lm-home .closing{padding-top:56px}}
 @media(max-width:580px){body.lm-makeover .lm-home .hero-actions .button,body.lm-makeover .lm-home .home-response-links .button,body.lm-makeover .lm-home .closing-button{font-size:12px;padding:11px 12px;gap:8px}body.lm-makeover .lm-home .hero-actions .button svg,body.lm-makeover .lm-home .home-response-links .button svg,body.lm-makeover .lm-home .closing-button svg{width:14px}body.lm-makeover .lm-home .home-response{padding-block:48px 56px}body.lm-makeover .lm-home .closing{padding-top:44px}}
 @media(max-width:360px){body.lm-makeover .lm-home .hero-actions .button,body.lm-makeover .lm-home .home-response-links .button,body.lm-makeover .lm-home .closing-button{font-size:11px;padding:10px}}
+
+/* Homepage "Inside Last Mile": one decision. Copy on the left, the recommendation crop on the right. */
+body.lm-makeover .lm-home .home-decision{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:64px;align-items:center}
+body.lm-makeover .lm-home .home-decision .home-response-header{max-width:600px;margin-bottom:0}
+body.lm-makeover .lm-home .home-decision h2{text-wrap:balance}
+body.lm-makeover .lm-home .home-decision .text-link{margin-top:26px;font-size:14px}
+@media(max-width:1020px){body.lm-makeover .lm-home .home-decision{grid-template-columns:minmax(0,1fr);gap:30px}body.lm-makeover .lm-home .home-decision .lm-shot{max-width:620px}}
