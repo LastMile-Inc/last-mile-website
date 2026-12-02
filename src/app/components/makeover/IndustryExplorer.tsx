@@ -42,23 +42,24 @@ export function IndustryExplorer() {
               <p>{item.text}</p>
             </div>
             <div className="sector-priorities">
-              <item.icon size={48} strokeWidth={1} />
-              <span className="item-number">WHAT’S AT STAKE</span>
+              <span className="item-number sector-priorities-label"><item.icon size={22} strokeWidth={1.4} aria-hidden="true" />WHAT’S AT STAKE</span>
               {item.priorities.map((priority) => <strong key={priority}>{priority}</strong>)}
             </div>
           </div>
-          {item.inlineScenario && (
+          {item.inlineScenario ? (
             <div className="sector-use-case">
-              <OperatingUseCaseBody scenario={operatingScenarios[item.inlineScenario]} />
+              <OperatingUseCaseBody scenario={operatingScenarios[item.inlineScenario]} embedded />
+            </div>
+          ) : (
+            // Kept until this industry's use case is shown on the page: it carries the link to it.
+            <div className="sector-question">
+              <div>
+                <h3>{item.question}</h3>
+                <p><a className="text-link" href={item.useCaseHref}>{item.useCaseLabel} <ArrowRight size={17} /></a></p>
+              </div>
+              <div className="sector-actions"><a className="button" href="/demo">Request a demo <ArrowUpRight size={18} /></a></div>
             </div>
           )}
-          <div className="sector-question">
-            <div>
-              <h3>{item.question}</h3>
-              {!item.inlineScenario && <p><a className="text-link" href={item.useCaseHref}>{item.useCaseLabel} <ArrowRight size={17} /></a></p>}
-            </div>
-            <div className="sector-actions"><a className="button" href="/demo">Request a demo <ArrowUpRight size={18} /></a></div>
-          </div>
         </TabsContent>
       ))}
     </Tabs>

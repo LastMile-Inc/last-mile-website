@@ -32,9 +32,32 @@ const attention: Record<OperatingScenarioKey, { title: string; intro: string }> 
  * how the response stays connected, and how recovery is checked. Shared by the
  * use-case page and the Industries page, so the scenario is written once.
  */
-export function OperatingUseCaseBody({ scenario }: { scenario: OperatingScenario }) {
+export function OperatingUseCaseBody({ scenario, embedded = false }: {
+  scenario: OperatingScenario;
+  /**
+   * Set where the use case sits inside another page (the Industries tabs). Part 3 then shows the
+   * Accountable Operations Loop image in place of its arrow heading, and the links out of the page
+   * (the concept article and the reference sources) are left off.
+   */
+  embedded?: boolean;
+}) {
   const { title: attentionTitle, intro: attentionIntro } = attention[scenario.key];
   const evidenceRows = scenario.incident.map((item) => [item.name, item.value, item.reference, ragLabel(item)]);
+  const responseIntro = "The Accountable Operations Loop keeps the issue, approvals, and work connected across teams from the initial warning through post-work verification.";
+  const responseStages = (
+    <ol className="lm-response-stages" aria-label="Accountable Operations stages, modes, and responsible parties">
+      {scenario.response.map((step, index) => (
+        <li key={step.stage}>
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <div>
+            <h3>{step.stage}</h3>
+            <strong>{`${step.mode} · ${step.product}`}</strong>
+            <p>{step.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
 
   return (
     <>
@@ -87,25 +110,39 @@ export function OperatingUseCaseBody({ scenario }: { scenario: OperatingScenario
       </EditorialSection>
 
       {/* 3. How the response stays connected */}
-      <EditorialSection
-        eyebrow="3. HOW THE RESPONSE STAYS CONNECTED"
-        title="Evidence → Understand → Decide → Coordinate → Act → Verify"
-        intro="The Accountable Operations Loop keeps the issue, approvals, and work connected across teams from the initial warning through post-work verification."
-        tone="grid"
-      >
-        <ol className="lm-response-stages" aria-label="Accountable Operations stages, modes, and responsible parties">
-          {scenario.response.map((step, index) => (
-            <li key={step.stage}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
+      {embedded ? (
+        <section className="lm-v2-section lm-v2-section--grid" aria-label="How the response stays connected">
+          <div className="lm-v2-container">
+            <header className="lm-v2-section__head lm-use-case-loop-head">
               <div>
-                <h3>{step.stage}</h3>
-                <strong>{`${step.mode} · ${step.product}`}</strong>
-                <p>{step.detail}</p>
+                <p className="lm-eyebrow">3. HOW THE RESPONSE STAYS CONNECTED</p>
+                <p>{responseIntro}</p>
               </div>
-            </li>
-          ))}
-        </ol>
-      </EditorialSection>
+              <picture>
+                <source type="image/webp" srcSet="/images/platform/accountable-operations-loop-v3-480.webp 480w, /images/platform/accountable-operations-loop-v3-800.webp 800w" sizes="360px" />
+                <img
+                  src="/images/platform/accountable-operations-loop-v3.png"
+                  alt="The Accountable Operations Loop, shown as a ring of six connected stages."
+                  width={1672}
+                  height={941}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </header>
+            {responseStages}
+          </div>
+        </section>
+      ) : (
+        <EditorialSection
+          eyebrow="3. HOW THE RESPONSE STAYS CONNECTED"
+          title="Evidence → Understand → Decide → Coordinate → Act → Verify"
+          intro={responseIntro}
+          tone="grid"
+        >
+          {responseStages}
+        </EditorialSection>
+      )}
 
       {/* 4. How recovery is checked */}
       <EditorialSection
@@ -132,22 +169,26 @@ export function OperatingUseCaseBody({ scenario }: { scenario: OperatingScenario
             </p>
           </article>
         </div>
-        <div style={{ marginTop: "20px" }}>
-          <InlineLink to="/resources/industrial-concepts/operational-outcome-thread">
-            Read why a closed work order doesn&apos;t prove the problem is fixed
-          </InlineLink>
-        </div>
-        <ul className="lm-reference-sources" style={{ marginTop: "24px" }}>
-          {scenario.referenceBasis.map((source) => (
-            <li key={source.url}>
-              <a href={source.url} target="_blank" rel="noreferrer">
-                <strong>{source.label}</strong>
-                <ExternalLink aria-hidden="true" />
-              </a>
-              <p>{source.note}</p>
-            </li>
-          ))}
-        </ul>
+        {!embedded && (
+          <>
+            <div style={{ marginTop: "20px" }}>
+              <InlineLink to="/resources/industrial-concepts/operational-outcome-thread">
+                Read why a closed work order doesn&apos;t prove the problem is fixed
+              </InlineLink>
+            </div>
+            <ul className="lm-reference-sources" style={{ marginTop: "24px" }}>
+              {scenario.referenceBasis.map((source) => (
+                <li key={source.url}>
+                  <a href={source.url} target="_blank" rel="noreferrer">
+                    <strong>{source.label}</strong>
+                    <ExternalLink aria-hidden="true" />
+                  </a>
+                  <p>{source.note}</p>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </EditorialSection>
     </>
   );

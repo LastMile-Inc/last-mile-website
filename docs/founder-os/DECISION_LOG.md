@@ -1,5 +1,16 @@
 # Decision log
 
+## 2026-12-02 — Industries layout trial, second pass
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only), on `/industries`:
+- **`What’s at stake` panel, all four industries.** A compact panel sized to its content and as tall as the introduction beside it; the large icon became a small one beside the label. The introduction text now runs the available width.
+- **Use case shown on the page (Manufacturing).** In part 3 the heading `Evidence → Understand → Decide → Coordinate → Act → Verify` is replaced by the Accountable Operations Loop artwork, 360 pixels wide, to the right of the section label inside the gridded band and above the six stage panels. Each stage panel shows its number and title on one line. Section text runs the width of its section. The link `Read why a closed work order doesn’t prove the problem is fixed` and the reference source (U.S. DOE Compressed Air Sourcebook) are not shown.
+- **Scope of those changes.** They apply to the use case as shown on `/industries`. The standalone use-case pages are unchanged: they keep the arrow heading, the concept-article link (which the content-control map requires of those routes), and their reference sources.
+- **Removed from the page.** The closing `LET’S GO THE LAST MILE` section, and under Manufacturing the question block `Which recurring equipment issue sends your team chasing answers?` with its demo button. The other three tabs keep their question block for now because it carries the link to their use case.
+- **Note.** With the reference source hidden, the page shows reference bands such as specific power without citing where they come from.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
 ## 2026-12-02 — Industries: fourth tab, and a use case shown on the page (layout trial)
 
 Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):

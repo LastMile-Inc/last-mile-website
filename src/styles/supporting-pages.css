@@ -235,6 +235,128 @@ body.lm-makeover .sector-use-case .lm-v2-section__head > p:not(.lm-eyebrow) {
   line-height: 1.6;
 }
 
+/* Industry introduction: text takes the width; "What's at stake" is a compact panel as tall as the text. */
+body.lm-makeover .sector-overview {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+  align-items: stretch;
+}
+
+body.lm-makeover .sector-overview p:not(.eyebrow) {
+  max-width: none;
+}
+
+body.lm-makeover .sector-priorities {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  padding: 16px 20px;
+}
+
+body.lm-makeover .sector-priorities > * {
+  margin: 0;
+}
+
+body.lm-makeover .sector-priorities-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  white-space: nowrap;
+}
+
+body.lm-makeover .sector-priorities-label svg {
+  color: var(--lm-blue-dark);
+}
+
+body.lm-makeover .sector-priorities strong {
+  display: block;
+  padding: 9px 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  border-top: 1px solid var(--lm-steel);
+}
+
+@media (max-width: 800px) {
+  body.lm-makeover .sector-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+/* Section text runs the width of its section instead of stopping at a fixed measure. */
+body.lm-makeover .sector-use-case .lm-v2-section__head,
+body.lm-makeover .sector-use-case .lm-v2-section__head > p {
+  max-width: none;
+}
+
+body.lm-makeover .sector-use-case .lm-v2-section__head {
+  margin-bottom: 28px;
+}
+
+/* Part 3: the section label and its sentence on the left, the Accountable Operations Loop on the right. */
+body.lm-makeover .sector-use-case .lm-use-case-loop-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 40px;
+  align-items: center;
+}
+
+body.lm-makeover .sector-use-case .lm-use-case-loop-head p:not(.lm-eyebrow) {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+body.lm-makeover .sector-use-case .lm-use-case-loop-head picture,
+body.lm-makeover .sector-use-case .lm-use-case-loop-head img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+body.lm-makeover .sector-use-case .lm-use-case-loop-head img {
+  border: 1px solid var(--lm-steel);
+  border-radius: 8px;
+}
+
+/* Stage panels: number and title on one line. */
+body.lm-makeover .sector-use-case .lm-response-stages > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: baseline;
+  align-content: start;
+}
+
+body.lm-makeover .sector-use-case .lm-response-stages > li > div {
+  display: contents;
+}
+
+body.lm-makeover .sector-use-case .lm-response-stages h3 {
+  margin: 0;
+}
+
+body.lm-makeover .sector-use-case .lm-response-stages strong,
+body.lm-makeover .sector-use-case .lm-response-stages p {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 800px) {
+  body.lm-makeover .sector-use-case .lm-use-case-loop-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  body.lm-makeover .sector-use-case .lm-use-case-loop-head picture {
+    max-width: 360px;
+  }
+}
+
 body.lm-makeover .sector-use-case .lm-v2-columns-2 + * {
   margin-top: 24px;
 }
