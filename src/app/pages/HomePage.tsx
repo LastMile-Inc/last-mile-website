@@ -27,8 +27,7 @@ const industries = [
 ];
 
 export function HomePage() {
-  const [industry, setIndustry] = useState("Manufacturing");
-  return <>
+  const [industry, setIndustry] = useState("Manufacturing");  return <>
     <SEO title="Operational Intelligence for Industrial Teams | Last Mile" description="Last Mile connects industrial and enterprise system data and coordinates people, workflows, and authorized automation through to a verified result." canonicalPath="/" markdownPath="/index.md" />
     <main id="main" className="lm-home">
       <section className="hero wrap" aria-labelledby="home-hero-title">

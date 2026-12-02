@@ -55,13 +55,19 @@ body.lm-makeover .lm-home .hero h1>.hero-title-line{color:var(--lm-ink)}
 /* Sized so each line always fits the copy column (three fifths of the row; a line is about 8.9em wide at this tracking). */
 body.lm-makeover .lm-home .hero h1{font-size:min(78px,calc((100vw - 130px)/14.8));letter-spacing:-.05em;line-height:1.02}
 @media(max-width:580px){body.lm-makeover .lm-home .hero h1{font-size:calc((100vw - 40px)/8.9)}}
+/* Every page (2026-12-02): one horizontal rule between each pair of sections, and no other
+   top or bottom rule on a section, so two never meet. The id outranks the page stylesheets. */
+body.lm-makeover #main>section{border-top:0;border-bottom:0}
+body.lm-makeover #main>section+section{border-top:1px solid var(--lm-steel)}
+/* Section content slides up into place as it scrolls into view (useSectionReveal in ReviewRoot). */
+body.lm-makeover #main .lm-reveal:not(.is-visible){transform:translateY(44px)}
 /* "Your end-to-end view" (2026-12-02): three product views at one size on a shared card (ProductViewGallery). */
-body.lm-makeover .lm-home .home-views{padding-block:8px 72px}
+body.lm-makeover .lm-home .home-views{padding-block:64px 72px}
 body.lm-makeover .lm-home .home-views-header{margin-bottom:28px}
 body.lm-makeover .lm-home .home-views-header h2{margin-top:16px}
 body.lm-makeover .lm-home .home-views-card{padding:24px 24px 20px;background:var(--lm-canvas);border:1px solid var(--lm-steel);border-radius:12px}
 @media(max-width:900px){
-body.lm-makeover .lm-home .home-views{padding-block:0 52px}
+body.lm-makeover .lm-home .home-views{padding-block:44px 52px}
 body.lm-makeover .lm-home .home-views-card{padding:18px}
 }
 /* Service items on Home: closer together. */

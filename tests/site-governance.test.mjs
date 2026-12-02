@@ -331,6 +331,13 @@ test("transformer incident: all seven captures appear in the walkthrough as crop
   assert.match(gallery, /<dialog/);
   assert.doesNotMatch(gallery.replace(/\/\*[\s\S]*?\*\//g, ""), />\s*(?:Click|Tap|Enlarge|Zoom|View)[^<]*</, "no visible prompt on the images");
   assert.match(read("src/styles/product-view-gallery.css"), /backdrop-filter:\s*blur/);
+  // Directed 2026-12-02: every redesigned page has one rule between sections and reveals section content on scroll.
+  const reviewStyles = read("src/styles/website-review.css");
+  assert.match(reviewStyles, /#main>section\+section\{border-top:1px solid var\(--lm-steel\)\}/);
+  assert.match(read("src/app/components/makeover/ReviewRoot.tsx"), /useSectionReveal\(sectionBlocks, pathname\)/);
+  const revealHook = read("src/app/hooks/useSectionReveal.ts");
+  assert.match(revealHook, /prefers-reduced-motion: reduce/, "no movement for readers who ask for reduced motion");
+  assert.doesNotMatch(reviewStyles, /\.lm-reveal\{[^}]*opacity:\s*0/, "content is hidden only by the hook, never by this stylesheet alone");
   // The full captures name a third-party ticket system outside the cropped panels, so they stay out of public/.
   assert.ok(!fs.readdirSync(path.join(publicDir, "images", "product-views")).some((file) => /website-lc\d/i.test(file)));
 

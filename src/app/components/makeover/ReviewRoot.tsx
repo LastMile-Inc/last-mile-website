@@ -1,5 +1,6 @@
 import { useLayoutEffect } from "react";
 import { Outlet, useLocation } from "react-router";
+import { sectionBlocks, useSectionReveal } from "@/app/hooks/useSectionReveal";
 import { SiteHeader, SiteFooter } from "./SiteShell";
 import "@/styles/website-review.css";
 
@@ -20,5 +21,7 @@ export function ReviewRoot() {
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);
+  // On every page: each section's content slides up into place as it scrolls into view.
+  useSectionReveal(sectionBlocks, pathname);
   return <><SiteHeader/><Outlet/><SiteFooter/></>;
 }

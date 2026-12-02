@@ -1,5 +1,14 @@
 # Decision log
 
+## 2026-12-02 — Section rules and scroll reveal on every redesigned page
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only), for the thirteen pages in the redesigned shell (Home, Platform, the four product pages, How it works, Industries, Why Last Mile, Our service, About, Demo, Private beta):
+- **Rules.** One steel horizontal rule separates each pair of top-level sections. Sections no longer carry any other top or bottom rule, so pale rules and doubled rules are gone. Defined once in `src/styles/website-review.css`.
+- **Scroll reveal.** Each section's content after the first slides up into place the first time it scrolls into view (`useSectionReveal`, called from `ReviewRoot`). Content already on screen when a page opens does not move, readers who ask for reduced motion see no movement, and content is never hidden without JavaScript.
+- **Not covered.** Resources, Newsroom, Contact and the other pages in the older shell keep their existing behaviour.
+
+Not authorized: merge, publication, or deployment.
+
 ## 2026-12-02 — Home end-to-end view: full flow designer image and full-size modal
 
 Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only). This amends the entry below.

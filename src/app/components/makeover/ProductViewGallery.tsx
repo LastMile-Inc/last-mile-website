@@ -50,6 +50,7 @@ export function ProductViewGallery({ items, sizes }: ProductViewGalleryProps) {
                 type="button"
                 className="lm-gallery-open"
                 aria-haspopup="dialog"
+                aria-label={`${item.view.label}: open at full size`}
                 style={{ "--lm-gallery-aspect": `${image.width} / ${image.height}` } as CSSProperties}
                 onClick={() => show(item)}
               >
