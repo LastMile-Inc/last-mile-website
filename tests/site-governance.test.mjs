@@ -294,7 +294,13 @@ test("transformer incident: all seven captures appear in the walkthrough as crop
   assert.match(howItWorks, /id="transformer-incident"/);
   assert.match(howItWorks, /Follow a transformer incident from warning to verified repair\./);
   assert.doesNotMatch(howItWorks, /Product screens shown/);
-  assert.match(howItWorks, /\/use-cases\/data-center-cooling/);
+  // Directed 2026-12-02: the cooling reference link and the closing call to action are removed from this page.
+  assert.doesNotMatch(howItWorks, /\/use-cases\/data-center-cooling|ClosingCTA/);
+  // Directed 2026-12-02: no "Connected Platform" strip or closing call to action on the product and platform pages.
+  for (const page of ["InfinitSignalPage", "SSOMPage", "InfinitFlowPage", "InfinitControlPage", "PlatformPage"]) {
+    assert.doesNotMatch(read(`src/app/pages/${page}.tsx`), /CONNECTED PLATFORM|closing-panel|pf-closing/, `${page} still has a closing section`);
+  }
+  assert.doesNotMatch(read("src/app/pages/InfinitFlowPage.tsx"), /Configured connections to your existing/);
 
   // The closed ticket and the remaining equipment status are both stated in page text.
   assert.match(howItWorks, /<dd>Closed<\/dd>/);

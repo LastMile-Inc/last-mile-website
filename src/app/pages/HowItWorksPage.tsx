@@ -2,7 +2,7 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
 import { SEO } from "@/app/components/SEO";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ProductViewExplorer, ProductViewFigure } from "@/app/components/makeover/ProductViews";
-import { PageIntro, ClosingCTA } from "@/app/components/makeover/SiteShell";
+import { PageIntro } from "@/app/components/makeover/SiteShell";
 import { incidentChapters, incidentViews } from "@/app/content/transformerIncident";
 import "@/styles/how-it-works-ring.css";
 import "@/styles/supporting-pages.css";
@@ -453,18 +453,7 @@ export function HowItWorksPage() {
               </div>
             </div>
           </article>
-
-          <p className="lm-incident-more">
-            <a className="text-link" href="/use-cases/data-center-cooling">
-              Explore cooling reference <ArrowRight size={15} aria-hidden="true" />
-            </a>
-          </p>
         </section>
-
-        <ClosingCTA
-          title="Bring your team’s next question."
-          text="Let’s walk through how a response could work in your operation."
-        />
       </main>
     </>
   );

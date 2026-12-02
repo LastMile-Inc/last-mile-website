@@ -87,41 +87,6 @@ const outcomeStates = [
   "Insufficient return data",
 ] as const;
 
-const platformCards = [
-  {
-    name: "Infinit-Signal",
-    href: "/infinit-signal",
-    current: false,
-    badge: "Dependable inputs",
-    description: "Reliable data from your existing systems.",
-    cta: "Explore Infinit-Signal",
-  },
-  {
-    name: "Singularity",
-    href: "/singularity",
-    current: true,
-    badge: "Current page",
-    description: "Understand your equipment in context.",
-    cta: "Viewing Singularity",
-  },
-  {
-    name: "Infinit-Flow",
-    href: "/infinit-flow",
-    current: false,
-    badge: "Coordinated response",
-    description: "Keep work moving across teams and systems.",
-    cta: "Explore Infinit-Flow",
-  },
-  {
-    name: "Infinit-Control",
-    href: "/infinit-control",
-    current: false,
-    badge: "Operational visibility",
-    description: "See what needs attention and what changed.",
-    cta: "Explore Infinit-Control",
-  },
-];
-
 export function SSOMPage() {
   return (
     <main className="lm-product-detail lm-singularity" id="main">
@@ -476,69 +441,6 @@ export function SSOMPage() {
                 </div>
               </div>
             </details>
-          </div>
-        </div>
-      </section>
-
-      {/* E. Connected Platform and Closing CTA */}
-      <section
-        className="singularity-section"
-        aria-labelledby="singularity-connected-platform-title"
-      >
-        <div className="wrap">
-          <div className="singularity-section-header">
-            <p className="eyebrow">
-              <span className="little-line" />
-              CONNECTED PLATFORM
-            </p>
-            <h2 id="singularity-connected-platform-title">
-              Shared context across every stage of the response.
-            </h2>
-          </div>
-
-          <div className="singularity-platform-grid">
-            {platformCards.map((card) => (
-              <a
-                key={card.name}
-                href={card.href}
-                className={`singularity-platform-card${card.current ? " singularity-platform-card--current" : ""}`}
-                aria-current={card.current ? "page" : undefined}
-              >
-                <div>
-                  <span className="singularity-platform-badge">
-                    {card.badge}
-                  </span>
-                  <h3>{card.name}</h3>
-                  <p>{card.description}</p>
-                </div>
-                <span className="singularity-platform-card-link">
-                  {card.cta}{" "}
-                  {!card.current && <ArrowRight size={15} aria-hidden="true" />}
-                </span>
-              </a>
-            ))}
-          </div>
-
-          <div className="singularity-closing-panel">
-            <div className="singularity-closing-copy">
-              <h2>
-                See how shared operational context guides coordinated action.
-              </h2>
-            </div>
-            <div className="singularity-closing-actions">
-              <a
-                className="button"
-                href={demoUrl}
-                onClick={() =>
-                  trackEvent("cta_demo_click", {
-                    placement: "singularity_closing",
-                    destination: demoUrl,
-                  })
-                }
-              >
-                Request a demo <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            </div>
           </div>
         </div>
       </section>

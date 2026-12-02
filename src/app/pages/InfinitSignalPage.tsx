@@ -105,41 +105,6 @@ const infinitSignalPoints = [
   "Passes reliable information into Singularity.",
 ];
 
-const platformCards = [
-  {
-    name: "Infinit-Signal",
-    href: "/infinit-signal",
-    current: true,
-    badge: "Current page",
-    description: "Reliable data from your existing systems.",
-    cta: "Viewing Infinit-Signal",
-  },
-  {
-    name: "Singularity",
-    href: "/singularity",
-    current: false,
-    badge: "Shared context",
-    description: "Understand your equipment in context.",
-    cta: "Explore Singularity",
-  },
-  {
-    name: "Infinit-Flow",
-    href: "/infinit-flow",
-    current: false,
-    badge: "Coordinated response",
-    description: "Keep work moving across teams and systems.",
-    cta: "Explore Infinit-Flow",
-  },
-  {
-    name: "Infinit-Control",
-    href: "/infinit-control",
-    current: false,
-    badge: "Operational visibility",
-    description: "See what needs attention and what changed.",
-    cta: "Explore Infinit-Control",
-  },
-];
-
 export function InfinitSignalPage() {
   const [selectedExampleIndex, setSelectedExampleIndex] = useState(0);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -467,71 +432,6 @@ export function InfinitSignalPage() {
             </div>
           </div>
 
-        </div>
-      </section>
-
-      {/* E. Connected Platform and Closing CTA */}
-      <section
-        className="signal-section signal-section--canvas"
-        aria-labelledby="signal-connected-platform-title"
-      >
-        <div className="wrap">
-          <div className="signal-section-header">
-            <p className="eyebrow">
-              <span className="little-line" />
-              CONNECTED PLATFORM
-            </p>
-            <h2 id="signal-connected-platform-title">
-              One connected platform, built on dependable information.
-            </h2>
-          </div>
-
-          <div className="signal-platform-grid">
-            {platformCards.map((card) => (
-              <a
-                key={card.name}
-                href={card.href}
-                className={`signal-platform-card${card.current ? " signal-platform-card--current" : ""}`}
-                aria-current={card.current ? "page" : undefined}
-              >
-                <div>
-                  <span className="signal-platform-badge">{card.badge}</span>
-                  <h3>{card.name}</h3>
-                  <p>{card.description}</p>
-                </div>
-                <span className="signal-platform-card-link">
-                  {card.cta}{" "}
-                  {!card.current && <ArrowRight size={15} aria-hidden="true" />}
-                </span>
-              </a>
-            ))}
-          </div>
-
-          <div className="signal-closing-panel">
-            <div className="signal-closing-copy">
-              <h2>
-                See how your operating information becomes a foundation for
-                action.
-              </h2>
-            </div>
-            <div className="signal-closing-actions">
-              <a
-                className="button"
-                href={demoUrl}
-                onClick={() =>
-                  trackEvent("cta_demo_click", {
-                    placement: "infinit_signal_closing",
-                    destination: demoUrl,
-                  })
-                }
-              >
-                Request a demo <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-              <a href="/singularity" className="text-link">
-                Explore Singularity <ArrowRight size={17} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
         </div>
       </section>
     </main>

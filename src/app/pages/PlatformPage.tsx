@@ -426,14 +426,6 @@ export function PlatformPage() {
             </div>
           </div>
         </section>
-
-        <section className="closing wrap pf-closing" aria-labelledby="pf-closing-title">
-          <div>
-            <h2 id="pf-closing-title">See how Last Mile could work in your operation.</h2>
-            <p>Bring one problem your team spends too much time chasing. We’ll walk through the platform and discuss how it could fit your equipment, systems, and people.</p>
-          </div>
-          <a className="button closing-button" href={demoUrl} onClick={() => trackEvent("cta_demo_click", { placement: "platform_closing", destination: demoUrl })}>Request a demo <ArrowUpRight size={16} aria-hidden="true" /></a>
-        </section>
       </main>
     </>
   );

@@ -82,41 +82,6 @@ const handoffPreservedItems = [
   },
 ] as const;
 
-const connectedProducts = [
-  {
-    step: "01",
-    name: "Infinit-Signal",
-    role: "Reliable data",
-    summary: "Reliable data from your existing systems.",
-    href: "/infinit-signal",
-    current: false,
-  },
-  {
-    step: "02",
-    name: "Singularity",
-    role: "The operational world model",
-    summary: "Understand your equipment in context.",
-    href: "/singularity",
-    current: false,
-  },
-  {
-    step: "03",
-    name: "Infinit-Flow",
-    role: "Coordinated work",
-    summary: "Keep work moving across teams and systems.",
-    href: "/infinit-flow",
-    current: true,
-  },
-  {
-    step: "04",
-    name: "Infinit-Control",
-    role: "Role-based visibility",
-    summary: "See what needs attention and what changed.",
-    href: "/infinit-control",
-    current: false,
-  },
-] as const;
-
 export function InfinitFlowPage() {
   const demoUrl = "/demo?source=infinit-flow";
   const pageDescription =
@@ -229,15 +194,6 @@ export function InfinitFlowPage() {
               sizes="(max-width: 900px) calc(100vw - 96px), 760px"
             />
 
-            <p className="flow-routing-caption">
-              <span className="flow-routing-caption-note">
-                Configured connections to your existing operational, work, and
-                notification systems are scoped during implementation. Returned
-                updates and completed work provide evidence for the next check; they
-                do not automatically establish physical recovery.
-              </span>
-            </p>
-
             {/* Simple editorial columns below the image */}
             <div
               className="flow-routing-breakdown"
@@ -341,89 +297,6 @@ export function InfinitFlowPage() {
                   </div>
                 ))}
               </dl>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* D. Connected Platform Context & Closing CTA */}
-      <section
-        className="flow-section flow-section--canvas"
-        aria-labelledby="flow-platform-title"
-      >
-        <div className="wrap">
-          <div className="flow-section-header">
-            <p className="eyebrow">
-              <span className="little-line" />
-              CONNECTED PLATFORM
-            </p>
-            <h2 id="flow-platform-title">
-              Where Infinit-Flow fits in Last Mile.
-            </h2>
-            <p className="flow-section-lead">
-              Infinit-Flow turns shared operational context from Singularity
-              into coordinated work, and hands live response progress and outcome
-              checks to Infinit-Control.
-            </p>
-          </div>
-
-          <div
-            className="flow-platform-grid"
-            role="list"
-            aria-label="Last Mile platform products"
-          >
-            {connectedProducts.map((product) => (
-              <article
-                key={product.name}
-                role="listitem"
-                className={`flow-platform-card${
-                  product.current ? " is-current" : ""
-                }`}
-              >
-                <div className="flow-platform-card-top">
-                  <span className="flow-platform-step">{product.step}</span>
-                  {product.current ? (
-                    <span className="flow-platform-badge">Current page</span>
-                  ) : null}
-                </div>
-                <h3>{product.name}</h3>
-                <p className="flow-platform-role">{product.role}</p>
-                <p className="flow-platform-summary">{product.summary}</p>
-                {!product.current ? (
-                  <a href={product.href} className="text-link">
-                    Explore {product.name}{" "}
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </a>
-                ) : null}
-              </article>
-            ))}
-          </div>
-
-          <div className="flow-closing-panel">
-            <div className="flow-closing-copy">
-              <p className="eyebrow">
-                <span className="little-line" />
-                NEXT STEP
-              </p>
-              <h2>See how work and approvals stay connected.</h2>
-              <p>
-                Walk through an operational issue from initial context through
-                routing, approvals, execution, and post-work verification.
-              </p>
-            </div>
-            <div className="flow-closing-actions">
-              <a
-                className="button"
-                href={demoUrl}
-                onClick={() =>
-                  trackEvent("cta_demo_click", {
-                    placement: "infinit_flow_closing",
-                    destination: demoUrl,
-                  })
-                }
-              >
-                Request a demo <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
             </div>
           </div>
         </div>

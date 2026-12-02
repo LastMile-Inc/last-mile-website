@@ -86,45 +86,6 @@ const milestoneStates: Array<{
   },
 ];
 
-const connectedProducts = [
-  {
-    step: "01",
-    name: "Infinit-Signal",
-    role: "Reliable data from your existing systems",
-    summary:
-      "Collects operational information, checks its quality, and preserves where it came from and when it happened.",
-    href: "/infinit-signal",
-    current: false,
-  },
-  {
-    step: "02",
-    name: "Singularity",
-    role: "Understand your equipment in context",
-    summary:
-      "Connects equipment, relationships, history, work, and outcome evidence in a shared operational world model.",
-    href: "/singularity",
-    current: false,
-  },
-  {
-    step: "03",
-    name: "Infinit-Flow",
-    role: "Keep work moving across teams and systems",
-    summary:
-      "Coordinates tasks, approvals, and authorized automated steps across people and connected systems.",
-    href: "/infinit-flow",
-    current: false,
-  },
-  {
-    step: "04",
-    name: "Infinit-Control",
-    role: "See what needs attention and what changed",
-    summary:
-      "Gives each role a clear view of operating conditions, responsibilities, work, and results.",
-    href: "/infinit-control",
-    current: true,
-  },
-] as const;
-
 export function InfinitControlPage() {
   const demoUrl = "/demo?source=infinit-control";
   const pageDescription =
@@ -473,89 +434,6 @@ export function InfinitControlPage() {
                   <ArrowRight size={15} aria-hidden="true" />
                 </a>
               </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* E. Connected Platform Context & Closing CTA */}
-      <section
-        className="control-section"
-        aria-labelledby="control-platform-title"
-      >
-        <div className="wrap">
-          <div className="control-section-header">
-            <p className="eyebrow">
-              <span className="little-line" />
-              CONNECTED PLATFORM
-            </p>
-            <h2 id="control-platform-title">
-              Where Infinit-Control fits in Last Mile.
-            </h2>
-            <p className="control-section-lead">
-              Infinit-Control brings qualified signals from Infinit-Signal,
-              shared operational context from Singularity, and coordinated work
-              from Infinit-Flow into role-specific views.
-            </p>
-          </div>
-
-          <div
-            className="control-platform-grid"
-            role="list"
-            aria-label="Last Mile platform products"
-          >
-            {connectedProducts.map((product) => (
-              <article
-                key={product.name}
-                role="listitem"
-                className={`control-platform-card${
-                  product.current ? " is-current" : ""
-                }`}
-              >
-                <div className="control-platform-card-top">
-                  <span className="control-platform-step">{product.step}</span>
-                  {product.current ? (
-                    <span className="control-platform-badge">Current page</span>
-                  ) : null}
-                </div>
-                <h3>{product.name}</h3>
-                <p className="control-platform-role">{product.role}</p>
-                <p className="control-platform-summary">{product.summary}</p>
-                {!product.current ? (
-                  <a href={product.href} className="text-link">
-                    Explore {product.name}{" "}
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </a>
-                ) : null}
-              </article>
-            ))}
-          </div>
-
-          <div className="control-closing-panel">
-            <div className="control-closing-copy">
-              <p className="eyebrow">
-                <span className="little-line" />
-                NEXT STEP
-              </p>
-              <h2>See how every role stays aligned on the response.</h2>
-              <p>
-                Bring an operational challenge from your facility and see how
-                conditions, ownership, work status, and outcome evidence connect.
-              </p>
-            </div>
-            <div className="control-closing-actions">
-              <a
-                className="button"
-                href={demoUrl}
-                onClick={() =>
-                  trackEvent("cta_demo_click", {
-                    placement: "infinit_control_closing",
-                    destination: demoUrl,
-                  })
-                }
-              >
-                Request a demo <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
             </div>
           </div>
         </div>

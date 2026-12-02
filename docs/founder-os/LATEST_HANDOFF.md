@@ -1,6 +1,14 @@
 # Latest handoff
 
-Updated: 2026-12-01
+Updated: 2026-12-02
+
+## Closing sections removed (2026-12-02, ninth change on the same branch)
+
+- The four product pages no longer have the `CONNECTED PLATFORM` cards or the closing call-to-action panel. `/platform` no longer has its closing call to action.
+- `/infinit-flow` no longer shows the note about configured connections and completed work not establishing recovery.
+- `/how-it-works` no longer has the `Explore cooling reference` link or the closing `LET’S GO THE LAST MILE` section.
+- Statements in the sections below that these were kept are superseded. The styles for the removed sections remain in the page stylesheets unused. The page contracts under `content-source/pages/` still describe the removed sections in places; the decision log entry for 2026-12-02 is the current record.
+- `npm run validate` passes. Not checked in a browser.
 
 ## Infinit-Flow and Singularity images (2026-12-01, eighth change on the same branch)
 

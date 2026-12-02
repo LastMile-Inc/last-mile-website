@@ -1,5 +1,16 @@
 # Decision log
 
+## 2026-12-02 — Closing sections removed from product, platform, and How it works pages
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- **`/infinit-signal`, `/singularity`, `/infinit-flow`, `/infinit-control`.** The final section is removed: the `CONNECTED PLATFORM` heading, the four product cards that linked to the sibling product pages, and the closing call-to-action panel with its `Request a demo` button. Each page now ends with its last content section.
+- **`/platform`.** The closing call to action (`See how Last Mile could work in your operation.`) is removed. The page has no `Connected Platform` section; `#products` and `#built-for-your-operation` are unchanged.
+- **`/infinit-flow`.** The note `Configured connections to your existing operational, work, and notification systems are scoped during implementation. Returned updates and completed work provide evidence for the next check; they do not automatically establish physical recovery.` is removed. That sentence was the page's visible qualifier that connections are scoped per implementation and that completed work does not by itself establish recovery (the `Exclusions` in `content-source/pages/infinit-flow.md`). The `What every handoff preserves` list further down still says closing a work order only records that the task finished.
+- **`/how-it-works`.** The `Explore cooling reference` link and the closing `LET’S GO THE LAST MILE` section are removed. This reverses the 2026-12-01 choice to keep one link to the cooling use case; the use-case page is unchanged and still reachable from Resources, Industries, Use cases, and `/infinit-control`.
+- **Effect on navigation.** These pages no longer end with a demo button; the header's `Request a demo` and each hero's button remain. The product pages no longer link to each other at the bottom; the Platform menu and the footer still do.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
 ## 2026-12-01 — Infinit-Flow and Singularity: supplied screens replace the concept illustrations
 
 Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only):
