@@ -7,9 +7,9 @@ import {
   GitBranch,
   Users,
 } from "lucide-react";
-import { ProductViewFigure } from "@/app/components/makeover/ProductViews";
+import { ProductViewExplorer, ProductViewFigure } from "@/app/components/makeover/ProductViews";
 import { SEO } from "@/app/components/SEO";
-import { productViews } from "@/app/content/productViews";
+import { productViews, productViewSets } from "@/app/content/productViews";
 import { trackEvent } from "@/app/lib/analytics";
 import { createBreadcrumbSchema, createProductSchema } from "@/app/lib/structuredData";
 import "@/styles/singularity-page.css";
@@ -142,31 +142,12 @@ export function SSOMPage() {
           </div>
         </div>
 
-        <figure className="singularity-hero-figure">
-          <div className="singularity-hero-media">
-            <picture>
-              <source
-                type="image/avif"
-                srcSet="/images/platform/platform-singularity-640.avif 640w, /images/platform/platform-singularity-960.avif 960w, /images/platform/platform-singularity-1280.avif 1280w, /images/platform/platform-singularity-1448.avif 1448w"
-                sizes="(max-width: 1080px) calc(100vw - 64px), 580px"
-              />
-              <source
-                type="image/webp"
-                srcSet="/images/platform/platform-singularity-640.webp 640w, /images/platform/platform-singularity-960.webp 960w, /images/platform/platform-singularity-1280.webp 1280w, /images/platform/platform-singularity-1448.webp 1448w"
-                sizes="(max-width: 1080px) calc(100vw - 64px), 580px"
-              />
-              <img
-                src="/images/platform/platform-singularity.png"
-                alt="Water facility engineers reviewing how equipment, systems, and readings relate"
-                width={1448}
-                height={1086}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
-          </div>
-        </figure>
+        <ProductViewFigure
+          view={productViews.trendChart}
+          className="singularity-hero-shot"
+          sizes="(max-width: 1080px) calc(100vw - 64px), 600px"
+          priority
+        />
       </section>
 
       {/* B. Main Explanatory Image */}
@@ -191,10 +172,23 @@ export function SSOMPage() {
           </div>
 
           <div className="singularity-record-figure">
-            <ProductViewFigure
-              view={productViews.trendChart}
-              sizes="(max-width: 1160px) calc(100vw - 120px), 1040px"
-            />
+            {/* The product explorer, moved here from /platform. */}
+            <div className="singularity-tour" id="product-tour">
+              <header className="singularity-tour-header">
+                <p className="eyebrow">
+                  <span className="little-line" /> EXPLORE THE PRODUCT
+                </p>
+                <h3>From the whole operation to the individual asset.</h3>
+                <p>
+                  See where attention is needed, bring the equipment into context, and examine how its operating conditions have changed.
+                </p>
+              </header>
+              <ProductViewExplorer
+                views={productViewSets.platformTour}
+                label="Product views"
+                sizes="(max-width: 1200px) calc(100vw - 110px), 1120px"
+              />
+            </div>
 
             <p className="singularity-record-caption">
               <span>

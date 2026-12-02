@@ -472,12 +472,13 @@
       "allowedRoutes": [
         "/",
         "/platform",
+        "/singularity",
         "/infinit-control"
       ],
       "uses": [
         {
-          "route": "/platform",
-          "sourceFile": "src/app/pages/PlatformPage.tsx",
+          "route": "/singularity",
+          "sourceFile": "src/app/pages/SSOMPage.tsx",
           "wording": "See where attention is needed, bring the equipment into context, and examine how its operating conditions have changed."
         }
       ]

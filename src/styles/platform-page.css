@@ -9,15 +9,6 @@ body.lm-makeover .lm-platform .pf-hero h1{font-size:clamp(38px,4vw,58px);line-he
 body.lm-makeover .lm-platform .pf-lead{font-size:18px;line-height:1.58;color:var(--lm-copy);margin-top:16px;max-width:720px}
 body.lm-makeover .lm-platform .pf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:22px}
 
-/* Product explorer (#product-tour) */
-body.lm-makeover .lm-platform .pf-tour{padding-block:40px 64px;border-top:1px solid var(--lm-wash)}
-body.lm-makeover .lm-platform .pf-tour-header{max-width:780px;margin-bottom:26px}
-body.lm-makeover .lm-platform .pf-tour-header h2{margin-top:16px;text-wrap:balance}
-body.lm-makeover .lm-platform .pf-tour-lead{font-size:18px;line-height:1.6;color:var(--lm-copy);margin-top:16px;max-width:700px}
-
-/* Restrained product-information optionality label */
-body.lm-makeover .lm-platform .pf-optional-label{display:inline-flex;align-items:center;padding:2px 8px;font-size:11px;font-weight:600;line-height:1.4;letter-spacing:.4px;text-transform:none;color:var(--lm-copy);background:var(--lm-surface);border:1px solid var(--lm-steel);border-radius:3px}
-
 /* Products */
 body.lm-makeover .lm-platform .pf-products{background:var(--lm-canvas);padding-block:72px 40px}
 body.lm-makeover .lm-platform .pf-products-header{max-width:720px;margin-bottom:24px}
@@ -106,8 +97,6 @@ body.lm-makeover .lm-platform .pf-actions .button,body.lm-makeover .lm-platform 
 }
 @media(max-width:800px){
   body.lm-makeover .lm-platform .pf-hero{padding-block:36px 32px}
-  body.lm-makeover .lm-platform .pf-tour{padding-block:32px 48px}
-  body.lm-makeover .lm-platform .pf-tour-lead{font-size:17px}
   body.lm-makeover .lm-platform .pf-products{padding-block:52px 24px}
   body.lm-makeover .lm-platform .pf-product{padding-block:48px}
   body.lm-makeover .lm-platform .pf-operation{padding-block:56px 48px}

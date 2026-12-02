@@ -10,6 +10,10 @@ Updated: 2026-12-02
 
 Compact `What’s at stake` panel on all four tabs; Accountable Operations Loop image in part 3 of the inline use case; stage number and title on one line; section text at full width; the concept-article link and reference source hidden on this page; the Manufacturing question block and the page's closing section removed. `OperatingUseCaseBody` takes an `embedded` flag for the Industries presentation, so the standalone use-case pages are unchanged. `scripts/prepare-loop-image.py` writes the two smaller loop images. Checked in a browser at 1440 only.
 
+## Explorer moved to Singularity (2026-12-02, sixteenth change on the same branch)
+
+`/platform`: explorer section and the Infinit-Flow `Optional` label removed; the four products follow the hero. `/singularity`: hero uses `productViews.trendChart`; the explorer (`productViewSets.platformTour`) renders inside `.singularity-record-figure` with styles `.singularity-tour*` in `singularity-page.css`. `CLM-CTRL-004` use and allowed routes, image inventory placements, and tests updated. The page now shows two similar trend charts (hero, and the explorer's Asset Trend tab). Unused `.singularity-hero-figure`/`-media` rules remain in the stylesheet.
+
 ## Home hero and Industries polish (2026-12-02, fifteenth change on the same branch)
 
 Home: eyebrow now `PLATFORM FOR INDUSTRIAL OPERATIONS`; heading on two lines (ink, then blue) with a fluid size scoped to `.lm-home` in `website-review.css`; `Municipal wastewater` added as the fourth industry tab. Industries: loop labels are positioned as percentages of the artwork in `supporting-pages.css` (no numbers), stage-card numbers are 18px like the titles, and the fit band is compact. Checked in a browser at 1440, 1210, 1040, and 390 pixels wide.

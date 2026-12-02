@@ -115,8 +115,14 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.match(infinitSignal, /From incoming signals to meaningful context\./);
   assert.match(infinitSignal, /alt="Packaging-line cameras and sensors with graphics showing organized operating information\."/);
   assert.doesNotMatch(infinitSignal, /Step 1 of 4|COR-DC-04182|NBIRTH|DBIRTH|NDEATH|DDEATH|NodeId|SSOM-conformant CORs|Kubernetes|OpenShift/);
-  assert.match(singularity, /platform-singularity/);
-  assert.match(singularity, /view=\{productViews\.trendChart\}/);
+  // Directed 2026-12-02: the trend chart is the Singularity hero, and the product explorer
+  // moved from /platform into the shared-context section. Infinit-Flow has no "Optional" badge.
+  assert.doesNotMatch(singularity, /platform-singularity/);
+  assert.match(singularity, /view=\{productViews\.trendChart\}[\s\S]*?priority/);
+  assert.match(singularity, /<ProductViewExplorer\s+views=\{productViewSets\.platformTour\}/);
+  assert.match(singularity, /From the whole operation to the individual asset\./);
+  assert.doesNotMatch(platform, /ProductViewExplorer|platformTour|pf-tour|pf-optional-label|optional: true/);
+  assert.match(platform, /<\/section>\s*<section className="pf-products" id="products"/, "the four products follow the hero");
   assert.doesNotMatch(singularity, /semantic-operating-record-v3/);
   assert.match(singularity, /Give your team the context they need\./);
   assert.match(singularity, /Different sources\. One connected understanding\./);

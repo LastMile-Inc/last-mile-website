@@ -143,12 +143,11 @@
       },
       "originalBytes": 2632219,
       "originalSha256": "ee3608717f3c001a",
-      "route": "/platform, /singularity",
+      "route": "/platform",
       "routes": [
-        "/platform",
-        "/singularity"
+        "/platform"
       ],
-      "placement": "Platform Singularity section and /singularity hero",
+      "placement": "Platform Singularity section",
       "alt": "Concept illustration of water facility engineers reviewing how equipment, systems, and readings relate",
       "caption": "Concept illustration",
       "deliveryFiles": [
@@ -162,7 +161,7 @@
         "public/images/platform/platform-singularity-1448.webp",
         "public/images/platform/platform-singularity.png"
       ],
-      "notes": "4:3 aspect ratio (1448x1086 native). Shared across Platform Singularity section and /singularity hero."
+      "notes": "4:3 aspect ratio (1448x1086 native). Shown in the Platform Singularity section. It was also the /singularity hero until 2026-12-02, when the trend-chart product view replaced it there."
     },
     {
       "status": "active",
@@ -180,7 +179,7 @@
       "routes": [
         "/singularity"
       ],
-      "placement": "/singularity section `Different sources. One connected understanding.`, above its caption and three cards",
+      "placement": "/singularity hero (since 2026-12-02; previously in the section `Different sources. One connected understanding.`)",
       "alt": "Trend chart for Transformer T2 showing load and top-oil temperature over 24 hours against their warning and breach limits, with the conditions raised in that period.",
       "caption": null,
       "crops": [
@@ -332,11 +331,11 @@
       },
       "originalBytes": 575381,
       "originalSha256": "2185581a34b7cbcc",
-      "route": "/platform",
+      "route": "/singularity",
       "routes": [
-        "/platform"
+        "/singularity"
       ],
-      "placement": "Platform product explorer (Asset detail). Replaced on the Infinit-Control hero on 2026-12-01 by the transformer decision list crop.",
+      "placement": "Product explorer (Asset detail), on /singularity since 2026-12-02 and on /platform before that. Replaced on the Infinit-Control hero on 2026-12-01 by the transformer decision list crop.",
       "alt": "Asset detail for Transformer T2 with its condition, current readings and two active conditions.",
       "caption": null,
       "crops": [
@@ -394,11 +393,11 @@
       },
       "originalBytes": 436497,
       "originalSha256": "ac2ca527dab2934a",
-      "route": "/platform",
+      "route": "/singularity",
       "routes": [
-        "/platform"
+        "/singularity"
       ],
-      "placement": "Platform product explorer (Equipment trends)",
+      "placement": "Product explorer (Asset Trend), on /singularity since 2026-12-02 and on /platform before that",
       "alt": "Trend chart of Transformer T2’s load, top-oil and hot-spot readings over 24 hours against their warning and breach limits.",
       "caption": null,
       "crops": [

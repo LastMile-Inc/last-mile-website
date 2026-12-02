@@ -1,5 +1,15 @@
 # Decision log
 
+## 2026-12-02 — Product explorer moves from Platform to Singularity
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- **`/platform`.** The `EXPLORE THE PRODUCT` explorer is removed, so `Four products. One connected operation.` follows the hero. The `Optional` label beside Infinit-Flow is removed; the sentence `Infinit-Flow is an optional addition to the Last Mile platform.` further down the page is unchanged.
+- **`/singularity`.** The hero image is now the Trend Chart product view (previously in the `SHARED OPERATIONAL CONTEXT` section), replacing the water-facility concept illustration, which remains in use on `/platform`. The explorer (eyebrow, heading, body, `Asset Detail` and `Asset Trend` selectors and images) sits in the `SHARED OPERATIONAL CONTEXT` section where the Trend Chart was, above the existing caption and three cards.
+- **Claim record.** `CLM-CTRL-004` (the explorer's body sentence) is now recorded as used on `/singularity`, and `/singularity` is added to its allowed routes. Wording and maturity are unchanged.
+- **Open point carried forward.** The Trend Chart source is a design mockup; it is now the first image on the page.
+
+Source of truth updated first: `content-source/pages/platform.md` and `content-source/pages/singularity.md`. Not authorized: merge, publication, or deployment.
+
 ## 2026-12-02 — Home hero wording and fourth industry; Industries polish
 
 Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):

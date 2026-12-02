@@ -30,7 +30,9 @@ Write for operators and managers. Product names may appear; explain each immedia
 
 The hero is the stacked introduction only. The product explorer follows it directly.
 
-## 1a. Product explorer (`#product-tour`)
+## 1a. Product explorer (`#product-tour`) — moved to `/singularity` on 2026-12-02
+
+**Directed on 2026-12-02 (supersedes everything else in this section and the `Optional` label instructions in section 2):** the product explorer is no longer on `/platform`. Its eyebrow, heading, body, two selectors, and images are shown on `/singularity` inside the `SHARED OPERATIONAL CONTEXT` section (see `content-source/pages/singularity.md`). On `/platform` the four-product section (`#products`) follows the hero directly. The `Optional` label beside the `Infinit-Flow` identifier is removed; the sentence `Infinit-Flow is an optional addition to the Last Mile platform.` in `#built-for-your-operation` is unchanged. The remainder of this section is kept as the record of the explorer's content.
 
 Directed on 2026-11-22: the large platform illustration below the introduction is replaced by a screenshot explorer so the page leads with the actual interface.
 

@@ -1,8 +1,7 @@
 import type { ComponentType } from "react";
 import { ArrowRight, ArrowUpRight, Check, LayoutDashboard, Network, RadioTower, Workflow } from "lucide-react";
-import { ProductViewExplorer, ProductViewFigure } from "@/app/components/makeover/ProductViews";
+import { ProductViewFigure } from "@/app/components/makeover/ProductViews";
 import { SEO } from "@/app/components/SEO";
-import { productViewSets } from "@/app/content/productViews";
 import { incidentViews } from "@/app/content/transformerIncident";
 import { trackEvent } from "@/app/lib/analytics";
 import { createBreadcrumbSchema, createProductSchema } from "@/app/lib/structuredData";
@@ -49,7 +48,6 @@ const protocolLogos = [
 type Product = {
   id: string;
   name: string;
-  optional?: boolean;
   icon: ComponentType<{ size?: number; "aria-hidden"?: boolean | "true" }>;
   headline: string;
   body: string;
@@ -117,7 +115,6 @@ const products: Product[] = [
   {
     id: "infinit-flow",
     name: "Infinit-Flow",
-    optional: true,
     icon: Workflow,
     headline: "Turn the next step into organized work.",
     body: "Infinit-Flow helps your team assign work, get approvals, and coordinate tasks across people and systems. Approved tasks can run automatically where configured, while your team stays informed.",
@@ -169,15 +166,6 @@ export function PlatformPage() {
           />
         </section>
 
-        <section className="pf-tour wrap" id="product-tour" aria-labelledby="pf-tour-title">
-          <header className="pf-tour-header">
-            <p className="eyebrow"><span className="little-line" /> EXPLORE THE PRODUCT</p>
-            <h2 id="pf-tour-title">From the whole operation to the individual asset.</h2>
-            <p className="pf-tour-lead">See where attention is needed, bring the equipment into context, and examine how its operating conditions have changed.</p>
-          </header>
-          <ProductViewExplorer views={productViewSets.platformTour} label="Product views" sizes="(max-width: 1200px) calc(100vw - 74px), 1120px" />
-        </section>
-
         <section className="pf-products" id="products" aria-labelledby="pf-products-title">
           <div className="wrap">
             <header className="pf-products-header">
@@ -186,13 +174,12 @@ export function PlatformPage() {
                 One connected operation.
               </h2>
             </header>
-            {products.map(({ id, name, optional, icon: Icon, headline, body, capabilities, href, linkLabel, imageBasename, imageAlt }) => (
+            {products.map(({ id, name, icon: Icon, headline, body, capabilities, href, linkLabel, imageBasename, imageAlt }) => (
               <article key={id} className="pf-product" aria-labelledby={`pf-${id}-title`}>
                 <div className="pf-product-copy">
                   <p className="pf-product-name">
                     <Icon size={20} aria-hidden="true" />
                     <span>{name}</span>
-                    {optional && <span className="pf-optional-label">Optional</span>}
                   </p>
                   <h3 id={`pf-${id}-title`}>{headline}</h3>
                   <p>{body}</p>

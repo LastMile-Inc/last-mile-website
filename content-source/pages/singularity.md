@@ -21,7 +21,8 @@ Explain how Singularity connects equipment, conditions, dependencies, history, w
 - **Supporting copy:** `From the moment that Last Mile is implemented, Singularity begins understanding your equipment, how it relates, what has happened and the work underway so that your team will always understand an issue in the right context.`
 - **Primary CTA:** `Book a demo` -> `/demo`
 - **Secondary link:** `Explore the platform` -> `/platform`
-- **Hero visual:** Approved Singularity concept asset (`Smart Water Treatment Plant Monitoring(1).png`, delivered as `platform-singularity` in a `4:3` frame, `1448x1086`).
+- **Hero visual (directed 2026-12-02; supersedes the concept asset below):** the Trend Chart product view (`trend-chart`; at 900 pixels and below, `trend-chart-conditions`), moved up from section B. The `MOCKUP` open point recorded in section B applies here.
+- **Former hero visual (no longer displayed on this page; still used on `/platform`):** Approved Singularity concept asset (`Smart Water Treatment Plant Monitoring(1).png`, delivered as `platform-singularity` in a `4:3` frame, `1448x1086`).
   - **Caption:** `Concept illustration`
   - **Alt:** `Concept illustration of water facility engineers reviewing how equipment, systems, and readings relate`
 
@@ -30,7 +31,8 @@ Explain how Singularity connects equipment, conditions, dependencies, history, w
 - **Eyebrow:** `SHARED OPERATIONAL CONTEXT`
 - **Section headline:** `Different sources. One connected understanding.`
 - **Supporting copy:** `Bring equipment information, readings, relationships, time, and records into a connected view without losing where the information came from.`
-- **Product view (directed 2026-12-01; supersedes the illustration and its three live labels):** the supplied Trend Chart image (`assets/originals/2026-12-product-screenshots/trend-chart.png`), cropped to its panels without the navigation rail, application header, and breadcrumb (`trend-chart`), centred at up to 1040 pixels wide; at 900 pixels and below, the Conditions In Range panel alone (`trend-chart-conditions`). The caption about source identities and the three cards stay beneath it unchanged. **Open point for the founder:** the source is a design mockup, marked `MOCKUP` in its bottom-right corner; the crop stops just above that label. Confirm before public release.
+- **Product explorer (directed 2026-12-02; supersedes the single product view below):** the explorer formerly on `/platform` sits here in place of the Trend Chart image, which moved to the hero. Eyebrow `EXPLORE THE PRODUCT`; heading `From the whole operation to the individual asset.`; body `See where attention is needed, bring the equipment into context, and examine how its operating conditions have changed.` (`CLM-CTRL-004`); two selectors, `Asset Detail` (default) and `Asset Trend`, from `productViewSets.platformTour`. The caption about source identities and the three cards stay beneath it unchanged.
+- **Former product view (2026-12-01 to 2026-12-02; now the hero visual):** the supplied Trend Chart image (`assets/originals/2026-12-product-screenshots/trend-chart.png`), cropped to its panels without the navigation rail, application header, and breadcrumb (`trend-chart`), centred at up to 1040 pixels wide; at 900 pixels and below, the Conditions In Range panel alone (`trend-chart-conditions`). The caption about source identities and the three cards stay beneath it unchanged. **Open point for the founder:** the source is a design mockup, marked `MOCKUP` in its bottom-right corner; the crop stops just above that label. Confirm before public release.
 - **Former explanatory illustration (no longer displayed):** `semantic-operating-record-v3.png` (`1672x941`, delivered as `semantic-operating-record-v3`).
   - **Caption:** `Concept illustration`
 - **Three live labels aligned to the composition:**
