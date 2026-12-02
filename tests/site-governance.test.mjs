@@ -164,6 +164,16 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.doesNotMatch(article, /claimMaturity|reference_architecture|perspective\s*\//i);
 });
 
+test("industries: four tabs, with the compressed-air use case shown on the page under Manufacturing", () => {
+  const explorer = read("src/app/components/makeover/IndustryExplorer.tsx");
+  const ids = [...explorer.matchAll(/\{id: "([a-z-]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(ids, ["manufacturing", "data-centers", "cold-storage", "municipal-wastewater"]);
+  assert.match(explorer, /id: "manufacturing"[^\n]*inlineScenario: "air"/);
+  assert.match(explorer, /<OperatingUseCaseBody scenario=\{operatingScenarios\[item\.inlineScenario\]\}/);
+  // The use case is written once and shared with its own page.
+  assert.match(read("src/app/pages/OperatingUseCasePage.tsx"), /<OperatingUseCaseBody scenario=\{scenario\}/);
+});
+
 test("primary navigation includes keyboard, outside-click, escape, and mobile disclosure behavior", () => {
   const navigation = read("src/app/components/Navbar.tsx");
   assert.match(navigation, /aria-haspopup="menu"/);

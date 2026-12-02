@@ -188,6 +188,67 @@ body.lm-makeover .sector-actions {
   flex-wrap: wrap;
 }
 
+/* Industry explorer: four industries */
+body.lm-makeover .sector-list[data-slot=tabs-list] {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1020px) {
+  body.lm-makeover .sector-list[data-slot=tabs-list] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Industry explorer: a use case shown on the page, under the industry introduction */
+body.lm-makeover .sector-use-case {
+  margin-top: 48px;
+  border: 1px solid var(--lm-steel);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* The use-case sections were built as full-page bands; inside a tab they are tighter and their titles sit below the industry title. */
+body.lm-makeover .sector-use-case .lm-v2-section {
+  padding-block: 52px;
+}
+
+body.lm-makeover .sector-use-case .lm-v2-section + .lm-v2-section {
+  border-top: 1px solid var(--lm-wash);
+}
+
+body.lm-makeover .sector-use-case .lm-v2-container {
+  width: auto;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 40px;
+}
+
+body.lm-makeover .sector-use-case .lm-v2-section__head h2 {
+  margin-top: 14px;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -1px;
+}
+
+body.lm-makeover .sector-use-case .lm-v2-section__head > p:not(.lm-eyebrow) {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+body.lm-makeover .sector-use-case .lm-v2-columns-2 + * {
+  margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+  body.lm-makeover .sector-use-case .lm-v2-section {
+    padding-block: 36px;
+  }
+
+  body.lm-makeover .sector-use-case .lm-v2-container {
+    padding-inline: 16px;
+  }
+}
+
 /* Form next-step helper inside ReviewRoot */
 body.lm-makeover .lm-form__next-step {
   margin-top: 10px;

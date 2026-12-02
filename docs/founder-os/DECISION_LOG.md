@@ -1,5 +1,15 @@
 # Decision log
 
+## 2026-12-02 — Industries: fourth tab, and a use case shown on the page (layout trial)
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- `/industries` has a fourth tab, `Municipal wastewater`. Its title and paragraph reuse the approved introduction of the municipal wastewater use case (`Keep lift-station response coordinated.`). Its audience line, three `What’s at stake` items, and closing question were written for this change and are not yet reviewed copy.
+- **Layout trial, Manufacturing only.** The compressed-air use case is shown on the page directly under the Manufacturing introduction, in place of the link to `/use-cases/manufacturing-compressed-air`. It is the same four parts as the use-case page (what needs attention, who responds, how the response stays connected, how recovery is checked), rendered by one shared component so the scenario is written once. The other three tabs still link to their use-case pages until the layout is approved.
+- The use-case pages and their addresses are unchanged. This supersedes, for Manufacturing, the 2026-10-16 arrangement in which each industry tab links to its reference use case.
+- The Industries page does not carry the use-case page's top notice that the scenario is illustrative; that notice is not part of the shared sections. Decide whether it should appear here when the layout is approved.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
 ## 2026-12-02 — Footer column and the Privacy and Terms pages removed
 
 Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):

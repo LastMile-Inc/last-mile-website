@@ -2,6 +2,10 @@
 
 Updated: 2026-12-02
 
+## Industries layout trial (2026-12-02, eleventh change on the same branch)
+
+`/industries` has a fourth tab, `Municipal wastewater`. Under Manufacturing, the compressed-air use case is now shown on the page beneath the introduction instead of being linked; the other three tabs still link out, pending approval of the layout. The four use-case sections moved into `src/app/components/OperatingUseCaseBody.tsx`, used by both the use-case page and `IndustryExplorer.tsx` (set `inlineScenario` on an industry to show its use case on the page). Three unused fields (`warning`, `response`, `evidence`) were dropped from the industry data. Checked in a browser at 1440 and 390; the use-case page itself was not re-checked visually. On a phone the inline use case is about 6,400 pixels tall and its evidence table scrolls sideways inside its own frame.
+
 ## Footer and legal pages (2026-12-02, tenth change on the same branch)
 
 The footer's `TAKE THE NEXT STEP` column is removed. `/privacy` and `/terms` are removed (routes, page file, sitemap entries), and the inquiry form no longer says `By submitting, you agree to our Privacy Policy and Terms.` Open point for the founder: the site collects contact details and now publishes no privacy policy or terms (see the decision log). `public/sitemap.xml` is committed with this change; it also carries regenerated dates.
