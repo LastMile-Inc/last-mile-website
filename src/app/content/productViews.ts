@@ -110,6 +110,17 @@ export const productViews = {
     mobileImage: crop("equipment-trends-chart", 1956, 1208, [480, 640, 960, 1280]),
     maxDisplayWidth: tourWidth,
   },
+  signalOverview: {
+    id: "signal-overview",
+    label: "Signal overview",
+    alt: "Signal overview showing DNP3, Modbus TCP and OPC UA streams flowing into Singularity, with source status, record counts and pipeline measurements around them.",
+    audience: "customer",
+    published: true,
+    image: crop("signal-overview", 2400, 1692, fullWidths),
+    mobileImage: crop("signal-overview-flow", 1138, 896, [480, 640, 960]),
+    // Nearly as tall as it is wide, so it is drawn narrower than the tour views to stay within one screen.
+    maxDisplayWidth: 1040,
+  },
   cloudOperationsSiteContext: {
     id: "cloud-operations-site-context",
     label: "Site context",

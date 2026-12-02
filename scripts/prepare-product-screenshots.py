@@ -40,6 +40,7 @@ FALLBACK_WIDTH = 1440
 
 NOV = "2026-11-product-screenshots"
 DEC = "2026-12-transformer-incident"
+DEC_VIEWS = "2026-12-product-screenshots"
 
 LC1 = "website-lc1-operations-overview.png"
 LC2 = "website-lc2-infinite-flow.png"
@@ -72,6 +73,11 @@ VIEWS = [
     # Cloud Operations, phones: the Site Footprint panel through its contacts; the top of the Open Issues list.
     {"dir": NOV, "source": "cloud_OPS_hud.png", "basename": "cloud-operations-site-footprint", "box": (2080, 106, 2880, 1050)},
     {"dir": NOV, "source": "cloud_OPS_global.png", "basename": "cloud-operations-open-issues", "box": (24, 132, 676, 960)},
+
+    # Infinit-Signal page: the Signal Overview content area beside the navigation rail and below the
+    # application header; for phones, the Signal Overview panel with the streams flowing into Singularity.
+    {"dir": DEC_VIEWS, "source": "signal-overview.png", "basename": "signal-overview", "box": (480, 108, 2880, 1800)},
+    {"dir": DEC_VIEWS, "source": "signal-overview.png", "basename": "signal-overview-flow", "box": (1080, 108, 2218, 1004)},
 
     # Transformer T2 incident (LC1 to LC7).
     # LC1: top of the Open Issues list beside the Global Overview panel; the issue alone for phones.

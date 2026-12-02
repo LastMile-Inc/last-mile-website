@@ -2,6 +2,10 @@
 
 Updated: 2026-12-01
 
+## Infinit-Signal product view (2026-12-01, sixth change on the same branch)
+
+On `/infinit-signal`, the Signal Overview product capture replaces the concept illustration under `From incoming signals to meaningful context.`; the three columns of text stay beneath it. The labels that sat over the old illustration are gone. The capture's Pipeline Custody panel reads `Infinite Signal` (open point). The overlay styles for the old illustration remain in `infinit-signal-page.css` unused, and its image files remain in `public/images/platform/` unreferenced. Checked in a browser at 1440 and 390.
+
 ## Platform page changes (2026-12-01, fifth change on the same branch)
 
 On `/platform`: the hero is two columns with the LC1 operations overview on the right (content area only, no navigation rail or application header; the globe with the T2 callout at 900 pixels and below). The tour has two selectors, `Asset Detail` and `Asset Trend`; the `Operations overview` tab is gone and `Ops.png` is unpublished. The collapsed `How the four products work together` section and its illustration are removed. `Your systems. Your standards.` stays on one line in its heading. Statements about the Platform tour and the illustration in the sections below are superseded. Checked in a browser at 1440 and 390.

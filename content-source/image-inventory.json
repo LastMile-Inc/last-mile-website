@@ -70,35 +70,32 @@
     },
     {
       "status": "active",
-      "deliveryBasename": "signal-handoff-web-v3",
-      "sourceFilename": "Futuristic Factory-to-AI Data Pipeline.png",
-      "canonicalSpecName": "Futuristic Factory-to-AI Data Pipeline.png",
-      "preservedOriginalPath": "assets/originals/2026-10-approved/Futuristic Factory-to-AI Data Pipeline.png",
+      "deliveryBasename": "signal-overview",
+      "sourceFilename": "signal overview (2).png",
+      "canonicalSpecName": "signal-overview.png",
+      "preservedOriginalPath": "assets/originals/2026-12-product-screenshots/signal-overview.png",
       "originalDimensions": {
-        "width": 1672,
-        "height": 941
+        "width": 2880,
+        "height": 1800
       },
-      "originalBytes": 2031717,
-      "originalSha256": "4aeaa09d6c823339",
+      "originalBytes": 565648,
+      "originalSha256": "df717dffecc1a6ea",
       "route": "/infinit-signal",
       "routes": [
         "/infinit-signal"
       ],
-      "placement": "/infinit-signal main explanatory illustration",
-      "alt": "Conceptual illustration showing factory equipment signals entering Infinit-Signal for five qualification checks, connecting into Singularity for shared operational context, and supporting coordinated work and oversight in Infinit-Flow and Infinit-Control.",
-      "caption": "Concept illustration",
-      "deliveryFiles": [
-        "public/images/platform/signal-handoff-web-v3-640.avif",
-        "public/images/platform/signal-handoff-web-v3-640.webp",
-        "public/images/platform/signal-handoff-web-v3-960.avif",
-        "public/images/platform/signal-handoff-web-v3-960.webp",
-        "public/images/platform/signal-handoff-web-v3-1280.avif",
-        "public/images/platform/signal-handoff-web-v3-1280.webp",
-        "public/images/platform/signal-handoff-web-v3-1672.avif",
-        "public/images/platform/signal-handoff-web-v3-1672.webp",
-        "public/images/platform/signal-handoff-web-v3.png"
+      "placement": "/infinit-signal section `From incoming signals to meaningful context.`, above the three editorial columns",
+      "alt": "Signal overview showing DNP3, Modbus TCP and OPC UA streams flowing into Singularity, with source status, record counts and pipeline measurements around them.",
+      "caption": null,
+      "crops": [
+        { "basename": "signal-overview", "box": [480, 108, 2880, 1800], "size": "2400x1692", "widths": [480, 640, 960, 1280, 1920, 2400], "use": "Content area beside the navigation rail and below the application header" },
+        { "basename": "signal-overview-flow", "box": [1080, 108, 2218, 1004], "size": "1138x896", "widths": [480, 640, 960, 1138], "use": "900px and below: the Signal Overview panel with the streams flowing into Singularity" }
       ],
-      "notes": "16:9 aspect ratio (1672x941 native). Cleaned replacement for ai-ready-handoff-v2.png with live HTML/SVG region headings and qualification row labels."
+      "deliveryFiles": [
+        "public/images/product-views/signal-overview.jpg",
+        "public/images/product-views/signal-overview-flow.jpg"
+      ],
+      "notes": "Product capture supplied 2026-12-01 (saved without spaces in its name); it replaces the AI-generated concept illustration signal-handoff-web-v3 and the live labels that were positioned over it. Published as panel-edge crops only, each delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Open point: inside the Pipeline Custody panel the `Protocol Agent` value reads `Infinite Signal`, which differs from the public product name Infinit-Signal; it is shown as captured."
     },
     {
       "status": "active",
@@ -841,6 +838,19 @@
       "originalSha256": "50578610ee0289be",
       "displayedOn": [],
       "notes": "Superseded on 2026-11-22 on /infinit-control by the product screenshot operations-overview-map (shared oversight section). Delivery files under public/images/platform/mission-control-v2* are no longer referenced by any route."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "Futuristic Factory-to-AI Data Pipeline.png",
+      "preservedOriginalPath": "assets/originals/2026-10-approved/Futuristic Factory-to-AI Data Pipeline.png",
+      "originalDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "originalBytes": 2031717,
+      "originalSha256": "4aeaa09d6c823339",
+      "displayedOn": [],
+      "notes": "Concept illustration (signal-handoff-web-v3). Replaced on /infinit-signal on 2026-12-01 by the Signal Overview product capture. Delivery files under public/images/platform/signal-handoff-web-v3* are no longer referenced by any route."
     },
     {
       "status": "superseded_not_displayed",

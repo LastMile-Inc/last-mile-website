@@ -100,8 +100,8 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
     assert.ok(platform.includes(basename), `PlatformPage missing ${basename}`);
   }
   assert.match(infinitSignal, /platform-infinit-signal/);
-  assert.match(infinitSignal, /signal-handoff-web-v3/);
-  assert.doesNotMatch(infinitSignal, /ai-ready-handoff-v2/);
+  assert.match(infinitSignal, /view=\{productViews\.signalOverview\}/);
+  assert.doesNotMatch(infinitSignal, /ai-ready-handoff-v2|signal-handoff-web-v3/);
   assert.match(infinitSignal, /Make operational data dependable\./);
   assert.match(infinitSignal, /From incoming signals to meaningful context\./);
   assert.match(infinitSignal, /alt="Packaging-line cameras and sensors with graphics showing organized operating information\."/);

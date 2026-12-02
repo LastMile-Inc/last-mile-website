@@ -1,5 +1,11 @@
 # Decision log
 
+## 2026-12-01 — Infinit-Signal: product capture replaces the concept illustration
+
+Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only): on `/infinit-signal`, under `From incoming signals to meaningful context.`, the supplied Signal Overview capture replaces the AI-generated concept illustration (`signal-handoff-web-v3`). The live region headings and five qualification labels that were positioned over the illustration are removed with it, because they pointed at parts of that picture. The three editorial columns stay beneath the new image. The image is the capture's content area without the navigation rail and application header, with the Signal Overview panel alone at 900 pixels and below. Open point: inside the capture, the Pipeline Custody panel reads `Infinite Signal` rather than Infinit-Signal; it is shown as captured. The product-views claim scope (`CLM-CTRL-004`) was not extended to this page; no new claim wording was added.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
 ## 2026-12-01 — Platform page: operations overview in the hero, two-tab tour, illustration section removed
 
 Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only), on `/platform`:
