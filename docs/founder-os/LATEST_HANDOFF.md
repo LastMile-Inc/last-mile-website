@@ -12,7 +12,7 @@ Compact `What’s at stake` panel on all four tabs; Accountable Operations Loop 
 
 ## Home hero headline and portrait (2026-12-02, seventeenth change on the same branch)
 
-Headline is now `The platform industry` / `has been waiting for.`. In `website-review.css` (scoped to `.lm-home`): the heading size is derived from the viewport so each line fits; from 581 pixels up the copy column is `fit-content(60%)` and the portrait card is absolutely positioned at the left of the second column at 100% of the row height, so the copy sets the height. The pale frame on `.hero-visual` is removed. On wide screens this leaves open space to the right of the portrait.
+Headline is now `The platform industry` / `has been waiting for.`. In `website-review.css` (scoped to `.lm-home`): the heading size is derived from the viewport so each line fits; from 581 pixels up the copy column is `fit-content(60%)` and the portrait card is absolutely positioned and centred in the second column at 100% of the row height, so the copy sets the height. The pale frame on `.hero-visual` is removed.
 
 ## Explorer moved to Singularity (2026-12-02, sixteenth change on the same branch)
 

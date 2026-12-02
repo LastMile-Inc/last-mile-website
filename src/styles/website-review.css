@@ -67,14 +67,14 @@ body.lm-makeover .lm-home .home-hero-image img{display:block;width:100%;height:a
 @media(max-width:580px){body.lm-makeover .lm-home .home-hero-image{max-width:100%;padding:10px}body.lm-makeover .lm-home .hero-description{max-width:none}}
 /* Hero photograph (2026-12-02): no pale frame behind the card. Beside the copy, the card is exactly as tall
    as the copy column, from the eyebrow to the bottom of the buttons. The copy column is only as wide as the
-   headline (never more than three fifths of the row), and the card sits directly beside it. */
+   headline (never more than three fifths of the row), and the card is centred in the space between the headline and the right edge (at least 28px clear of each). */
 body.lm-makeover .lm-home .hero-visual{padding:0;background:none;border:0;border-radius:0}
 @media(min-width:581px){
-body.lm-makeover .lm-home .hero{grid-template-columns:fit-content(60%) minmax(0,1fr);gap:clamp(36px,7.5vw,108px)}
+body.lm-makeover .lm-home .hero{grid-template-columns:fit-content(60%) minmax(0,1fr);gap:0}
 body.lm-makeover .lm-home .hero-visual{position:relative;min-height:0}
 /* The paragraph fills the copy column without widening it, so it is exactly as wide as the headline. */
 body.lm-makeover .lm-home .hero-description{width:0;min-width:100%;max-width:none}
-body.lm-makeover .lm-home .home-hero-image{position:absolute;top:0;left:0;height:100%;width:auto;max-width:100%;padding:8px}
+body.lm-makeover .lm-home .home-hero-image{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:calc(100% - 56px);padding:8px}
 body.lm-makeover .lm-home .home-hero-image picture,body.lm-makeover .lm-home .home-hero-image img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
 }
 body.lm-makeover .lm-home .home-response{padding-block:68px 84px;border-top:1px solid var(--lm-wash)}
