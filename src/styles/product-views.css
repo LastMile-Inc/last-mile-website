@@ -26,10 +26,12 @@ body.lm-makeover .lm-shot-frame img {
   height: 100%;
 }
 
+/* A caption is exactly as wide as its image, so its lines break at the image edge. */
 body.lm-makeover .lm-shot-captions {
   display: grid;
   gap: 4px;
   min-width: 0;
+  max-width: var(--lm-shot-max, none);
   margin-top: 12px;
 }
 
@@ -142,6 +144,10 @@ body.lm-makeover .lm-shot-copy p {
   body.lm-makeover .lm-shot-frame {
     max-width: var(--lm-shot-max-phone, var(--lm-shot-max, none));
     aspect-ratio: var(--lm-shot-aspect-phone, var(--lm-shot-aspect));
+  }
+
+  body.lm-makeover .lm-shot-captions {
+    max-width: var(--lm-shot-max-phone, var(--lm-shot-max, none));
   }
 }
 

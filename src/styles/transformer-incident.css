@@ -52,7 +52,6 @@ body.lm-makeover .lm-incident .lm-shot-panel {
 }
 
 body.lm-makeover .lm-incident .lm-shot-caption {
-  max-width: 66ch;
   font-size: 17px;
   font-weight: 400;
   line-height: 1.6;
@@ -85,11 +84,11 @@ body.lm-makeover .lm-incident-close {
   border-top: 1px solid var(--lm-steel);
 }
 
+/* The result and its record run the full width of the chart above them. */
 body.lm-makeover .lm-incident-outcome {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
 }
 
 body.lm-makeover .lm-incident-outcome-copy {
@@ -168,7 +167,6 @@ body.lm-makeover .lm-incident-status dd {
 }
 
 body.lm-makeover .lm-incident-status p {
-  max-width: 62ch;
   font-size: 19px;
   line-height: 1.55;
   color: var(--lm-ink);

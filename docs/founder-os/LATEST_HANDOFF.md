@@ -2,6 +2,10 @@
 
 Updated: 2026-12-01
 
+## Walkthrough text width (2026-12-01, fourth change on the same branch)
+
+On `/how-it-works`, text under each transformer image now runs the full width of that image. Captions match their image's width, including the two narrower crops. In chapter 4 the repair paragraph and the outcome record span the chart instead of sitting in two half-width columns, and the closing sentence fills its column beside the Validation Checks crop. Checked at 1440 only.
+
 ## Example-data lines removed (2026-12-01, third change on the same branch)
 
 Every "example operating data" line is removed from the site: under product images on `/`, `/platform`, `/infinit-flow`, and `/infinit-control`; the team-view line on `/our-service` (the group label above the views stays); and the walkthrough's source line on `/how-it-works`. Statements about a disclosure line in the two sections below are superseded. Open point for the founder before public release: the pages no longer say the screens show example data (see the decision log).
