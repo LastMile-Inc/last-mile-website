@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-12-02 — Legacy branches removed; main is the only branch
+
+Decision (Rodney, 2026-12-02, after the merge below): today's work on `main` is the site, and every other branch is legacy. This supersedes the earlier choice to keep unmerged branches, and the 2026-10-15 instruction to preserve `snapshot/homepage-overhaul-2026-10-15`.
+- **Deleted on GitHub:** `makeover`, `checkpoint/website-parallel-refresh-2026-08-10`, `codex/website-refresh-backup-2026-08-14`, `cursor/product-screenshot-evidence-1094`, `recovery/phase-0-makeover-2026-08-09`, `recovery/pre-phase-4-cleanup-2026-08-10`, `recovery/pre-phase-5-cleanup-2026-08-10`, `recovery/pre-phase-5-main-rebase-2026-08-10`, and the two Dependabot branches, which closes pull requests #19 and #20.
+- **Deleted locally:** `snapshot/homepage-overhaul-2026-10-15` and `backup/local-before-sync`.
+- **Safety copy:** before deletion every branch was saved to one file on the working machine, outside the repository: `last-mile-website-legacy-branches-2026-12-02.bundle` in the projects folder. It is not on GitHub. Deleting it makes the removal permanent.
+- **Not touched:** the two local stashes.
+
 ## 2026-12-02 — Founder approval to merge the review branch into main
 
 Decision (Rodney, 2026-12-02, given in answer to a direct question about the founder-approval gate): `cursor/transformer-incident-walkthrough` is approved for merge into `main`. This supersedes the "Not authorized: merge" notes in today's earlier entries; it covers the merge only.
