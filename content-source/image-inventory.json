@@ -37,48 +37,6 @@
     },
     {
       "status": "active",
-      "deliveryBasename": "platform-overview-illustration",
-      "sourceFilename": "last-mile-platform-overview-placemat.jpg",
-      "canonicalSpecName": "last-mile-platform-overview-placemat.jpg",
-      "preservedOriginalPath": "assets/originals/2026-10-approved/last-mile-platform-overview-placemat.jpg",
-      "originalDimensions": {
-        "width": 1024,
-        "height": 625
-      },
-      "originalBytes": 393706,
-      "originalSha256": "32d1c0e750c637a1",
-      "route": "/platform",
-      "routes": [
-        "/platform"
-      ],
-      "placement": "Platform collapsed section \"How the four products work together\"",
-      "alt": "Illustration of the Last Mile platform connecting existing industrial equipment through Infinit-Signal, Singularity, Infinit-Flow, and Infinit-Control to verify equipment recovery.",
-      "caption": null,
-      "deliveryFiles": [
-        "public/images/platform/platform-overview-illustration-640.avif",
-        "public/images/platform/platform-overview-illustration-640.webp",
-        "public/images/platform/platform-overview-illustration-800.avif",
-        "public/images/platform/platform-overview-illustration-800.webp",
-        "public/images/platform/platform-overview-illustration-1024.avif",
-        "public/images/platform/platform-overview-illustration-1024.webp",
-        "public/images/platform/platform-overview-illustration.jpg",
-        "public/images/platform/platform-overview-crop-signal.avif",
-        "public/images/platform/platform-overview-crop-signal.webp",
-        "public/images/platform/platform-overview-crop-signal.jpg",
-        "public/images/platform/platform-overview-crop-singularity.avif",
-        "public/images/platform/platform-overview-crop-singularity.webp",
-        "public/images/platform/platform-overview-crop-singularity.jpg",
-        "public/images/platform/platform-overview-crop-flow.avif",
-        "public/images/platform/platform-overview-crop-flow.webp",
-        "public/images/platform/platform-overview-crop-flow.jpg",
-        "public/images/platform/platform-overview-crop-control.avif",
-        "public/images/platform/platform-overview-crop-control.webp",
-        "public/images/platform/platform-overview-crop-control.jpg"
-      ],
-      "notes": "Cleaned 1024x470 central illustration derived from the 1024x625 placemat source (printed header, product-caption strip, and navy footer removed), plus four intentional mobile detail crops. From 2026-11-22 the illustration is no longer shown on Home and is lazy-loaded inside the collapsed Platform disclosure."
-    },
-    {
-      "status": "active",
       "deliveryBasename": "platform-infinit-signal",
       "sourceFilename": "AI-Powered Factory Inspection Line.png",
       "canonicalSpecName": "AI-Powered Factory Inspection Line(1).png",
@@ -427,35 +385,6 @@
     },
     {
       "status": "active",
-      "deliveryBasename": "operations-overview",
-      "sourceFilename": "Ops.png",
-      "canonicalSpecName": "Ops.png",
-      "preservedOriginalPath": "assets/originals/2026-11-product-screenshots/Ops.png",
-      "originalDimensions": {
-        "width": 2880,
-        "height": 1800
-      },
-      "originalBytes": 1237460,
-      "originalSha256": "946b268c342b1da2",
-      "route": "/platform",
-      "routes": [
-        "/platform"
-      ],
-      "placement": "Platform product explorer (Operations overview). Replaced on Home on 2026-12-01 by the transformer recommended-action crop.",
-      "alt": "Operations overview with the Rotterdam cold store selected on the globe and its site details alongside.",
-      "caption": null,
-      "crops": [
-        { "basename": "operations-overview", "box": [24, 106, 2880, 1779], "size": "2856x1673", "widths": [480, 640, 960, 1280, 1920, 2856], "use": "Content area below the application header" },
-        { "basename": "operations-overview-globe", "box": [590, 132, 1490, 1120], "size": "900x988", "widths": [480, 640, 900], "use": "900px and below: the selected site and the globe" }
-      ],
-      "deliveryFiles": [
-        "public/images/product-views/operations-overview.jpg",
-        "public/images/product-views/operations-overview-globe.jpg"
-      ],
-      "notes": "Customer-facing product screenshot with example operating data; no example-data line is shown on the page (removed sitewide 2026-12-01). Since 2026-12-01 published only as panel-edge crops without the application header (see `crops`); each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Never upscaled. No enlarge control. Example values are not marketing statistics or customer traction."
-    },
-    {
-      "status": "active",
       "deliveryBasename": "asset-detail",
       "sourceFilename": "Asset_detail.png",
       "canonicalSpecName": "Asset_detail.png",
@@ -586,11 +515,15 @@
       "caption": "With T1 out for maintenance, T2 is carrying nearly its full load. Fan bank B loses output at 1:07 PM. At 2:10 PM, the hot-spot rule flags T2 as critical.",
       "crops": [
         { "basename": "transformer-operations-overview", "box": [502, 130, 2856, 1010], "size": "2354x880", "widths": [480, 640, 960, 1280, 1920, 2354], "use": "Open Issues list (top) with the Global Overview panel" },
-        { "basename": "transformer-open-issue", "box": [502, 130, 1102, 438], "size": "600x308", "widths": [480, 600], "use": "Phone crop: the Transformer T2 issue alone" }
+        { "basename": "transformer-open-issue", "box": [502, 130, 1102, 438], "size": "600x308", "widths": [480, 600], "use": "Phone crop: the Transformer T2 issue alone" },
+        { "basename": "transformer-operations-dashboard", "box": [502, 130, 2856, 1776], "size": "2354x1646", "widths": [480, 640, 960, 1280, 1920, 2354], "use": "Platform hero (2026-12-01): the whole content area, without the navigation rail and application header" },
+        { "basename": "transformer-operations-globe", "box": [1480, 130, 2480, 1010], "size": "1000x880", "widths": [480, 640, 1000], "use": "Platform hero at 900px and below: the globe with the Transformer T2 callout" }
       ],
       "deliveryFiles": [
         "public/images/product-views/transformer-operations-overview.jpg",
-        "public/images/product-views/transformer-open-issue.jpg"
+        "public/images/product-views/transformer-open-issue.jpg",
+        "public/images/product-views/transformer-operations-dashboard.jpg",
+        "public/images/product-views/transformer-operations-globe.jpg"
       ],
       "notes": "Transformer T2 incident capture with example operating data. Published only as crops cut on panel edges by scripts/prepare-product-screenshots.py --incident; each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback. The full capture is not published. The capture was taken at 2:12 PM; the rule fired at 2:10 PM."
     },
@@ -908,6 +841,32 @@
       "originalSha256": "50578610ee0289be",
       "displayedOn": [],
       "notes": "Superseded on 2026-11-22 on /infinit-control by the product screenshot operations-overview-map (shared oversight section). Delivery files under public/images/platform/mission-control-v2* are no longer referenced by any route."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "Ops.png",
+      "preservedOriginalPath": "assets/originals/2026-11-product-screenshots/Ops.png",
+      "originalDimensions": {
+        "width": 2880,
+        "height": 1800
+      },
+      "originalBytes": 1237460,
+      "originalSha256": "946b268c342b1da2",
+      "displayedOn": [],
+      "notes": "Operations overview, globe view. Removed from the Platform tour on 2026-12-01 when the Platform hero took the LC1 operations overview and the tour was reduced to Asset Detail and Asset Trend. Unpublished in src/app/content/productViews.ts and scripts/prepare-product-screenshots.py, so its delivery files (operations-overview*, operations-overview-globe*) are no longer in public/. To restore it, set published to true in both places and run the script."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "last-mile-platform-overview-placemat.jpg",
+      "preservedOriginalPath": "assets/originals/2026-10-approved/last-mile-platform-overview-placemat.jpg",
+      "originalDimensions": {
+        "width": 1024,
+        "height": 625
+      },
+      "originalBytes": 393706,
+      "originalSha256": "32d1c0e750c637a1",
+      "displayedOn": [],
+      "notes": "Platform overview illustration and its four mobile detail crops. The collapsed Platform section `How the four products work together` that held them was removed on 2026-12-01. Delivery files under public/images/platform/platform-overview-illustration* and platform-overview-crop-* are no longer referenced by any route; they were left in place because scripts/optimize-approved-imagery.py still lists them."
     },
     {
       "status": "superseded_not_displayed",

@@ -71,7 +71,8 @@ export const productViews = {
     description: "See sites, operating conditions and incoming data in a shared view, with site details and contacts close at hand.",
     alt: "Operations overview with the Rotterdam cold store selected on the globe and its site details alongside.",
     audience: "customer",
-    published: true,
+    // Not shown since 2026-12-01: the Platform hero now carries the operations overview (LC1) and the tour starts at the asset.
+    published: false,
     image: crop("operations-overview", 2856, 1673, fullWidths),
     mobileImage: crop("operations-overview-globe", 900, 988, [480, 640]),
     maxDisplayWidth: tourWidth,
@@ -87,7 +88,7 @@ export const productViews = {
   },
   assetDetail: {
     id: "asset-detail",
-    label: "Asset detail",
+    label: "Asset Detail",
     heading: "Give every reading its context.",
     description: "Review current readings alongside equipment details, active conditions and replacement history.",
     alt: "Asset detail for Transformer T2 with its condition, current readings and two active conditions.",
@@ -99,7 +100,7 @@ export const productViews = {
   },
   equipmentTrends: {
     id: "equipment-trends",
-    label: "Equipment trends",
+    label: "Asset Trend",
     heading: "See what changed over time.",
     description: "Compare equipment readings with warning limits and events to understand when conditions changed.",
     alt: "Trend chart of Transformer T2’s load, top-oil and hot-spot readings over 24 hours against their warning and breach limits.",
@@ -133,6 +134,6 @@ export const productViews = {
 
 /** Ordered sets for the explorers. The first published view is selected by default. */
 export const productViewSets = {
-  platformTour: [productViews.operationsOverview, productViews.assetDetail, productViews.equipmentTrends],
+  platformTour: [productViews.assetDetail, productViews.equipmentTrends],
   cloudOperations: [productViews.cloudOperationsSiteContext, productViews.cloudOperationsConnectedSites],
 } as const satisfies Record<string, readonly ProductView[]>;

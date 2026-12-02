@@ -35,6 +35,18 @@ export const incidentViews = {
     mobileImage: crop("transformer-recommended-action-compact", 980, 386, [480, 640]),
   },
 
+  /** Platform hero: the whole operations overview, without the navigation rail and application header. */
+  platformOverview: {
+    id: "transformer-operations-dashboard",
+    source: "LC1",
+    label: "Operations overview",
+    alt: "The Last Mile operations overview: open issues listed beside a globe of sites, with site telemetry below and Transformer T2 flagged at the Wichita substation.",
+    audience: "customer",
+    published: true,
+    image: crop("transformer-operations-dashboard", 2354, 1646, [480, 640, 960, 1280, 1920]),
+    mobileImage: crop("transformer-operations-globe", 1000, 880, [480, 640]),
+  },
+
   operationsOverview: {
     id: "transformer-operations-overview",
     source: "LC1",

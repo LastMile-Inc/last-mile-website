@@ -53,11 +53,13 @@ LC7 = "website-lc7-validated-fix.png"
 VIEWS = [
     # Platform tour. The three desktop crops are the content area below the application
     # header and share one proportion, so the tour's image area does not change between tabs.
-    {"dir": NOV, "source": "Ops.png", "basename": "operations-overview", "box": (24, 106, 2880, 1779)},
+    # Ops.png left the tour on 2026-12-01 (the Platform hero now shows LC1); set published to True
+    # here and in productViews.ts to restore it and its phone crop.
+    {"dir": NOV, "source": "Ops.png", "basename": "operations-overview", "box": (24, 106, 2880, 1779), "published": False},
     {"dir": NOV, "source": "Asset_detail.png", "basename": "asset-detail", "box": (64, 148, 2816, 1760)},
     {"dir": NOV, "source": "Asset_Trend.png", "basename": "equipment-trends", "box": (64, 148, 2816, 1760)},
     # Platform tour, phones: the selected site on the globe; the Active Conditions panel; the chart panel.
-    {"dir": NOV, "source": "Ops.png", "basename": "operations-overview-globe", "box": (590, 132, 1490, 1120)},
+    {"dir": NOV, "source": "Ops.png", "basename": "operations-overview-globe", "box": (590, 132, 1490, 1120), "published": False},
     {"dir": NOV, "source": "Asset_detail.png", "basename": "asset-detail-conditions", "box": (1118, 804, 1858, 1212)},
     {"dir": NOV, "source": "Asset_Trend.png", "basename": "equipment-trends-chart", "box": (64, 552, 2020, 1760)},
     # Not shown on any page since 2026-12-01; set published to True here and in productViews.ts to restore it.
@@ -75,6 +77,10 @@ VIEWS = [
     # LC1: top of the Open Issues list beside the Global Overview panel; the issue alone for phones.
     {"dir": DEC, "source": LC1, "basename": "transformer-operations-overview", "box": (502, 130, 2856, 1010)},
     {"dir": DEC, "source": LC1, "basename": "transformer-open-issue", "box": (502, 130, 1102, 438)},
+    # LC1 for the Platform hero: the whole content area beside the navigation rail and below the
+    # application header; for phones, the middle of the Global Overview panel with the T2 callout.
+    {"dir": DEC, "source": LC1, "basename": "transformer-operations-dashboard", "box": (502, 130, 2856, 1776)},
+    {"dir": DEC, "source": LC1, "basename": "transformer-operations-globe", "box": (1480, 130, 2480, 1010)},
     # LC2: Transformer T1 and T2 asset nodes with the hot-spot and top-oil rule nodes.
     {"dir": DEC, "source": LC2, "basename": "transformer-workflow-rules", "box": (985, 212, 1788, 798)},
     # LC3: Selected Ticket panel.

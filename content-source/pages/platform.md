@@ -40,6 +40,12 @@ Directed on 2026-11-22: the large platform illustration below the introduction i
 
 **Body:** See where attention is needed, bring the equipment into context, and examine how its operating conditions have changed.
 
+**Directed later on 2026-12-01 (supersedes the conflicting statements in this contract):**
+- **Hero:** two columns on desktop. The copy and buttons are on the left; on the right is the operations overview from `website-lc1-operations-overview.png` (LC1), cropped to its content area without the navigation rail and application header (`transformer-operations-dashboard`), with the globe and Transformer T2 callout alone at 900 pixels and below (`transformer-operations-globe`). One column below 1021 pixels, copy first.
+- **Tour:** two selectors only, `Asset Detail` (default) and `Asset Trend` (formerly `Equipment trends`). The `Operations overview` tab is removed and `Ops.png` is unpublished. Headings, descriptions, and images of the two remaining views are unchanged.
+- **Removed:** the collapsed `How the four products work together` section with the platform overview illustration and its captions.
+- **`#built-for-your-operation` heading:** `Your systems. Your standards.` stays on one line wherever it fits; `We’ve got you.` follows.
+
 Three selectable views are configured in `src/app/content/productViews.ts` (`productViewSets.platformTour`) and rendered by `ProductViewExplorer`. One large screenshot shows at a time. Operations overview is the default. Selection is manual (no automatic rotation); the heading and description sit outside the image; no disclosure line sits beneath the tour (the `Example operating data.` line was removed sitewide on 2026-12-01). From 2026-12-01 the views have no enlarge control. Each image is the content area of its capture below the application header, and the three share one proportion (about 1.71:1, drawn up to 1120 pixels wide), so the image area and everything below it stay in place when the tab changes. At 900 pixels and below each tab shows a tighter crop: the selected site on the globe, the Active Conditions panel, and the chart panel. On a phone the chart panel’s labels remain below the legibility target because no narrower crop keeps its time axis.
 
 1. **Operations overview** (`Ops.png` -> `operations-overview`) — **Know where to focus.** See sites, operating conditions and incoming data in a shared view, with site details and contacts close at hand.

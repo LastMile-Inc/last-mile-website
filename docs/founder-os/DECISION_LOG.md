@@ -1,5 +1,15 @@
 # Decision log
 
+## 2026-12-01 — Platform page: operations overview in the hero, two-tab tour, illustration section removed
+
+Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only), on `/platform`:
+- The hero is two columns with the LC1 operations overview on the right of `Turn operational complexity into proven outcomes.` The image is the capture's content area without the navigation rail and application header, following the 2026-12-01 rule that full captures are not published (the rail spells the product names differently from the public website).
+- The tour keeps two selectors, `Asset Detail` and `Asset Trend`. The `Operations overview` tab is removed and `Ops.png` is unpublished; `Equipment trends` is renamed `Asset Trend`.
+- The collapsed `How the four products work together` section and its platform overview illustration are removed from the page. The illustration files stay in `public/images/platform/` unreferenced.
+- In the `#built-for-your-operation` heading, `Your systems. Your standards.` stays on one line.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
 ## 2026-12-01 — "Example operating data" text removed from the site
 
 Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only): remove every "example operating data" line from the website. That is the `Example operating data.` line under product images on `/`, `/platform`, `/infinit-flow`, and `/infinit-control`; `Last Mile Cloud Operations team view · Example operating data.` on `/our-service`; and `Product screens shown with example operating data.` on `/how-it-works`.

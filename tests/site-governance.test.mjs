@@ -94,7 +94,9 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.match(home, /href=\{incidentWalkthroughPath\}/);
   assert.doesNotMatch(home, /productViews\.operationsOverview|productTourUrl/);
   assert.doesNotMatch(home, /platform-overview-illustration/);
-  for (const basename of ["platform-overview-illustration", "platform-infinit-signal", "platform-singularity", "platform-infinit-flow", "platform-infinit-control"]) {
+  assert.doesNotMatch(platform, /platform-overview-illustration|How the four products work together/);
+  assert.match(platform, /view=\{incidentViews\.platformOverview\}/);
+  for (const basename of ["platform-infinit-signal", "platform-singularity", "platform-infinit-flow", "platform-infinit-control"]) {
     assert.ok(platform.includes(basename), `PlatformPage missing ${basename}`);
   }
   assert.match(infinitSignal, /platform-infinit-signal/);
@@ -133,7 +135,7 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.match(useCasePage, /Keep compressed-air issues connected to the response\./);
   assert.match(useCasePage, /Carry refrigeration issues through to verified recovery\./);
   assert.match(useCasePage, /Keep lift-station response coordinated\./);
-  assert.equal(inventory.activeAssets.length, 25);
+  assert.equal(inventory.activeAssets.length, 23);
   assert.equal(inventory.reservedAssets.length, 6);
   assert.match(howItWorks, /accountable-operations-loop-v3\.png/);
   assert.match(howItWorks, /Keep evidence, decisions, coordinated work, and verification\s+connected throughout the response\./);
@@ -201,7 +203,7 @@ test("product screenshots: unpublished views ship nothing, team views stay cropp
   for (const view of Object.values(productViews)) {
     if (!view.published) assert.ok(!delivered.some((file) => file.startsWith(view.id)), `${view.id} is unpublished and must not be served`);
   }
-  assert.deepEqual(productViewSets.platformTour.map((view) => view.id), ["operations-overview", "asset-detail", "equipment-trends"]);
+  assert.deepEqual(productViewSets.platformTour.map((view) => [view.id, view.label]), [["asset-detail", "Asset Detail"], ["equipment-trends", "Asset Trend"]]);
   assert.deepEqual(productViewSets.cloudOperations.map((view) => view.id), ["cloud-operations-site-context", "cloud-operations-connected-sites"]);
 
   // Directed 2026-12-01: no "example operating data" text anywhere on the site.
