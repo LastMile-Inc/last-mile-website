@@ -92,13 +92,13 @@ export const incidentViews = {
    * properties and execution trace, where a third-party ticket system is named inside the image.
    */
   workflowDesigner: {
-    id: "transformer-workflow-designer",
+    id: "transformer-flow-designer",
     source: "LC2",
     label: "Flow designer",
     alt: "The flow designer for the power distribution workflow: inputs, assets and rules lead to the actions taken, with the selected step’s properties and the execution trace alongside.",
     audience: "customer",
     published: true,
-    image: crop("transformer-workflow-designer", 2354, 1646, [480, 640, 960, 1280, 1920]),
+    image: crop("transformer-flow-designer", 2354, 1646, [480, 640, 960, 1280, 1920]),
   },
 
   temperatureTrend: {

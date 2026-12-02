@@ -728,7 +728,7 @@
         "/infinit-flow",
         "/"
       ],
-      "placement": "Transformer walkthrough, chapter 1, second view (Power distribution workflow); Infinit-Flow coordinated response routing introduction; Home `Your end-to-end view` section, second image (`transformer-workflow-designer`)",
+      "placement": "Transformer walkthrough, chapter 1, second view (Power distribution workflow); Infinit-Flow coordinated response routing introduction; Home `Your end-to-end view` section, second image (`transformer-flow-designer`)",
       "alt": "In the power distribution workflow, Transformer T2’s readings trigger the hot-spot rule and then the top-oil rule while Transformer T1 is paused.",
       "caption": "The power distribution workflow shows T1 paused, T2 under load, and both temperature rules firing. The hot-spot rule triggers first at 2:10 PM. The top-oil rule follows at 2:12 PM.",
       "crops": [
@@ -766,7 +766,7 @@
           "use": "Infinit-Flow main image from 2026-12-01: the designer canvas from its inputs through its rules, with the legend. It stops before the Act And Tell column and above the execution trace, which name a third-party ticket system."
         },
         {
-          "basename": "transformer-workflow-designer",
+          "basename": "transformer-flow-designer",
           "box": [
             502,
             130,
@@ -786,11 +786,11 @@
         }
       ],
       "deliveryFiles": [
-        "public/images/product-views/transformer-workflow-designer.jpg",
+        "public/images/product-views/transformer-flow-designer.jpg",
         "public/images/product-views/transformer-workflow-canvas.jpg",
         "public/images/product-views/transformer-workflow-rules.jpg"
       ],
-      "notes": "Transformer T2 incident capture with example operating data. The filename's `infinite` spelling is the supplied name and is kept. The crop is a region of the workflow canvas, which has no panel edge there: neighbouring paths and the top of the next asset step are cut at the edges. It excludes the navigation, the properties pane, the execution trace, and the step that names a third-party ticket system. On /infinit-flow the caption is `The power distribution workflow connects T2’s readings to the rules that open a ticket and notify the on-call operator.` EXCEPTION, directed 2026-12-02: `transformer-workflow-designer` on Home keeps the right-hand side of the capture. It shows the step that opens a ticket in a named third-party ticket system (canvas and execution trace) and the step text `To Infinite Control`, which differs from the product name Infinit-Control. Both are legible in the full-resolution modal. Confirm before public release."
+      "notes": "Transformer T2 incident capture with example operating data. The filename's `infinite` spelling is the supplied name and is kept. The crop is a region of the workflow canvas, which has no panel edge there: neighbouring paths and the top of the next asset step are cut at the edges. It excludes the navigation, the properties pane, the execution trace, and the step that names a third-party ticket system. On /infinit-flow the caption is `The power distribution workflow connects T2’s readings to the rules that open a ticket and notify the on-call operator.` EXCEPTION, directed 2026-12-02: `transformer-flow-designer` on Home keeps the right-hand side of the capture. It shows the step that opens a ticket in a named third-party ticket system (canvas and execution trace) and the step text `To Infinite Control`, which differs from the product name Infinit-Control. Both are legible in the full-resolution modal. Confirm before public release."
     },
     {
       "status": "active",

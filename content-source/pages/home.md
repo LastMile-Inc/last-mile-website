@@ -43,7 +43,7 @@ Directly under the hero. **Section order from 2026-12-02:** hero, this section, 
 **Visual:** three product views side by side on one shared card, all the same size, each with a centred caption; stacked on screens 900 pixels wide and narrower. Each is the content area of its capture, without the navigation rail and application header.
 
 1. `transformer-operations-dashboard` (LC1, the operations overview) — `Overview of your entire operational status`
-2. `transformer-workflow-designer` (LC2, the whole flow designer including its right-hand side) — `...the workflows in action`
+2. `transformer-flow-designer` (LC2, the whole flow designer including its right-hand side) — `...the workflows in action`
 3. `cooling-validated-recovery` (the Ticket Watch recovery view for Cooling Loop B) — `...validated recovery when something goes wrong.`
 
 **Full-size view (directed later on 2026-12-02):** selecting an image opens it at its full delivered resolution in a centred modal over a blurred page (`ProductViewGallery`). There is no badge or label on the images; the pointer changes over them. This is an exception, for this section only, to the 2026-12-01 direction that product images have no enlarge control.

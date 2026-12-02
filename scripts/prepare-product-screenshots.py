@@ -108,7 +108,7 @@ VIEWS = [
     # beside the navigation rail and below the application header, the same box as the LC1 and LC5
     # dashboards. Unlike every other LC2 crop it keeps the Act And Tell column, the step properties
     # and the execution trace, which name a third-party ticket system.
-    {"dir": DEC, "source": LC2, "basename": "transformer-workflow-designer", "box": (502, 130, 2856, 1776)},
+    {"dir": DEC, "source": LC2, "basename": "transformer-flow-designer", "box": (502, 130, 2856, 1776)},
     # LC3: Selected Ticket panel.
     {"dir": DEC, "source": LC3, "basename": "transformer-selected-ticket", "box": (502, 1122, 2022, 1776)},
     # LC4: Temperatures, Last 3 Hours panel.
