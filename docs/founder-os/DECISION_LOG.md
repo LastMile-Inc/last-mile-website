@@ -1,5 +1,17 @@
 # Decision log
 
+## 2026-12-02 — Sitewide type and chrome consistency
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- **Hero supporting text.** One size and colour on every redesigned page: 18 pixels (17 on phones), line height 1.6, body-copy grey (`--lm-copy`). Home was 16 pixels and Platform 18, both in that grey; 18 was taken as the standard, so Home's text is slightly larger than before.
+- **Wordmark.** `LAST MILE` in the header and footer is body-copy grey (`--lm-copy`) instead of ink, with 5 pixels of letter spacing (2 pixels in the header on phones, where 5 does not fit beside the demo button). No new colour was introduced.
+- **Footer.** The logo is larger (150 pixels wide) and centred in the space beside the link columns, with the same wordmark beneath it. Links sit closer together. Applies to every page, including those in the older shell.
+- **Service line.** `Good Service Remembers...` is grey and `Great Service Anticipates.` is blue in the Home service heading, the `/our-service` heading, and the footer.
+- **`/platform`.** The `Explore …` links at the bottom of the `Built to fit your operation` cards are removed.
+- **`/why-last-mile`.** The heading is set exactly like the Home hero: `The platform industry` in ink and `has been waiting for.` in blue beneath it, at the same size. Its capital `I` in `Industry` became lower case to match Home.
+
+Not authorized: merge, publication, or deployment.
+
 ## 2026-12-02 — Platform hero: flat-map operations overview
 
 Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only): the `/platform` hero image is the operations overview in its flat-map (H.U.D.) presentation (`platform-hud-overview`), replacing the globe presentation of the same view, which stays on Home. Cropped to the content area like the other dashboards. Open point: only a 1024×640 copy was supplied, so the image is softer than the other product views on high-density screens. Source of truth updated first: `content-source/pages/platform.md`. Not authorized: merge, publication, or deployment.

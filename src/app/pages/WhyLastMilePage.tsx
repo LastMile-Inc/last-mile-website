@@ -44,7 +44,9 @@ export function WhyLastMilePage() {
       <main id="main">
         <PageIntro
           label="WHY LAST MILE"
-          title="The platform Industry has been waiting for."
+          title="The platform industry"
+          accent="has been waiting for."
+          homeTitle
           description="Equipment controls, historians, maintenance software, and service teams each hold part of the story. Last Mile connects their information and work around one operational issue, so your team can understand what changed, coordinate the response, and verify the result."
         >
           <div className="hero-actions">

@@ -55,6 +55,17 @@ body.lm-makeover .lm-home .hero h1>.hero-title-line{color:var(--lm-ink)}
 /* Sized so each line always fits the copy column (three fifths of the row; a line is about 8.9em wide at this tracking). */
 body.lm-makeover .lm-home .hero h1{font-size:min(78px,calc((100vw - 130px)/14.8));letter-spacing:-.05em;line-height:1.02}
 @media(max-width:580px){body.lm-makeover .lm-home .hero h1{font-size:calc((100vw - 40px)/8.9)}}
+/* Every page (2026-12-02): the supporting text under a hero title is one size and colour.
+   The id outranks each page's own rule. */
+body.lm-makeover #main :is(.hero-description,.pf-lead,.page-lead,.singularity-hero-lead,.signal-hero-lead,.flow-hero-lead,.control-hero-lead){font-size:18px;line-height:1.6;letter-spacing:0;color:var(--lm-copy)}
+@media(max-width:580px){body.lm-makeover #main :is(.hero-description,.pf-lead,.page-lead,.singularity-hero-lead,.signal-hero-lead,.flow-hero-lead,.control-hero-lead){font-size:17px}}
+/* "Good Service Remembers..." in grey, "Great Service Anticipates." in blue, wherever the line is a heading. */
+body.lm-makeover .service-teaser h2,body.lm-makeover .service-hero h1{color:var(--lm-copy)}
+/* A page heading set exactly like the Home hero (PageIntro homeTitle): same size, tracking and two-line treatment. */
+body.lm-makeover .page-intro--home-title h1{font-size:min(78px,calc((100vw - 130px)/14.8));letter-spacing:-.05em;line-height:1.02;margin-top:28px;white-space:nowrap;color:var(--lm-ink)}
+body.lm-makeover .page-intro--home-title h1>span{display:block}
+body.lm-makeover .page-intro--home-title h1>br{display:none}
+@media(max-width:580px){body.lm-makeover .page-intro--home-title h1{font-size:calc((100vw - 40px)/8.9)}}
 /* Every page (2026-12-02): one horizontal rule between each pair of sections, and no other
    top or bottom rule on a section, so two never meet. The id outranks the page stylesheets. */
 body.lm-makeover #main>section{border-top:0;border-bottom:0}

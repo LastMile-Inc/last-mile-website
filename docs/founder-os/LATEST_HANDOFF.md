@@ -10,6 +10,10 @@ Updated: 2026-12-02
 
 Compact `What’s at stake` panel on all four tabs; Accountable Operations Loop image in part 3 of the inline use case; stage number and title on one line; section text at full width; the concept-article link and reference source hidden on this page; the Manufacturing question block and the page's closing section removed. `OperatingUseCaseBody` takes an `embedded` flag for the Industries presentation, so the standalone use-case pages are unchanged. `scripts/prepare-loop-image.py` writes the two smaller loop images. Checked in a browser at 1440 only.
 
+## Type and chrome consistency (2026-12-02, twenty-second change on the same branch)
+
+`website-review.css`: one `#main :is(...)` rule sets every hero lead class to 18px/1.6 in `--lm-copy`; `.page-intro--home-title` (PageIntro `homeTitle` prop, used on `/why-last-mile`) copies the Home heading size and two-line treatment; `.service-teaser h2` and `.service-hero h1` are grey with their blue span. `shared-chrome.css` (both shells): wordmark colour and tracking via `.brand.brand > span`, the footer's `.footer-brand` / `.brand-stacked` logo block, tighter footer links, and `.service-motto`. `PlatformPage.tsx` lost the three card links. Checked `/why-last-mile` at 1440 and 390 pixels wide; other pages were not re-checked individually after the hero-text rule.
+
 ## Platform hero image (2026-12-02, twenty-first change on the same branch)
 
 `PlatformPage.tsx` hero now uses `productViews.platformHud` (`platform-hud-overview`, 838×586 from a 1024×640 attachment saved at `assets/originals/2026-12-product-screenshots/operations-overview-hud.jpg`). `incidentViews.platformOverview` remains in use on Home. A full-resolution capture is still wanted for this and for `cooling-validated-recovery`.

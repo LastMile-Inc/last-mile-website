@@ -71,8 +71,6 @@ body.lm-makeover .lm-platform .pf-protocol-chip-static{color:var(--lm-ink)}
 body.lm-makeover .lm-platform .pf-protocol-chip-link{color:var(--lm-blue-dark);text-decoration:underline;text-decoration-color:var(--lm-steel);text-underline-offset:2px;transition:color .15s,border-color .15s,background .15s}
 body.lm-makeover .lm-platform .pf-protocol-chip-link:hover{color:var(--lm-blue);border-color:var(--lm-steel);background:var(--lm-wash)}
 
-body.lm-makeover .lm-platform .pf-operation-link{margin-top:auto;padding-top:18px}
-
 /* Closing */
 body.lm-makeover .lm-platform .pf-closing{padding-top:80px;border-top:1px solid var(--lm-steel)}
 body.lm-makeover .lm-platform .pf-closing h2{max-width:14em;text-wrap:balance}

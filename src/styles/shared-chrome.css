@@ -572,3 +572,85 @@ body.lm-makeover .footer-bottom,
     padding-block: 14px;
   }
 }
+
+/* 2026-12-02: the wordmark, header and footer alike, is a dark grey rather than ink, with wide tracking. */
+body.lm-makeover .brand.brand > span,
+.lm-shared-chrome .brand.brand > span {
+  color: var(--lm-copy);
+  letter-spacing: 5px;
+  /* Tracking adds space after the last letter too; this keeps the word optically flush. */
+  margin-right: -5px;
+}
+
+/* Footer: the logo, large and centred in the space beside the links, with the wordmark beneath it. */
+body.lm-makeover .footer-top,
+.lm-shared-chrome .footer-top {
+  align-items: center;
+}
+
+body.lm-makeover .footer-brand,
+.lm-shared-chrome .footer-brand {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body.lm-makeover .brand.brand-stacked,
+.lm-shared-chrome .brand.brand-stacked {
+  flex-direction: column;
+  gap: 14px;
+}
+
+body.lm-makeover .brand.brand-stacked img,
+.lm-shared-chrome .brand.brand-stacked img {
+  width: 150px;
+}
+
+body.lm-makeover .brand.brand-stacked > span,
+.lm-shared-chrome .brand.brand-stacked > span {
+  margin-right: -5px;
+}
+
+/* Footer links sit closer together. */
+body.lm-makeover .site-footer .footer-links > div,
+.lm-shared-chrome .site-footer .footer-links > div {
+  gap: 4px;
+}
+
+body.lm-makeover .site-footer .footer-links > div > span,
+.lm-shared-chrome .site-footer .footer-links > div > span {
+  margin-bottom: 6px;
+}
+
+body.lm-makeover .site-footer .footer-links a,
+.lm-shared-chrome .site-footer .footer-links a {
+  line-height: 1.45;
+}
+
+/* "Good Service Remembers..." in grey, "Great Service Anticipates." in blue. */
+body.lm-makeover .footer-bottom .service-motto > span,
+.lm-shared-chrome .footer-bottom .service-motto > span {
+  color: var(--lm-copy);
+}
+
+/* On phones the header has no room for 5px tracking beside the demo button and menu. */
+@media (max-width: 580px) {
+  body.lm-makeover .header .brand.brand > span,
+  .lm-shared-chrome .header .brand.brand > span {
+    letter-spacing: 2px;
+    margin-right: -2px;
+  }
+}
+
+@media (max-width: 800px) {
+  body.lm-makeover .footer-top,
+  .lm-shared-chrome .footer-top {
+    align-items: stretch;
+  }
+
+  body.lm-makeover .brand.brand-stacked img,
+  .lm-shared-chrome .brand.brand-stacked img {
+    width: 120px;
+  }
+}

@@ -294,13 +294,6 @@ export function PlatformPage() {
                     DNP3
                   </a>
                 </div>
-                <a
-                  className="text-link pf-operation-link"
-                  href="/infinit-signal"
-                  onClick={() => trackEvent("cta_product_click", { placement: "platform_operation_signal", destination: "/infinit-signal", product: "Infinit-Signal" })}
-                >
-                  Explore Infinit-Signal <ArrowRight size={16} aria-hidden="true" />
-                </a>
               </article>
 
               <article className="pf-op-panel">
@@ -337,13 +330,6 @@ export function PlatformPage() {
                   </a>
                   -aligned operational model.
                 </p>
-                <a
-                  className="text-link pf-operation-link"
-                  href="/singularity"
-                  onClick={() => trackEvent("cta_product_click", { placement: "platform_operation_singularity", destination: "/singularity", product: "Singularity" })}
-                >
-                  Explore Singularity <ArrowRight size={16} aria-hidden="true" />
-                </a>
               </article>
 
               <article className="pf-op-panel">
@@ -373,13 +359,6 @@ export function PlatformPage() {
                 <p className="pf-op-supporting pf-op-emphasis">
                   Infinit-Flow is an optional addition to the Last Mile platform.
                 </p>
-                <a
-                  className="text-link pf-operation-link"
-                  href="/infinit-flow"
-                  onClick={() => trackEvent("cta_product_click", { placement: "platform_operation_flow", destination: "/infinit-flow", product: "Infinit-Flow" })}
-                >
-                  Explore Infinit-Flow <ArrowRight size={16} aria-hidden="true" />
-                </a>
               </article>
 
               <article className="pf-op-panel">

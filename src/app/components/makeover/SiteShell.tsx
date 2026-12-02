@@ -349,8 +349,12 @@ export function SiteFooter() {
     <>
       <footer className="site-footer wrap">
         <div className="footer-top">
-          <div>
-            <Brand />
+          <div className="footer-brand">
+            {/* The logo, large and centred in the open space, with the header's wordmark beneath it. */}
+            <a className="brand brand-stacked" href="/" aria-label="Last Mile home">
+              <img src="/last-mile-logo-hd.png" alt="" width="710" height="426" loading="lazy" />
+              <span>LAST MILE</span>
+            </a>
           </div>
           <div className="footer-links">
             <div>
@@ -379,7 +383,7 @@ export function SiteFooter() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Last Mile, Inc.</span>
-          <p>Good Service Remembers...Great Service Anticipates.</p>
+          <p className="service-motto"><span>Good Service Remembers...</span>Great Service Anticipates.</p>
         </div>
       </footer>
       {showReviewChrome && (
@@ -485,15 +489,18 @@ export function PageIntro({
   accent,
   description,
   children,
+  homeTitle = false,
 }: {
   label: string;
   title: string;
   accent?: string;
   description: string;
   children?: React.ReactNode;
+  /** Sets the heading exactly like the Home hero: two lines at the same size, the second in blue. */
+  homeTitle?: boolean;
 }) {
   return (
-    <section className="page-intro wrap">
+    <section className={homeTitle ? "page-intro page-intro--home-title wrap" : "page-intro wrap"}>
       <p className="eyebrow">{label}</p>
       <h1>
         {title}
