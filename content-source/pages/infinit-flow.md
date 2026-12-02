@@ -42,7 +42,7 @@ Directly below the hero introduction, render `Industrial Data Flow Network.png` 
 
 **Product view caption:** The power distribution workflow connects T2’s readings to the rules that open a ticket and notify the on-call operator.
 
-**Disclosure line:** Example operating data.
+**Disclosure line:** none (removed sitewide on 2026-12-01).
 
 The crop shows example operating data from the Transformer T2 example (`CLM-CTRL-005`). It excludes the step that names a third-party ticket system. The full incident is told only on `/how-it-works#transformer-incident`. The routing illustration and its four columns stay below as the architectural explanation.
 

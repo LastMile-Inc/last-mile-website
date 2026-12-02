@@ -41,6 +41,7 @@ export type ProductView = {
   caption?: string;
   /** One sentence on what the image demonstrates. */
   alt: string;
+  /** Who the screen is for. Not shown as text; team views are named by their group label on the page. */
   audience: ProductViewAudience;
   published: boolean;
   image: ProductViewImage;
@@ -48,12 +49,6 @@ export type ProductView = {
   mobileImage?: ProductViewImage;
   /** Widest the image is drawn, in CSS pixels. Set for crops narrower than their column. */
   maxDisplayWidth?: number;
-};
-
-/** Shown once per standalone example or grouped tour, never once per image. */
-export const audienceCaptions: Record<ProductViewAudience, string> = {
-  customer: "Example operating data.",
-  "internal-team": "Last Mile Cloud Operations team view · Example operating data.",
 };
 
 const imageRoot = "/images/product-views";

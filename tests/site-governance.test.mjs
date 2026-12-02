@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { audienceCaptions, productViews, productViewSets } from "../src/app/content/productViews.ts";
+import { productViews, productViewSets } from "../src/app/content/productViews.ts";
 import { incidentChapters, incidentViews, incidentWalkthroughPath } from "../src/app/content/transformerIncident.ts";
 import { coolingReference, operatingScenarioList, operatingScenarios } from "../src/app/pages/platformReferenceData.ts";
 
@@ -204,9 +204,11 @@ test("product screenshots: unpublished views ship nothing, team views stay cropp
   assert.deepEqual(productViewSets.platformTour.map((view) => view.id), ["operations-overview", "asset-detail", "equipment-trends"]);
   assert.deepEqual(productViewSets.cloudOperations.map((view) => view.id), ["cloud-operations-site-context", "cloud-operations-connected-sites"]);
 
-  // One discreet disclosure per example or tour; team views keep their own designation.
-  assert.equal(audienceCaptions.customer, "Example operating data.");
-  assert.equal(audienceCaptions["internal-team"], "Last Mile Cloud Operations team view · Example operating data.");
+  // Directed 2026-12-01: no "example operating data" text anywhere on the site.
+  // Team views are still named by their group label on /our-service.
+  for (const file of fs.readdirSync(path.join(root, "src"), { recursive: true }).filter((name) => /\.(?:tsx?|css)$/.test(name))) {
+    assert.doesNotMatch(read(path.join("src", file)), /example operating data/i, `${file} still carries the example-data text`);
+  }
 
   for (const view of Object.values(productViews)) {
     assert.ok(view.alt.length > 40, `${view.id} needs descriptive alt text`);
@@ -288,7 +290,7 @@ test("transformer incident: all seven captures appear in the walkthrough as crop
   assert.equal(incidentWalkthroughPath, "/how-it-works#transformer-incident");
   assert.match(howItWorks, /id="transformer-incident"/);
   assert.match(howItWorks, /Follow a transformer incident from warning to verified repair\./);
-  assert.equal(howItWorks.match(/Product screens shown with example operating data\./g)?.length, 1);
+  assert.doesNotMatch(howItWorks, /Product screens shown/);
   assert.match(howItWorks, /\/use-cases\/data-center-cooling/);
 
   // The closed ticket and the remaining equipment status are both stated in page text.

@@ -452,7 +452,7 @@
         "public/images/product-views/operations-overview.jpg",
         "public/images/product-views/operations-overview-globe.jpg"
       ],
-      "notes": "Customer-facing product screenshot with example operating data; the Platform tour carries one `Example operating data.` line for all three views. Since 2026-12-01 published only as panel-edge crops without the application header (see `crops`); each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Never upscaled. No enlarge control. Example values are not marketing statistics or customer traction."
+      "notes": "Customer-facing product screenshot with example operating data; no example-data line is shown on the page (removed sitewide 2026-12-01). Since 2026-12-01 published only as panel-edge crops without the application header (see `crops`); each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Never upscaled. No enlarge control. Example values are not marketing statistics or customer traction."
     },
     {
       "status": "active",
@@ -481,7 +481,7 @@
         "public/images/product-views/asset-detail.jpg",
         "public/images/product-views/asset-detail-conditions.jpg"
       ],
-      "notes": "Customer-facing product screenshot with example operating data; the Platform tour carries one `Example operating data.` line for all three views. Since 2026-12-01 published only as panel-edge crops without the application header (see `crops`); each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Never upscaled. No enlarge control. Example values are not marketing statistics or customer traction. Recaptured later on 2026-11-22 so its readings (16.3 MVA, 60.6 °C, 82.3 °C) match the corrected Asset_Trend.png for the same transformer and time; replaces the first capture (15.0 MVA, 59.6 °C, 79.0 °C)."
+      "notes": "Customer-facing product screenshot with example operating data; no example-data line is shown on the page (removed sitewide 2026-12-01). Since 2026-12-01 published only as panel-edge crops without the application header (see `crops`); each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Never upscaled. No enlarge control. Example values are not marketing statistics or customer traction. Recaptured later on 2026-11-22 so its readings (16.3 MVA, 60.6 °C, 82.3 °C) match the corrected Asset_Trend.png for the same transformer and time; replaces the first capture (15.0 MVA, 59.6 °C, 79.0 °C)."
     },
     {
       "status": "active",
@@ -510,7 +510,7 @@
         "public/images/product-views/equipment-trends.jpg",
         "public/images/product-views/equipment-trends-chart.jpg"
       ],
-      "notes": "Customer-facing product screenshot with example operating data; the Platform tour carries one `Example operating data.` line for all three views. Since 2026-12-01 published only as panel-edge crops without the application header (see `crops`); each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Never upscaled. No enlarge control. Example values are not marketing statistics or customer traction. Corrected capture supplied later on 2026-11-22; it replaces the first Asset_Trend.png, which was withheld because its summary values and reported conditions were inconsistent. Its last readings (16.3 MVA, 60.6 °C, 82.3 °C) match the recaptured Asset_detail.png."
+      "notes": "Customer-facing product screenshot with example operating data; no example-data line is shown on the page (removed sitewide 2026-12-01). Since 2026-12-01 published only as panel-edge crops without the application header (see `crops`); each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Never upscaled. No enlarge control. Example values are not marketing statistics or customer traction. Corrected capture supplied later on 2026-11-22; it replaces the first Asset_Trend.png, which was withheld because its summary values and reported conditions were inconsistent. Its last readings (16.3 MVA, 60.6 °C, 82.3 °C) match the recaptured Asset_detail.png."
     },
     {
       "status": "active",
@@ -539,7 +539,7 @@
         "public/images/product-views/cloud-operations-site-context.jpg",
         "public/images/product-views/cloud-operations-site-footprint.jpg"
       ],
-      "notes": "Internal Last Mile Cloud Operations team view with example operating data; audience line `Last Mile Cloud Operations team view · Example operating data.` The line appears once beneath the two team views. The public files are crops that stop above row 1692 of 1800, which removes the administrative shortcut and shell bar, and since 2026-12-01 also leave out the application header (see `crops`); the original is preserved outside public/ and is never served. The earlier list-style caption and the enlarge control are removed."
+      "notes": "Internal Last Mile Cloud Operations team view with example operating data; identified on the page by the group label `Last Mile Cloud Operations team views`; no example-data line is shown (removed sitewide 2026-12-01). The public files are crops that stop above row 1692 of 1800, which removes the administrative shortcut and shell bar, and since 2026-12-01 also leave out the application header (see `crops`); the original is preserved outside public/ and is never served. The earlier list-style caption and the enlarge control are removed."
     },
     {
       "status": "active",
@@ -568,7 +568,7 @@
         "public/images/product-views/cloud-operations-connected-sites.jpg",
         "public/images/product-views/cloud-operations-open-issues.jpg"
       ],
-      "notes": "Internal Last Mile Cloud Operations team view with example operating data; audience line `Last Mile Cloud Operations team view · Example operating data.` The line appears once beneath the two team views. The public files are crops that stop above row 1692 of 1800, which removes the administrative shortcut and shell bar, and since 2026-12-01 also leave out the application header (see `crops`); the original is preserved outside public/ and is never served. The earlier list-style caption and the enlarge control are removed."
+      "notes": "Internal Last Mile Cloud Operations team view with example operating data; identified on the page by the group label `Last Mile Cloud Operations team views`; no example-data line is shown (removed sitewide 2026-12-01). The public files are crops that stop above row 1692 of 1800, which removes the administrative shortcut and shell bar, and since 2026-12-01 also leave out the application header (see `crops`); the original is preserved outside public/ and is never served. The earlier list-style caption and the enlarge control are removed."
     },
     {
       "status": "active",
@@ -710,7 +710,7 @@
         "public/images/product-views/transformer-recommended-action-compact.jpg",
         "public/images/product-views/transformer-crew-recommendation.jpg"
       ],
-      "notes": "Transformer T2 incident capture with example operating data. The 91 % figure is the confidence shown for this crew recommendation. The Home figure has no caption; it carries the line `Example operating data.` The pictured Assign Crew 2 button is part of the image and is not a website control."
+      "notes": "Transformer T2 incident capture with example operating data. The 91 % figure is the confidence shown for this crew recommendation. The Home figure has no caption and no example-data line. The pictured Assign Crew 2 button is part of the image and is not a website control."
     },
     {
       "status": "active",

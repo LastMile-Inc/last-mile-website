@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-12-01 — "Example operating data" text removed from the site
+
+Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only): remove every "example operating data" line from the website. That is the `Example operating data.` line under product images on `/`, `/platform`, `/infinit-flow`, and `/infinit-control`; `Last Mile Cloud Operations team view · Example operating data.` on `/our-service`; and `Product screens shown with example operating data.` on `/how-it-works`.
+- **What still marks the internal views.** The group label `Last Mile Cloud Operations team views` stays above the two `/our-service` views, so they remain distinguishable from customer product views.
+- **What this changes in the record.** The 2026-11-22 decision relied on those lines to label screenshots as example data, and `CLM-CTRL-004`, `CLM-CTRL-005`, and `CLM-SERVICE-007` are scoped to "example operating data". The claims and their prohibited inferences are unchanged, but the pages no longer say the data is an example. The only remaining on-page cue is the wording of the walkthrough itself. Before public release, the founder should confirm that showing these screens without the disclosure is acceptable.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
 ## 2026-12-01 — Product screenshots: no viewer, tighter crops, one plain style
 
 Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only): polish how product screenshots are presented on `/`, `/platform`, `/how-it-works`, `/infinit-flow`, `/infinit-control`, and `/our-service`. Incident facts, approved copy, image assignments, photography, and navigation are unchanged.

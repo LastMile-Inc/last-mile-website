@@ -371,9 +371,6 @@ export function HowItWorksPage() {
               fails. Follow the readings, the crew decision, and the checks
               that let the operator close the ticket.
             </p>
-            <p className="lm-incident-source">
-              Product screens shown with example operating data.
-            </p>
           </header>
 
           {incidentChapters.map((chapter, index) => (
@@ -390,7 +387,6 @@ export function HowItWorksPage() {
                 views={chapter.views}
                 label={`Views for chapter ${index + 1}: ${chapter.title}`}
                 sizes={chapterSizes}
-                showAudience={false}
               />
             </article>
           ))}
@@ -411,7 +407,6 @@ export function HowItWorksPage() {
               view={incidentViews.verifiedRepair}
               className="lm-incident-chart"
               sizes={repairChartSizes}
-              showAudience={false}
             />
 
             <div className="lm-incident-outcome">
@@ -438,7 +433,6 @@ export function HowItWorksPage() {
                 view={incidentViews.validationChecks}
                 className="lm-incident-checks"
                 sizes={repairChecksSizes}
-                showAudience={false}
               />
               <div className="lm-incident-status">
                 <dl aria-label="Where things stood when the ticket closed">

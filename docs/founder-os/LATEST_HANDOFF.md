@@ -2,6 +2,10 @@
 
 Updated: 2026-12-01
 
+## Example-data lines removed (2026-12-01, third change on the same branch)
+
+Every "example operating data" line is removed from the site: under product images on `/`, `/platform`, `/infinit-flow`, and `/infinit-control`; the team-view line on `/our-service` (the group label above the views stays); and the walkthrough's source line on `/how-it-works`. Statements about a disclosure line in the two sections below are superseded. Open point for the founder before public release: the pages no longer say the screens show example data (see the decision log).
+
 ## Product screenshot polish (2026-12-01, second change on the same branch)
 
 Same branch, `cursor/transformer-incident-walkthrough`. Not merged. Nothing was deployed. Review at `preview.lastmileinc.ai`. Where this section and the walkthrough section below disagree about screenshot presentation, this section is current.

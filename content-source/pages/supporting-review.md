@@ -34,7 +34,7 @@ Directed on 2026-12-01 (`CLM-CTRL-005`, release gate `LM-WEB-INCIDENT-001`). Sev
 
 **Introduction:** Transformer T1 is out for planned maintenance. T2 is carrying nearly its full rated load when one of its cooling fan banks fails. Follow the readings, the crew decision, and the checks that let the operator close the ticket.
 
-**Source line (once, here only):** Product screens shown with example operating data.
+**Source line:** none. `Product screens shown with example operating data.` was removed on 2026-12-01 with every other example-data line on the site.
 
 Four chapters in ordinary vertical reading order. Chapters 1 to 3 show one image at a time with two labeled selectors (the shared accessible tab pattern in `ProductViewExplorer`); selecting one changes the image, caption, and alt text together. No carousel and no stack of full dashboards.
 
@@ -72,8 +72,9 @@ This supersedes the earlier statements on this page about per-image captions, th
 
 - No product image has an enlarge control, lightbox, or zoom. The view selectors are the only controls.
 - Product images are crops on the interface’s own panel edges, without the application header or navigation, in a plain frame: thin neutral border, 8-pixel radius, no shadow.
-- `/our-service`: the two Cloud Operations team views keep their selectors and the group label `Last Mile Cloud Operations team views`. Their captions (`Site connectivity, incoming data, named contacts and recent interactions in one working view.` and `A shared view of connected sites, open issues and platform telemetry.`) are removed because they listed what the screens show. One line, `Last Mile Cloud Operations team view · Example operating data.`, sits beneath the pair. At 900 pixels and below the views show the Site Footprint panel and the top of the Open Issues list.
-- `/how-it-works`: the walkthrough’s only disclosure is its introductory source line. The image area of each chapter keeps one height when the view changes.
+- `/our-service`: the two Cloud Operations team views keep their selectors and the group label `Last Mile Cloud Operations team views`. Their captions (`Site connectivity, incoming data, named contacts and recent interactions in one working view.` and `A shared view of connected sites, open issues and platform telemetry.`) are removed because they listed what the screens show. No line sits beneath the pair; the group label is what identifies them as internal team views. At 900 pixels and below the views show the Site Footprint panel and the top of the Open Issues list.
+- No page shows an `Example operating data` line or any variant of it (directed 2026-12-01). The scenario is still example data; that is now recorded only in the claims registry and this contract, not on the pages.
+- `/how-it-works`: the image area of each chapter keeps one height when the view changes.
 - Alt text is one sentence on what the image demonstrates. Figures, times, and status meanings a reader needs are in HTML.
 - Known limits at phone width, where the supplied captures have no narrower crop that keeps the content: the LC4 and LC7 temperature charts (time axis), the LC3 Selected Ticket panel (two columns of fields), and the LC5 decision list in the walkthrough (through the Ticket column). Their captions and the chapter 4 copy carry the facts.
 

@@ -26,13 +26,6 @@ body.lm-makeover .lm-incident-lead {
   line-height: 1.62;
 }
 
-body.lm-makeover .lm-incident-source {
-  margin-top: 16px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--lm-copy);
-}
-
 /* Chapters one to three: title beside the selectable views. */
 body.lm-makeover .lm-incident-chapter {
   display: grid;

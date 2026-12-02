@@ -40,16 +40,6 @@ body.lm-makeover .lm-shot-caption {
   color: var(--lm-ink);
 }
 
-body.lm-makeover .lm-shot-audience {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--lm-copy);
-}
-
-body.lm-makeover .lm-shot-group-audience {
-  margin-top: 12px;
-}
-
 /* Explorer */
 body.lm-makeover .lm-shot-explorer {
   min-width: 0;

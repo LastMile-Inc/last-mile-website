@@ -28,7 +28,7 @@ At 900 pixels and below the crop stops after the Priority column (`transformer-d
 
 **Hero image caption:** none.
 
-**Disclosure line:** Example operating data.
+**Disclosure line:** none (removed sitewide on 2026-12-01).
 
 ## Role-based explanation
 
@@ -52,7 +52,7 @@ The section `Keep the wider operation in view.`, with its paragraph and the full
 
 **Link beside the chart:** Follow the transformer incident — /how-it-works#transformer-incident
 
-**Disclosure line:** Example operating data.
+**Disclosure line:** none (removed sitewide on 2026-12-01).
 
 Neither image has an enlarge control (2026-12-01). On a phone the chart’s own labels are too small to read; the sentence beside it states the result.
 

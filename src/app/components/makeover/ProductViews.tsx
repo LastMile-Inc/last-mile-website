@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { audienceCaptions, type ProductView, type ProductViewImage } from "@/app/content/productViews";
+import type { ProductView, ProductViewImage } from "@/app/content/productViews";
 import { trackEvent } from "@/app/lib/analytics";
 import "@/styles/product-views.css";
 
@@ -47,14 +47,12 @@ type ProductViewFigureProps = {
   priority?: boolean;
   sizes?: string;
   className?: string;
-  /** Shows the "Example operating data" line. Pass false where the page or group already states it once. */
-  showAudience?: boolean;
   /** Reserves the image's space without requesting it. Used for explorer views not yet selected. */
   deferImage?: boolean;
 };
 
-/** One product crop in a plain frame, with an optional caption and the example-data line. Not interactive. */
-export function ProductViewFigure({ view, caption, priority = false, sizes = defaultSizes, className, showAudience = true, deferImage = false }: ProductViewFigureProps) {
+/** One product crop in a plain frame, with an optional caption. Not interactive. */
+export function ProductViewFigure({ view, caption, priority = false, sizes = defaultSizes, className, deferImage = false }: ProductViewFigureProps) {
   if (!view.published) return null;
   const captionText = caption === undefined ? view.caption : caption;
   const { image, mobileImage } = view;
@@ -68,10 +66,9 @@ export function ProductViewFigure({ view, caption, priority = false, sizes = def
   return (
     <figure className={["lm-shot", className].filter(Boolean).join(" ")} data-audience={view.audience} style={style}>
       <div className="lm-shot-frame">{!deferImage && <ViewPicture view={view} sizes={sizes} priority={priority} />}</div>
-      {(captionText || showAudience) && (
+      {captionText && (
         <figcaption className="lm-shot-captions">
-          {captionText && <span className="lm-shot-caption">{captionText}</span>}
-          {showAudience && <span className="lm-shot-audience">{audienceCaptions[view.audience]}</span>}
+          <span className="lm-shot-caption">{captionText}</span>
         </figcaption>
       )}
     </figure>
@@ -87,8 +84,6 @@ type ProductViewExplorerProps = {
   priority?: boolean;
   sizes?: string;
   className?: string;
-  /** Shows the "Example operating data" line once beneath the group. */
-  showAudience?: boolean;
 };
 
 /**
@@ -100,7 +95,7 @@ type ProductViewExplorerProps = {
  * space and nothing below moves when the selection changes. A view's image is
  * requested the first time it is selected.
  */
-export function ProductViewExplorer({ views, label, groupLabel, priority = false, sizes, className, showAudience = true }: ProductViewExplorerProps) {
+export function ProductViewExplorer({ views, label, groupLabel, priority = false, sizes, className }: ProductViewExplorerProps) {
   const published = views.filter((view) => view.published);
   const [selectedId, setSelectedId] = useState(published[0]?.id);
   const [seenIds, setSeenIds] = useState<readonly string[]>(published[0] ? [published[0].id] : []);
@@ -194,14 +189,12 @@ export function ProductViewExplorer({ views, label, groupLabel, priority = false
                   caption={hasCopy ? null : undefined}
                   priority={priority && index === 0}
                   sizes={sizes}
-                  showAudience={false}
                   deferImage={!seenIds.includes(view.id)}
                 />
               </div>
             );
           })}
         </div>
-        {showAudience && <p className="lm-shot-audience lm-shot-group-audience">{audienceCaptions[active.audience]}</p>}
       </div>
     </div>
   );
