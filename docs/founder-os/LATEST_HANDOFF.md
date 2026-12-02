@@ -10,6 +10,10 @@ Updated: 2026-12-02
 
 Compact `What’s at stake` panel on all four tabs; Accountable Operations Loop image in part 3 of the inline use case; stage number and title on one line; section text at full width; the concept-article link and reference source hidden on this page; the Manufacturing question block and the page's closing section removed. `OperatingUseCaseBody` takes an `embedded` flag for the Industries presentation, so the standalone use-case pages are unchanged. `scripts/prepare-loop-image.py` writes the two smaller loop images. Checked in a browser at 1440 only.
 
+## Home hero headline and portrait (2026-12-02, seventeenth change on the same branch)
+
+Headline is now `The platform industry` / `has been waiting for.`. In `website-review.css` (scoped to `.lm-home`): the heading size is derived from the viewport so each line fits; from 581 pixels up the copy column is `fit-content(60%)` and the portrait card is absolutely positioned at the left of the second column at 100% of the row height, so the copy sets the height. The pale frame on `.hero-visual` is removed. On wide screens this leaves open space to the right of the portrait.
+
 ## Explorer moved to Singularity (2026-12-02, sixteenth change on the same branch)
 
 `/platform`: explorer section and the Infinit-Flow `Optional` label removed; the four products follow the hero. `/singularity`: hero uses `productViews.trendChart`; the explorer (`productViewSets.platformTour`) renders inside `.singularity-record-figure` with styles `.singularity-tour*` in `singularity-page.css`. `CLM-CTRL-004` use and allowed routes, image inventory placements, and tests updated. The page now shows two similar trend charts (hero, and the explorer's Asset Trend tab). Unused `.singularity-hero-figure`/`-media` rules remain in the stylesheet.

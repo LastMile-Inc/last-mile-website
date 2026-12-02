@@ -24,7 +24,7 @@ export function HomePage() {
       <section className="hero wrap" aria-labelledby="home-hero-title">
         <div className="hero-copy">
           <p className="eyebrow"><span className="little-line" /> PLATFORM FOR INDUSTRIAL OPERATIONS</p>
-          <h1 id="home-hero-title"><span className="hero-title-line">Run your operation</span> <span>as one.</span></h1>
+          <h1 id="home-hero-title"><span className="hero-title-line">The platform industry</span> <span>has been waiting for.</span></h1>
           <p className="hero-description">Last Mile brings information from your equipment and business systems into one place. It uses AI to help your team spot problems and decide what to do next. Your team can assign work, automate approved tasks, and check that the equipment is working as expected afterward.</p>
           <div className="hero-actions">
             <a className="button" href={demoUrl} onClick={() => trackEvent("cta_demo_click", { placement: "home_hero", destination: demoUrl })}>Request a demo <ArrowUpRight size={16} aria-hidden="true" /></a>

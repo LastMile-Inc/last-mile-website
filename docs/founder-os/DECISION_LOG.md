@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-02 — Home hero headline and portrait
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only): the home headline is `The platform industry has been waiting for.` (superseding `Run your operation as one.`), on two lines: `The platform industry` in ink, `has been waiting for.` in blue. The portrait loses its pale frame, is the same height as the copy from the eyebrow to the bottom of the buttons, and sits directly beside the headline. Source of truth updated first: `content-source/pages/home.md`; `public/index.md` follows. The page title and description for search are unchanged. Not authorized: merge, publication, or deployment.
+
 ## 2026-12-02 — Product explorer moves from Platform to Singularity
 
 Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):

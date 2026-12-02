@@ -20,7 +20,9 @@ Later on 2026-10-15 the founder accepted the recovered structure and design and 
 
 **Eyebrow:** PLATFORM FOR INDUSTRIAL OPERATIONS (changed from "SOFTWARE FOR INDUSTRIAL OPERATIONS" on 2026-12-02)
 
-**Heading:** Run your operation as one. (Two lines: "Run your operation" in ink, "as one." beneath it in blue.)
+**Heading:** The platform industry has been waiting for. (Changed from "Run your operation as one." on 2026-12-02. Two lines: "The platform industry" in ink, "has been waiting for." beneath it in blue.)
+
+**Layout (2026-12-02):** the portrait card has no pale frame behind it. Beside the copy it is exactly as tall as the copy, from the eyebrow to the bottom of the buttons, and sits directly to the right of the headline. On phones it follows the copy at full width.
 
 **Body:** Last Mile brings information from your equipment and business systems into one place. It uses AI to help your team spot problems and decide what to do next. Your team can assign work, automate approved tasks, and check that the equipment is working as expected afterward.
 

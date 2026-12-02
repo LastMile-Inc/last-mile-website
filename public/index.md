@@ -1,4 +1,4 @@
-# Last Mile — Run your operation as one.
+# Last Mile — The platform industry has been waiting for.
 
 Platform for industrial operations. Last Mile brings information from your equipment and business systems into one place. It uses AI to help your team spot problems and decide what to do next. Your team can assign work, automate approved tasks, and check that the equipment is working as expected afterward.
 
