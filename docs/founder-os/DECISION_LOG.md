@@ -1,5 +1,15 @@
 # Decision log
 
+## 2026-12-02 — Footer column and the Privacy and Terms pages removed
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- The footer's `TAKE THE NEXT STEP` column is removed (`Request a demo`, `Explore the beta`, `Privacy`, `Terms`). The demo and private-beta pages remain and are still linked from the header and the `MEET LAST MILE` column.
+- The `/privacy` and `/terms` routes, their page file (`LegalPage.tsx`), and their sitemap entries are removed. Those addresses now show the site's not-found page.
+- Because the pages no longer exist, the sentence `By submitting, you agree to our Privacy Policy and Terms.` is removed from the inquiry form used on `/demo`, `/private-beta`, and `/contact`. The warning not to submit credentials or sensitive data stays.
+- **Open point for the founder before public release.** The site still collects names, email addresses, and messages through that form, and now publishes no privacy policy or website terms. The removed Terms page was also where the site said its content creates no warranty or service commitment. Confirm with counsel whether a privacy notice is required where the site will be published.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
 ## 2026-12-02 — Closing sections removed from product, platform, and How it works pages
 
 Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):

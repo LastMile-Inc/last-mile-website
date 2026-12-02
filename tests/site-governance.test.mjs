@@ -194,6 +194,13 @@ test("withdrawn hubs, CSV downloads, and retired concept articles are removed fr
     assert.ok(!sitemap.includes(withdrawn), `sitemap.xml still includes withdrawn path ${withdrawn}`);
   }
   assert.equal(fs.existsSync(path.join(root, "public/downloads")), false);
+
+  // Directed 2026-12-02: the Privacy and Terms pages are removed, with every link to them.
+  for (const file of fs.readdirSync(path.join(root, "src"), { recursive: true }).filter((name) => /\.tsx?$/.test(name))) {
+    assert.doesNotMatch(read(path.join("src", file)), /["'](?:\/)?(?:privacy|terms)["']/, `${file} still routes or links to a removed legal page`);
+  }
+  assert.doesNotMatch(sitemap, /lastmileinc\.ai\/(?:privacy|terms)</);
+  assert.doesNotMatch(read("src/app/components/makeover/SiteShell.tsx"), /TAKE THE NEXT STEP/);
 });
 
 test("product screenshots: unpublished views ship nothing, team views stay cropped and labeled, and published files exist", () => {

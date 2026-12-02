@@ -28,8 +28,6 @@ const routesWithoutReviewChrome = new Set([
   "/signal-to-action",
   "/company/newsroom",
   "/contact",
-  "/privacy",
-  "/terms",
   "/use-cases",
   "/use-cases/manufacturing-compressed-air",
   "/use-cases/data-center-cooling",
@@ -381,17 +379,6 @@ export function SiteFooter() {
               <a href="/about">About</a>
               <a href="/private-beta">Private beta</a>
               <a href="/contact">Contact</a>
-            </div>
-            <div>
-              <span>TAKE THE NEXT STEP</span>
-              <a href="/demo">
-                Request a demo <ArrowUpRight size={15} />
-              </a>
-              <a href="/private-beta">
-                Explore the beta <ArrowUpRight size={15} />
-              </a>
-              <a href="/privacy">Privacy</a>
-              <a href="/terms">Terms</a>
             </div>
           </div>
         </div>

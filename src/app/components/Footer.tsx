@@ -11,7 +11,7 @@ export function Footer() {
       <div className="lm-footer__identity"><Link to="/" className="lm-footer__brand" aria-label="Last Mile home"><img src="/last-mile-logo-hd.png" width="64" height="38" alt="" /><strong><span>Last</span> <span>Mile</span></strong></Link><p>The orchestration layer for physical operations, connecting evidence, coordinated response, and verified outcomes across the systems you already run.</p><a href="https://www.linkedin.com/company/lastmile-inc/" target="_blank" rel="noreferrer" aria-label="Last Mile on LinkedIn"><Linkedin /></a></div>
       <FooterGroup title="Products" links={products} /><FooterGroup title="Company" links={company} /><FooterGroup title="Explore" links={resources} />
     </div>
-    <div className="lm-footer__legal"><span>© 2026 Last Mile Inc.</span><span><Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms</Link></span></div>
+    <div className="lm-footer__legal"><span>© 2026 Last Mile Inc.</span></div>
   </footer>;
 }
 function FooterGroup({title,links}:{title:string;links:readonly (readonly [string,string])[]}) { return <div className="lm-footer__group"><span>{title}</span>{links.map(([to,label])=><Link key={to} to={to}>{label}</Link>)}</div>; }

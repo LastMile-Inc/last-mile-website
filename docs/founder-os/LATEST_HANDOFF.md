@@ -2,6 +2,10 @@
 
 Updated: 2026-12-02
 
+## Footer and legal pages (2026-12-02, tenth change on the same branch)
+
+The footer's `TAKE THE NEXT STEP` column is removed. `/privacy` and `/terms` are removed (routes, page file, sitemap entries), and the inquiry form no longer says `By submitting, you agree to our Privacy Policy and Terms.` Open point for the founder: the site collects contact details and now publishes no privacy policy or terms (see the decision log). `public/sitemap.xml` is committed with this change; it also carries regenerated dates.
+
 ## Closing sections removed (2026-12-02, ninth change on the same branch)
 
 - The four product pages no longer have the `CONNECTED PLATFORM` cards or the closing call-to-action panel. `/platform` no longer has its closing call to action.

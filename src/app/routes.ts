@@ -78,8 +78,6 @@ export const router = createBrowserRouter([
       { path: "careers", loader: redirectTo("/about") },
       { path: "contact", lazy: lazyPage(() => import("./pages/ContactPage"), "ContactPage") },
       { path: "design-partner", loader: redirectTo("/contact?intent=operation", 301) },
-      { path: "privacy", lazy: lazyPage(() => import("./pages/LegalPage"), "PrivacyPage") },
-      { path: "terms", lazy: lazyPage(() => import("./pages/LegalPage"), "TermsPage") },
       { path: "signal-to-action", lazy: lazyPage(() => import("./pages/Signal2ActionPage"), "Signal2ActionPage") },
       { path: "signal-2-action", loader: redirectTo("/signal-to-action") },
       { path: "*", lazy: lazyPage(() => import("./pages/NotFound"), "NotFound") },
