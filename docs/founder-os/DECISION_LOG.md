@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-12-02 — Founder approval to merge the review branch into main
+
+Decision (Rodney, 2026-12-02, given in answer to a direct question about the founder-approval gate): `cursor/transformer-incident-walkthrough` is approved for merge into `main`. This supersedes the "Not authorized: merge" notes in today's earlier entries; it covers the merge only.
+- **Merge.** By pull request, after `npm run validate` passed on the branch.
+- **Deployment.** Not performed by the agent. Rodney promotes the `dist` build to production himself.
+- **Branch cleanup approved.** Only branches already contained in `main`, plus the review branch once merged. The unmerged recovery, checkpoint, backup, `makeover`, and snapshot branches, the stashes, and the two open Dependabot pull requests are left as they are.
+- **Open at the time of merge.** The points recorded as "confirm before public release": a third-party ticket system's name and the text `To Infinite Control` inside the Home flow designer image; the Singularity hero's mockup source; two images made from 1024-pixel attachments; no privacy policy or terms pages; `noindex` on several pages; and the unregistered vendor comparison in the Home service copy.
+
 ## 2026-12-02 — Sitewide type and chrome consistency
 
 Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
