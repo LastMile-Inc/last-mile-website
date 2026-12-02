@@ -48,11 +48,7 @@
         "/platform",
         "/infinit-flow",
         "/infinit-control",
-        "/use-cases",
-        "/use-cases/data-center-cooling",
-        "/use-cases/municipal-wastewater",
-        "/use-cases/manufacturing-compressed-air",
-        "/use-cases/cold-storage-refrigeration",
+        "/industries",
         "/how-it-works"
       ],
       "uses": [
@@ -82,11 +78,7 @@
         "/singularity",
         "/infinit-flow",
         "/infinit-control",
-        "/use-cases",
-        "/use-cases/data-center-cooling",
-        "/use-cases/municipal-wastewater",
-        "/use-cases/manufacturing-compressed-air",
-        "/use-cases/cold-storage-refrigeration",
+        "/industries",
         "/how-it-works"
       ],
       "uses": [
@@ -96,22 +88,22 @@
           "wording": "See who is responding, what has changed, and whether the equipment is performing as expected."
         },
         {
-          "route": "/use-cases/data-center-cooling",
+          "route": "/industries",
           "sourceFile": "src/app/pages/platformReferenceData.ts",
           "wording": "Recovery requires Running status, 17.5\u201320.5 A motor current, 9.0\u201315.0 psid pressure, temperature in range, and a complete 15-minute stability window."
         },
         {
-          "route": "/use-cases/municipal-wastewater",
+          "route": "/industries",
           "sourceFile": "src/app/pages/platformReferenceData.ts",
           "wording": "Pumping capacity restored over three complete wet-well cycles with zero overflow."
         },
         {
-          "route": "/use-cases/manufacturing-compressed-air",
+          "route": "/industries",
           "sourceFile": "src/app/pages/platformReferenceData.ts",
           "wording": "Infinit-Signal qualifies return evidence; Singularity establishes the canonical Outcome from flow, pressure, power, specific power, and stability; Infinit-Control presents the live state."
         },
         {
-          "route": "/use-cases/cold-storage-refrigeration",
+          "route": "/industries",
           "sourceFile": "src/app/pages/platformReferenceData.ts",
           "wording": "Refrigeration and product-protection criteria recover across pull-down, defrost, and the 45-minute stability window."
         },
@@ -300,10 +292,7 @@
       "allowedRoutes": [
         "/platform",
         "/infinit-control",
-        "/use-cases/data-center-cooling",
-        "/use-cases/municipal-wastewater",
-        "/use-cases/manufacturing-compressed-air",
-        "/use-cases/cold-storage-refrigeration"
+        "/industries"
       ],
       "uses": []
     },
@@ -313,10 +302,7 @@
       "allowedRoutes": [
         "/platform",
         "/infinit-control",
-        "/use-cases/data-center-cooling",
-        "/use-cases/municipal-wastewater",
-        "/use-cases/manufacturing-compressed-air",
-        "/use-cases/cold-storage-refrigeration"
+        "/industries"
       ],
       "uses": []
     },

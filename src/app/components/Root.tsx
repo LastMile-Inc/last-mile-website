@@ -107,7 +107,7 @@ export function Root() {
           properties: {},
         },
         execute: async () => {
-          const url = `${baseUrl}/use-cases/data-center-cooling`;
+          const url = `${baseUrl}/industries#data-centers`;
           window.location.assign(url);
 
           return {

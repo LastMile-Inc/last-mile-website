@@ -1,8 +1,6 @@
-import { ExternalLink } from "lucide-react";
-import { EditorialSection, InlineLink } from "@/app/components/NarrativeComponents";
+import { EditorialSection } from "@/app/components/NarrativeComponents";
 import { AccessibleDataTable } from "@/app/components/OperatingScenarioComponents";
 import { ragLabel, type OperatingScenario, type OperatingScenarioKey } from "@/app/pages/platformReferenceData";
-import "@/styles/use-case-page.css";
 
 const attention: Record<OperatingScenarioKey, { title: string; intro: string }> = {
   air: {
@@ -28,42 +26,17 @@ const attention: Record<OperatingScenarioKey, { title: string; intro: string }> 
 };
 
 /**
- * The four parts of an operating use case: what needs attention, who responds,
- * how the response stays connected, and how recovery is checked. Shared by the
- * use-case page and the Industries page, so the scenario is written once.
+ * One operating use case in four parts: what needs attention, who responds, how the
+ * response stays connected, and how recovery is checked. Shown on the Industries page,
+ * one per industry tab.
  */
-export function OperatingUseCaseBody({ scenario, embedded = false }: {
-  scenario: OperatingScenario;
-  /**
-   * Set where the use case sits inside another page (the Industries tabs). Part 3 then shows the
-   * Accountable Operations Loop image in place of its arrow heading, the evidence table gets a
-   * footnote naming its reference, and the links out of the page (the concept article and the
-   * linked reference sources) are left off.
-   */
-  embedded?: boolean;
-}) {
+export function OperatingUseCaseBody({ scenario }: { scenario: OperatingScenario }) {
   const { title: attentionTitle, intro: attentionIntro } = attention[scenario.key];
   const evidenceRows = scenario.incident.map((item) => [item.name, item.value, item.reference, ragLabel(item)]);
   // Explains the asterisks in the table's "Site reference basis" column, naming the published reference without linking out.
   const references = scenario.referenceBasis
     .map((source) => `${source.label} (${source.note.charAt(0).toLowerCase()}${source.note.slice(1).replace(/\.$/, "")})`)
     .join("; ");
-  const referenceFootnote = `* Example site values for this scenario; each site sets its own limits. Reference: ${references}.`;
-  const responseIntro = "The Accountable Operations Loop keeps the issue, approvals, and work connected across teams from the initial warning through post-work verification.";
-  const responseStages = (
-    <ol className="lm-response-stages" aria-label="Accountable Operations stages, modes, and responsible parties">
-      {scenario.response.map((step, index) => (
-        <li key={step.stage}>
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          <div>
-            <h3>{step.stage}</h3>
-            <strong>{`${step.mode} · ${step.product}`}</strong>
-            <p>{step.detail}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
 
   return (
     <>
@@ -88,7 +61,9 @@ export function OperatingUseCaseBody({ scenario, embedded = false }: {
           headers={["Measurement", "Observed reading", "Site reference basis", "Status"]}
           rows={evidenceRows}
         />
-        {embedded && <p className="lm-use-case-footnote">{referenceFootnote}</p>}
+        <p className="lm-use-case-footnote">
+          * Example site values for this scenario; each site sets its own limits. Reference: {references}.
+        </p>
       </EditorialSection>
 
       {/* 2. Who needs to respond */}
@@ -116,47 +91,49 @@ export function OperatingUseCaseBody({ scenario, embedded = false }: {
         </div>
       </EditorialSection>
 
-      {/* 3. How the response stays connected */}
-      {embedded ? (
-        <section className="lm-v2-section lm-v2-section--grid" aria-label="How the response stays connected">
-          <div className="lm-v2-container">
-            <header className="lm-v2-section__head lm-use-case-loop-head">
-              <div>
-                <p className="lm-eyebrow">3. HOW THE RESPONSE STAYS CONNECTED</p>
-                <p>{responseIntro}</p>
-              </div>
-              {/* The ring with its six stage names around it, in loop order: 1 and 2 above, 3 right, 4 and 5 below, 6 left. */}
-              <figure className="lm-use-case-loop" aria-label="The Accountable Operations Loop: six connected stages">
-                <img
-                  src="/images/platform/accountable-operations-loop-v3-on-light-800.webp"
-                  srcSet="/images/platform/accountable-operations-loop-v3-on-light-480.webp 480w, /images/platform/accountable-operations-loop-v3-on-light-800.webp 800w"
-                  sizes="300px"
-                  alt=""
-                  width={800}
-                  height={450}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <ol>
-                  {scenario.response.map((step, index) => (
-                    <li key={step.stage}><span>{index + 1}</span>{step.stage}</li>
-                  ))}
-                </ol>
-              </figure>
-            </header>
-            {responseStages}
-          </div>
-        </section>
-      ) : (
-        <EditorialSection
-          eyebrow="3. HOW THE RESPONSE STAYS CONNECTED"
-          title="Evidence → Understand → Decide → Coordinate → Act → Verify"
-          intro={responseIntro}
-          tone="grid"
-        >
-          {responseStages}
-        </EditorialSection>
-      )}
+      {/* 3. How the response stays connected: the loop on the right of the label, the six stages beneath */}
+      <section className="lm-v2-section lm-v2-section--grid" aria-label="How the response stays connected">
+        <div className="lm-v2-container">
+          <header className="lm-v2-section__head lm-use-case-loop-head">
+            <div>
+              <p className="lm-eyebrow">3. HOW THE RESPONSE STAYS CONNECTED</p>
+              <p>
+                The Accountable Operations Loop keeps the issue, approvals, and work connected across teams from the initial warning through post-work verification.
+              </p>
+            </div>
+            {/* The ring with its six stage names around it, in loop order: 1 and 2 above, 3 right, 4 and 5 below, 6 left. */}
+            <figure className="lm-use-case-loop" aria-label="The Accountable Operations Loop: six connected stages">
+              <img
+                src="/images/platform/accountable-operations-loop-v3-on-light-800.webp"
+                srcSet="/images/platform/accountable-operations-loop-v3-on-light-480.webp 480w, /images/platform/accountable-operations-loop-v3-on-light-800.webp 800w"
+                sizes="300px"
+                alt=""
+                width={800}
+                height={450}
+                loading="lazy"
+                decoding="async"
+              />
+              <ol>
+                {scenario.response.map((step, index) => (
+                  <li key={step.stage}><span>{index + 1}</span>{step.stage}</li>
+                ))}
+              </ol>
+            </figure>
+          </header>
+          <ol className="lm-response-stages" aria-label="Accountable Operations stages, modes, and responsible parties">
+            {scenario.response.map((step, index) => (
+              <li key={step.stage}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{step.stage}</h3>
+                  <strong>{`${step.mode} · ${step.product}`}</strong>
+                  <p>{step.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       {/* 4. How recovery is checked */}
       <EditorialSection
@@ -183,26 +160,6 @@ export function OperatingUseCaseBody({ scenario, embedded = false }: {
             </p>
           </article>
         </div>
-        {!embedded && (
-          <>
-            <div style={{ marginTop: "20px" }}>
-              <InlineLink to="/resources/industrial-concepts/operational-outcome-thread">
-                Read why a closed work order doesn&apos;t prove the problem is fixed
-              </InlineLink>
-            </div>
-            <ul className="lm-reference-sources" style={{ marginTop: "24px" }}>
-              {scenario.referenceBasis.map((source) => (
-                <li key={source.url}>
-                  <a href={source.url} target="_blank" rel="noreferrer">
-                    <strong>{source.label}</strong>
-                    <ExternalLink aria-hidden="true" />
-                  </a>
-                  <p>{source.note}</p>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
       </EditorialSection>
     </>
   );

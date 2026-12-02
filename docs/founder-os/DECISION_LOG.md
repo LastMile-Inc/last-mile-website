@@ -1,5 +1,16 @@
 # Decision log
 
+## 2026-12-02 — Standalone use-case pages and the /use-cases index retired
+
+Decision (chosen by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only): the four use cases are published on the Industries tabs, so the standalone pages and the `/use-cases` index are retired. This supersedes the "not yet retired" note in the entry below.
+- **Addresses.** Each scenario's canonical address is now its industry tab (`/industries#manufacturing`, `#data-centers`, `#cold-storage`, `#municipal-wastewater`). `/use-cases` redirects permanently to `/industries`; every use-case address, including the older aliases, redirects permanently to its tab. The redirects are client-side routes, as the earlier aliases were; no hosting redirect files were changed. The sitemap no longer lists any `/use-cases` address.
+- **Links.** Links from Resources, Infinit-Control, Contact, Newsroom, and the older shared navigation and footer components now point at the industry tabs.
+- **Removed.** `OperatingUseCasePage.tsx`, `UseCasesPage.tsx`, and `use-case-page.css`. The three use-case introduction photographs are no longer displayed and are recorded as superseded.
+- **Content no longer published anywhere.** The per-use-case introduction headline and paragraph (except wastewater's, reused on its industry tab), the top notice that a scenario is illustrative, the concept-article link from each use case, and the linked reference sources (now named in the table footnote instead).
+- **Governance records changed to match.** Source of truth: `content-source/pages/use-cases.md` (rewritten) and the four use-case contracts (`used_by` now `/industries`). The content-control validator now requires each scenario's address to be an Industries tab and its retired use-case address to redirect, instead of requiring `/use-cases/...` routes and sitemap entries. Claim uses that were recorded against the use-case routes are recorded against `/industries`, and claim traceability accepts the scenario data file as a consumer for that route. The concept map no longer lists the four use-case routes as linking to the Operational Outcome Thread article. No claim wording or maturity changed.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
 ## 2026-12-02 — Industries: every tab shows its use case; loop labels; reference footnote
 
 Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only), on `/industries`:

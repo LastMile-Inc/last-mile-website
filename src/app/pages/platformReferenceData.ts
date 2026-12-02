@@ -226,7 +226,9 @@ export type OperatingScenarioKey = keyof typeof industrySnapshots;
 export type OperatingScenario = {
   key: OperatingScenarioKey;
   slug: string;
+  /** Where the scenario is published: its tab on the Industries page. */
   route: string;
+  /** Earlier addresses, including the retired standalone use-case page. Each redirects permanently to `route`. */
   legacyRoutes: readonly string[];
   menuLabel: string;
   industry: string;
@@ -271,8 +273,8 @@ export const operatingScenarios: Record<OperatingScenarioKey, OperatingScenario>
   cooling: {
     key: "cooling",
     slug: "data-center-cooling",
-    route: "/use-cases/data-center-cooling",
-    legacyRoutes: ["/data-center-cooling", "/use-cases/data-centers"],
+    route: "/industries#data-centers",
+    legacyRoutes: ["/use-cases/data-center-cooling", "/data-center-cooling", "/use-cases/data-centers"],
     menuLabel: "Cooling Redundancy (Data Centers)",
     industry: "Data centers",
     operatingProblem: "Chilled-water pump redundancy",
@@ -325,8 +327,8 @@ export const operatingScenarios: Record<OperatingScenarioKey, OperatingScenario>
   wastewater: {
     key: "wastewater",
     slug: "municipal-wastewater",
-    route: "/use-cases/municipal-wastewater",
-    legacyRoutes: ["/use-cases/wastewater-lift-station"],
+    route: "/industries#municipal-wastewater",
+    legacyRoutes: ["/use-cases/municipal-wastewater", "/use-cases/wastewater-lift-station"],
     menuLabel: "Pumping Capacity (Municipal Wastewater)",
     industry: "Municipal wastewater",
     operatingProblem: "Lift-station pumping capacity",
@@ -374,8 +376,8 @@ export const operatingScenarios: Record<OperatingScenarioKey, OperatingScenario>
   air: {
     key: "air",
     slug: "manufacturing-compressed-air",
-    route: "/use-cases/manufacturing-compressed-air",
-    legacyRoutes: ["/use-cases/manufacturing", "/use-cases/compressed-air-header"],
+    route: "/industries#manufacturing",
+    legacyRoutes: ["/use-cases/manufacturing-compressed-air", "/use-cases/manufacturing", "/use-cases/compressed-air-header"],
     menuLabel: "Compressed-Air Loss (Manufacturing)",
     industry: "Manufacturing",
     operatingProblem: "Compressed-air loss and abnormal demand",
@@ -423,8 +425,8 @@ export const operatingScenarios: Record<OperatingScenarioKey, OperatingScenario>
   refrigeration: {
     key: "refrigeration",
     slug: "cold-storage-refrigeration",
-    route: "/use-cases/cold-storage-refrigeration",
-    legacyRoutes: ["/use-cases/cold-storage", "/use-cases/cold-storage-evaporator"],
+    route: "/industries#cold-storage",
+    legacyRoutes: ["/use-cases/cold-storage-refrigeration", "/use-cases/cold-storage", "/use-cases/cold-storage-evaporator"],
     menuLabel: "Refrigeration Capacity (Cold Storage)",
     industry: "Cold storage",
     operatingProblem: "Refrigeration capacity loss",

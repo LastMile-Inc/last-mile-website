@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Droplets, Factory, Server, Snowflake } from "lucide-react";
 import { OperatingUseCaseBody } from "@/app/components/OperatingUseCaseBody";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/app/components/ui/tabs";
@@ -30,8 +31,14 @@ function initialIndustry() {
 }
 
 export function IndustryExplorer() {
+  const explorer = useRef<HTMLDivElement>(null);
+  // Arriving at a named industry (including from a retired use-case address) brings its tab into view.
+  useEffect(() => {
+    if (industries.some((item) => item.id === window.location.hash.slice(1))) explorer.current?.scrollIntoView({ block: "start" });
+  }, []);
+
   return (
-    <Tabs defaultValue={initialIndustry()} className="industry-explorer">
+    <Tabs ref={explorer} defaultValue={initialIndustry()} className="industry-explorer">
       <TabsList aria-label="Choose your industry" className="sector-list">
         {industries.map((item) => <TabsTrigger value={item.id} key={item.id} className="sector-trigger"><item.icon size={22} />{item.name}</TabsTrigger>)}
       </TabsList>
@@ -50,7 +57,7 @@ export function IndustryExplorer() {
             </div>
           </div>
           <div className="sector-use-case">
-            <OperatingUseCaseBody scenario={operatingScenarios[item.scenario]} embedded />
+            <OperatingUseCaseBody scenario={operatingScenarios[item.scenario]} />
           </div>
         </TabsContent>
       ))}

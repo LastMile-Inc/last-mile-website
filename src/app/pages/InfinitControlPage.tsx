@@ -427,7 +427,7 @@ export function InfinitControlPage() {
 
               <p className="control-example-disclosure">
                 <a
-                  href="/use-cases/data-center-cooling"
+                  href="/industries#data-centers"
                   className="text-link control-inline-link"
                 >
                   Explore the full Cooling Loop B use case{" "}

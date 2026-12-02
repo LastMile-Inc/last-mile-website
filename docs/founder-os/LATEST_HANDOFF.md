@@ -10,6 +10,10 @@ Updated: 2026-12-02
 
 Compact `What’s at stake` panel on all four tabs; Accountable Operations Loop image in part 3 of the inline use case; stage number and title on one line; section text at full width; the concept-article link and reference source hidden on this page; the Manufacturing question block and the page's closing section removed. `OperatingUseCaseBody` takes an `embedded` flag for the Industries presentation, so the standalone use-case pages are unchanged. `scripts/prepare-loop-image.py` writes the two smaller loop images. Checked in a browser at 1440 only.
 
+## Use-case pages retired (2026-12-02, fourteenth change on the same branch)
+
+The standalone use-case pages and the `/use-cases` index are gone; every earlier address redirects permanently to `/industries` or the matching tab, and the sitemap lists none of them. Links across the site point at the tabs. `OperatingUseCaseBody` is now a single presentation with no `embedded` flag. The validator, claim traceability, claims and concept maps, use-case contracts, tests, and image inventory were updated to the new model (see the decision log). The inventory file was rewritten by a JSON tool, so its diff is large but only three entries moved. The page contract `content-source/pages/supporting-review.md` still describes the earlier `/industries` (three industries linking to use cases); the decision log is current. Checked in a browser: the four old addresses redirect to the right tab.
+
 ## Industries consolidation (2026-12-02, thirteenth change on the same branch)
 
 All four Industries tabs show their use case on the page; question blocks and links to the use-case pages are gone. The loop image has its six stage names around it and no box (on-light copies from `scripts/prepare-loop-image.py`, blended with `mix-blend-mode: multiply`). Each evidence table has a footnote naming its reference. The standalone `/use-cases/*` pages still exist and are now redundant; retiring them is an open decision (see the decision log for what it touches). Checked in a browser at 1440 only.

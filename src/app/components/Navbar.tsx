@@ -10,11 +10,11 @@ const products = [
 ] as const;
 
 const useCases = [
-  ["/use-cases", "All Operating Use Cases"],
-  ["/use-cases/data-center-cooling", "Cooling Redundancy · Data Centers"],
-  ["/use-cases/municipal-wastewater", "Pumping Capacity · Municipal Wastewater"],
-  ["/use-cases/manufacturing-compressed-air", "Compressed-Air Loss · Manufacturing"],
-  ["/use-cases/cold-storage-refrigeration", "Refrigeration Capacity · Cold Storage"],
+  ["/industries", "All Operating Use Cases"],
+  ["/industries#data-centers", "Cooling Redundancy · Data Centers"],
+  ["/industries#municipal-wastewater", "Pumping Capacity · Municipal Wastewater"],
+  ["/industries#manufacturing", "Compressed-Air Loss · Manufacturing"],
+  ["/industries#cold-storage", "Refrigeration Capacity · Cold Storage"],
 ] as const;
 
 const resources = [
@@ -49,7 +49,7 @@ export function Navbar() {
           <NavLink to="/" label="Home" active={active("/")} />
           <NavLink to="/platform" label="Platform" active={active("/platform")} />
           <Dropdown id="products" label="Products" active={products.some(([to]) => active(to))} open={openMenu === "products"} setOpen={(open) => setOpenMenu(open ? "products" : null)} items={products} isActive={active} />
-          <Dropdown id="use-cases" label="Use Cases" active={location.pathname.startsWith("/use-cases")} open={openMenu === "use-cases"} setOpen={(open) => setOpenMenu(open ? "use-cases" : null)} items={useCases} isActive={active} />
+          <Dropdown id="use-cases" label="Use Cases" active={location.pathname === "/industries"} open={openMenu === "use-cases"} setOpen={(open) => setOpenMenu(open ? "use-cases" : null)} items={useCases} isActive={active} />
           <Dropdown id="resources" label="Resources" active={resources.some(([to]) => active(to)) || location.pathname.startsWith("/resources/")} open={openMenu === "resources"} setOpen={(open) => setOpenMenu(open ? "resources" : null)} items={resources} isActive={active} />
           <NavLink to="/about" label="About" active={active("/about")} />
         </div>

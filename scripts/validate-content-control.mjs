@@ -150,7 +150,7 @@ const routeClaims = JSON.parse(fs.readFileSync(path.join(root, "data", "content-
 if (routeClaims.schemaVersion !== 2) fail("route-claims.json must use traceable route-use schemaVersion 2");
 const claimIds = new Set();
 let tracedClaimUses = 0;
-const staticRoutes = new Set(["/how-it-works", "/industries", "/why-last-mile", "/our-service", "/demo", "/private-beta", "/", "/platform", "/use-cases", "/use-cases/data-center-cooling", "/use-cases/municipal-wastewater", "/use-cases/manufacturing-compressed-air", "/use-cases/cold-storage-refrigeration", "/infinit-signal", "/singularity", "/infinit-flow", "/infinit-control", "/ecosystem", "/about", "/resources", "/resources/industrial-concepts", "/contact", "/signal-to-action", "/company/newsroom"]);
+const staticRoutes = new Set(["/how-it-works", "/industries", "/why-last-mile", "/our-service", "/demo", "/private-beta", "/", "/platform", "/infinit-signal", "/singularity", "/infinit-flow", "/infinit-control", "/ecosystem", "/about", "/resources", "/resources/industrial-concepts", "/contact", "/signal-to-action", "/company/newsroom"]);
 for (const object of objects.filter((item) => item.rel.startsWith("content-source/concepts/"))) {
   const articleRoute = object.usedBy.find((value) => value.startsWith("/resources/industrial-concepts/"));
   if (articleRoute) staticRoutes.add(articleRoute);
@@ -218,12 +218,14 @@ const scenarioContractIds = { cooling: "USECASE-DC-COOLING-001", wastewater: "US
 for (const scenario of platformData.operatingScenarioList) {
   if (scenarioRoutes.has(scenario.route)) fail(`Duplicate canonical scenario route ${scenario.route}`);
   scenarioRoutes.add(scenario.route);
-  if (!scenario.route.startsWith("/use-cases/") || scenario.route === "/use-cases") fail(`${scenario.key} has invalid canonical use-case route ${scenario.route}`);
-  if (!sitemapSource.includes(`<loc>https://lastmileinc.ai${scenario.route}</loc>`)) fail(`${scenario.route} is missing from sitemap.xml`);
+  // Since 2026-12-02 each scenario is published on its tab of the Industries page; the standalone use-case pages are retired.
+  if (!/^\/industries#[a-z][a-z-]*$/.test(scenario.route)) fail(`${scenario.key} has invalid canonical scenario route ${scenario.route}`);
+  if (!sitemapSource.includes("<loc>https://lastmileinc.ai/industries</loc>")) fail("/industries, which publishes the operating scenarios, is missing from sitemap.xml");
+  if (!scenario.legacyRoutes.includes(`/use-cases/${scenario.slug}`)) fail(`${scenario.key} does not redirect its retired use-case address /use-cases/${scenario.slug}`);
   if (scenario.claimMaturity !== "demonstrated") fail(`${scenario.route} elevates or changes canonical scenario maturity`);
   if (!scenario.incident?.length || !scenario.recovery?.length || !scenario.recoveryCriteria?.length) fail(`${scenario.route} is missing incident or recovery data`);
   const contract = useCaseContracts.get(scenarioContractIds[scenario.key]);
-  if (!contract?.usedBy.includes(scenario.route)) fail(`${scenario.route} is not declared by its canonical use-case contract`);
+  if (!contract?.usedBy.includes("/industries")) fail(`${scenario.route} is not declared by its canonical use-case contract (used_by must include /industries)`);
   for (const legacyRoute of scenario.legacyRoutes) {
     if (sitemapSource.includes(`<loc>https://lastmileinc.ai${legacyRoute}</loc>`)) fail(`Legacy use-case route ${legacyRoute} appears as a canonical sitemap destination`);
     const routeToken = legacyRoute.replace(/^\//, "");

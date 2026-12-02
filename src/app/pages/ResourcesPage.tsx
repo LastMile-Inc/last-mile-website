@@ -28,17 +28,17 @@ const articleRows = [
 const additionalExamples = [
   {
     label: "Compressed-air response",
-    route: "/use-cases/manufacturing-compressed-air",
+    route: "/industries#manufacturing",
     note: "Manufacturing scenario",
   },
   {
     label: "Lift-station response",
-    route: "/use-cases/municipal-wastewater",
+    route: "/industries#municipal-wastewater",
     note: "Municipal wastewater scenario",
   },
   {
     label: "Refrigeration response",
-    route: "/use-cases/cold-storage-refrigeration",
+    route: "/industries#cold-storage",
     note: "Cold-storage scenario",
   },
 ] as const;
@@ -62,7 +62,7 @@ export function ResourcesPage() {
           eyebrow="RESOURCES"
           title="See Accountable Operations in practice."
           intro={description}
-          primary={{ label: "Explore the cooling scenario", to: "/use-cases/data-center-cooling" }}
+          primary={{ label: "Explore the cooling scenario", to: "/industries#data-centers" }}
           secondary={{ label: "Discuss your operation", to: "/contact?intent=operation" }}
         />
 
@@ -75,7 +75,7 @@ export function ResourcesPage() {
               <p className="lm-resources-featured__detail">
                 A backup chilled-water pump fails to start while room temperature remains inside its normal range. Follow how the warning is checked, assigned to the facilities lead, coordinated through maintenance, and verified against post-work pump and pressure readings.
               </p>
-              <InlineLink to="/use-cases/data-center-cooling">
+              <InlineLink to="/industries#data-centers">
                 Explore the cooling scenario
               </InlineLink>
             </div>

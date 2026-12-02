@@ -45,12 +45,21 @@ test("cooling work closure, stability completion, and recovery timestamps stay s
   assert.equal(coolingReference.identity.recurrenceWindow, "24 hours");
 });
 
-test("use-case routes are canonical, legacy aliases redirect permanently, and sitemap excludes aliases", () => {
+test("use cases live on the Industries tabs; every earlier use-case address redirects permanently and stays out of the sitemap", () => {
   const routes = read("src/app/routes.ts");
   const sitemap = read("public/sitemap.xml");
-  assert.match(routes, /path: "use-cases\/:useCaseSlug"/);
+  // Directed 2026-12-02: the standalone use-case pages and the /use-cases index are retired.
+  assert.doesNotMatch(routes, /use-cases\/:useCaseSlug|UseCasesPage|OperatingUseCasePage/);
+  assert.ok(routes.includes(`{ path: "use-cases", loader: redirectTo("/industries", 301) }`));
+  assert.doesNotMatch(sitemap, /lastmileinc\.ai\/use-cases/);
+  assert.match(sitemap, /<loc>https:\/\/lastmileinc\.ai\/industries<\/loc>/);
+  for (const page of ["OperatingUseCasePage", "UseCasesPage"]) assert.equal(fs.existsSync(path.join(root, "src/app/pages", `${page}.tsx`)), false);
+  const explorer = read("src/app/components/makeover/IndustryExplorer.tsx");
   for (const scenario of operatingScenarioList) {
-    assert.match(sitemap, new RegExp(`<loc>https://lastmileinc\\.ai${scenario.route}</loc>`));
+    const tab = scenario.route.replace("/industries#", "");
+    assert.match(scenario.route, /^\/industries#[a-z-]+$/);
+    assert.ok(explorer.includes(`{id: "${tab}"`), `${scenario.key} points at an industry tab that exists`);
+    assert.ok(scenario.legacyRoutes.includes(`/use-cases/${scenario.slug}`), `${scenario.key} redirects its retired use-case page`);
     for (const legacyRoute of scenario.legacyRoutes) {
       assert.ok(routes.includes(`path: "${legacyRoute.slice(1)}"`));
       assert.ok(routes.includes(`redirectTo("${scenario.route}", 301)`));
@@ -129,14 +138,8 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.match(infinitControl, /Know what needs action\. See what changed\./);
   assert.match(infinitControl, /The work is complete but, is the operation recovered\?/);
   assert.match(infinitControl, /Completed work is one milestone\. Operating evidence determines\s+whether recovery is established or further response is needed\./);
-  const useCasePage = read("src/app/pages/OperatingUseCasePage.tsx");
-  assert.match(useCasePage, /manufacturing-compressed-air/);
-  assert.match(useCasePage, /cold-storage-refrigeration-v2/);
-  assert.match(useCasePage, /municipal-wastewater/);
-  assert.match(useCasePage, /Keep compressed-air issues connected to the response\./);
-  assert.match(useCasePage, /Carry refrigeration issues through to verified recovery\./);
-  assert.match(useCasePage, /Keep lift-station response coordinated\./);
-  assert.equal(inventory.activeAssets.length, 22);
+  // The three use-case introduction photographs went with the standalone pages (2026-12-02).
+  assert.equal(inventory.activeAssets.length, 19);
   assert.equal(inventory.reservedAssets.length, 6);
   assert.match(howItWorks, /accountable-operations-loop-v3\.png/);
   assert.match(howItWorks, /Keep evidence, decisions, coordinated work, and verification\s+connected throughout the response\./);
@@ -168,15 +171,16 @@ test("industries: four tabs, each showing its use case on the page", () => {
   const explorer = read("src/app/components/makeover/IndustryExplorer.tsx");
   const pairs = [...explorer.matchAll(/\{id: "([a-z-]+)"[^\n]*scenario: "([a-z]+)"\}/g)].map((match) => [match[1], match[2]]);
   assert.deepEqual(pairs, [["manufacturing", "air"], ["data-centers", "cooling"], ["cold-storage", "refrigeration"], ["municipal-wastewater", "wastewater"]]);
-  assert.match(explorer, /<OperatingUseCaseBody scenario=\{operatingScenarios\[item\.scenario\]\} embedded \/>/);
+  assert.match(explorer, /<OperatingUseCaseBody scenario=\{operatingScenarios\[item\.scenario\]\} \/>/);
   assert.doesNotMatch(explorer, /\/use-cases\//, "industry tabs no longer link out to a use-case page");
   // Every asterisk in the evidence table is explained by the footnote, which names each reference without linking to it.
   for (const scenario of operatingScenarioList) {
     assert.ok(scenario.incident.some((item) => item.reference.includes("*")), `${scenario.key} table has asterisked reference values`);
     assert.ok(scenario.referenceBasis.length > 0, `${scenario.key} needs a named reference for its footnote`);
   }
-  // The use case is written once and shared with its own page.
-  assert.match(read("src/app/pages/OperatingUseCasePage.tsx"), /<OperatingUseCaseBody scenario=\{scenario\}/);
+  const body = read("src/app/components/OperatingUseCaseBody.tsx");
+  assert.match(body, /className="lm-use-case-footnote"/);
+  assert.doesNotMatch(body, /href=|InlineLink|ExternalLink/, "the use case links nowhere: references are named in the footnote");
 });
 
 test("primary navigation includes keyboard, outside-click, escape, and mobile disclosure behavior", () => {

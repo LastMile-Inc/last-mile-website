@@ -28,11 +28,6 @@ const routesWithoutReviewChrome = new Set([
   "/signal-to-action",
   "/company/newsroom",
   "/contact",
-  "/use-cases",
-  "/use-cases/manufacturing-compressed-air",
-  "/use-cases/data-center-cooling",
-  "/use-cases/municipal-wastewater",
-  "/use-cases/cold-storage-refrigeration",
 ]);
 
 function useShowReviewChrome() {
