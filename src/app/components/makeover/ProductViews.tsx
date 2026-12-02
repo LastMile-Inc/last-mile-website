@@ -1,23 +1,25 @@
 import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
-import { Dialog, DialogClose, DialogDescription, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger } from "@/app/components/ui/dialog";
 import { audienceCaptions, type ProductView, type ProductViewImage } from "@/app/content/productViews";
 import { trackEvent } from "@/app/lib/analytics";
 import "@/styles/product-views.css";
 
-const defaultSizes = "(max-width: 800px) calc(100vw - 42px), (max-width: 1150px) calc(100vw - 74px), 1326px";
+const defaultSizes = "(max-width: 1150px) calc(100vw - 74px), 1326px";
+
+/** Width at or below which a view's phone crop replaces the main image. Matches product-views.css. */
+const phoneCrop = "(max-width: 900px)";
 
 function srcSet(image: ProductViewImage, extension: "avif" | "webp") {
   return image.widths.map((width) => `${image.basePath}-${width}.${extension} ${width}w`).join(", ");
 }
 
-/** Width at or below which a view's phone crop replaces the main image. Matches product-views.css. */
-const phoneCrop = "(max-width: 640px)";
-const phoneSizes = "calc(100vw - 34px)";
+/** A phone crop is never drawn wider than half its own pixels, so it stays sharp on a 2x screen. */
+function phoneMaxWidth(image: ProductViewImage) {
+  return Math.round(image.width / 2);
+}
 
 function ViewPicture({ view, sizes, priority = false }: { view: ProductView; sizes: string; priority?: boolean }) {
   const { image, mobileImage } = view;
+  const phoneSizes = mobileImage ? `min(calc(100vw - 40px), ${phoneMaxWidth(mobileImage)}px)` : undefined;
   return (
     <picture>
       {mobileImage && <source media={phoneCrop} type="image/avif" srcSet={srcSet(mobileImage, "avif")} sizes={phoneSizes} />}
@@ -37,99 +39,40 @@ function ViewPicture({ view, sizes, priority = false }: { view: ProductView; siz
   );
 }
 
-function EnlargedView({ view }: { view: ProductView }) {
-  const [open, setOpen] = useState(false);
-  const [zoomed, setZoomed] = useState(false);
-  const { image } = view;
-  const largestWidth = image.widths[image.widths.length - 1];
-
-  return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        setOpen(next);
-        if (next) trackEvent("product_view_enlarge", { view: view.id });
-        else setZoomed(false);
-      }}
-    >
-      <DialogTrigger asChild>
-        <button type="button" className="lm-shot-enlarge">
-          <Maximize2 size={15} aria-hidden="true" />
-          Enlarge screenshot
-        </button>
-      </DialogTrigger>
-      <DialogPortal>
-        <DialogOverlay className="lm-shot-overlay" />
-        <DialogPrimitive.Content className="lm-shot-dialog" style={{ "--lm-shot-ratio": image.width / image.height, "--lm-shot-native": `${largestWidth}px` } as CSSProperties}>
-          <div className="lm-shot-dialog-bar">
-            <div className="lm-shot-dialog-heading">
-              <DialogTitle className="lm-shot-dialog-title">{view.label}</DialogTitle>
-              <DialogDescription className="lm-shot-dialog-note">{audienceCaptions[view.audience]}</DialogDescription>
-            </div>
-            <div className="lm-shot-dialog-actions">
-              <button type="button" className="lm-shot-dialog-button" aria-pressed={zoomed} onClick={() => setZoomed((value) => !value)}>
-                {zoomed ? <ZoomOut size={16} aria-hidden="true" /> : <ZoomIn size={16} aria-hidden="true" />}
-                {zoomed ? "Fit to window" : "Zoom in"}
-              </button>
-              <DialogClose asChild>
-                <button type="button" className="lm-shot-dialog-button lm-shot-dialog-close">
-                  <X size={16} aria-hidden="true" />
-                  Close
-                </button>
-              </DialogClose>
-            </div>
-          </div>
-          <div className="lm-shot-dialog-scroll" data-zoomed={zoomed} tabIndex={0} role="group" aria-label="Enlarged screenshot. Scroll or drag to move around it.">
-            <ViewPicture view={view} sizes={zoomed ? `${largestWidth}px` : "(max-width: 1040px) 1000px, 96vw"} priority />
-          </div>
-          <p className="lm-shot-dialog-hint">Scroll or drag to move around the screenshot.</p>
-        </DialogPrimitive.Content>
-      </DialogPortal>
-    </Dialog>
-  );
-}
-
 type ProductViewFigureProps = {
   view: ProductView;
-  /** Overrides the view's default caption. Pass null to show only the audience line. */
+  /** Overrides the view's default caption. Pass null for no caption. */
   caption?: string | null;
   /** Set for a screenshot visible on first paint. Everything else is lazy-loaded. */
   priority?: boolean;
   sizes?: string;
   className?: string;
-  /** Pass false where the page already states once that the screens use example data. */
+  /** Shows the "Example operating data" line. Pass false where the page or group already states it once. */
   showAudience?: boolean;
-  /** Pass false to leave out the Enlarge control. */
-  enlarge?: boolean;
+  /** Reserves the image's space without requesting it. Used for explorer views not yet selected. */
+  deferImage?: boolean;
 };
 
-/** One framed screenshot with its caption, audience line and an Enlarge control. */
-export function ProductViewFigure({ view, caption, priority = false, sizes = defaultSizes, className, showAudience = true, enlarge = true }: ProductViewFigureProps) {
+/** One product crop in a plain frame, with an optional caption and the example-data line. Not interactive. */
+export function ProductViewFigure({ view, caption, priority = false, sizes = defaultSizes, className, showAudience = true, deferImage = false }: ProductViewFigureProps) {
   if (!view.published) return null;
   const captionText = caption === undefined ? view.caption : caption;
   const { image, mobileImage } = view;
-  const hasCaptions = Boolean(captionText) || showAudience;
   const style = {
     "--lm-shot-aspect": `${image.width} / ${image.height}`,
-    "--lm-shot-aspect-phone": mobileImage ? `${mobileImage.width} / ${mobileImage.height}` : undefined,
     "--lm-shot-max": view.maxDisplayWidth ? `${view.maxDisplayWidth}px` : undefined,
+    "--lm-shot-aspect-phone": mobileImage ? `${mobileImage.width} / ${mobileImage.height}` : undefined,
+    "--lm-shot-max-phone": mobileImage ? `${phoneMaxWidth(mobileImage)}px` : undefined,
   } as CSSProperties;
 
   return (
     <figure className={["lm-shot", className].filter(Boolean).join(" ")} data-audience={view.audience} style={style}>
-      <div className="lm-shot-frame">
-        <ViewPicture view={view} sizes={sizes} priority={priority} />
-      </div>
-      {(hasCaptions || enlarge) && (
-        <div className="lm-shot-meta">
-          {hasCaptions && (
-            <figcaption className="lm-shot-captions">
-              {captionText && <span className="lm-shot-caption">{captionText}</span>}
-              {showAudience && <span className="lm-shot-audience">{audienceCaptions[view.audience]}</span>}
-            </figcaption>
-          )}
-          {enlarge && <EnlargedView view={view} />}
-        </div>
+      <div className="lm-shot-frame">{!deferImage && <ViewPicture view={view} sizes={sizes} priority={priority} />}</div>
+      {(captionText || showAudience) && (
+        <figcaption className="lm-shot-captions">
+          {captionText && <span className="lm-shot-caption">{captionText}</span>}
+          {showAudience && <span className="lm-shot-audience">{audienceCaptions[view.audience]}</span>}
+        </figcaption>
       )}
     </figure>
   );
@@ -144,6 +87,7 @@ type ProductViewExplorerProps = {
   priority?: boolean;
   sizes?: string;
   className?: string;
+  /** Shows the "Example operating data" line once beneath the group. */
   showAudience?: boolean;
 };
 
@@ -151,10 +95,15 @@ type ProductViewExplorerProps = {
  * Selectable screenshots, one shown at a time. Unpublished views are left out.
  * Selection is manual: arrow keys move focus between selectors, and Enter,
  * Space or a click chooses one. Nothing rotates on its own.
+ *
+ * Every view's copy and figure share one grid cell, so the largest reserves the
+ * space and nothing below moves when the selection changes. A view's image is
+ * requested the first time it is selected.
  */
-export function ProductViewExplorer({ views, label, groupLabel, priority = false, sizes, className, showAudience }: ProductViewExplorerProps) {
+export function ProductViewExplorer({ views, label, groupLabel, priority = false, sizes, className, showAudience = true }: ProductViewExplorerProps) {
   const published = views.filter((view) => view.published);
   const [selectedId, setSelectedId] = useState(published[0]?.id);
+  const [seenIds, setSeenIds] = useState<readonly string[]>(published[0] ? [published[0].id] : []);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const baseId = useId();
 
@@ -167,6 +116,7 @@ export function ProductViewExplorer({ views, label, groupLabel, priority = false
   const select = (view: ProductView) => {
     if (view.id === active.id) return;
     setSelectedId(view.id);
+    setSeenIds((seen) => (seen.includes(view.id) ? seen : [...seen, view.id]));
     trackEvent("product_view_select", { view: view.id });
   };
 
@@ -222,9 +172,7 @@ export function ProductViewExplorer({ views, label, groupLabel, priority = false
         aria-labelledby={published.length > 1 ? tabId(active) : undefined}
       >
         {hasCopy && (
-          // Every view's copy shares one grid cell so the tallest reserves the height
-          // and the screenshot below does not move when the selection changes.
-          <div className="lm-shot-copy-stack">
+          <div className="lm-shot-stack lm-shot-copy-stack">
             {published.map((view) => {
               const current = view.id === active.id;
               return (
@@ -236,7 +184,24 @@ export function ProductViewExplorer({ views, label, groupLabel, priority = false
             })}
           </div>
         )}
-        <ProductViewFigure key={active.id} view={active} caption={hasCopy ? null : undefined} priority={priority && active.id === published[0].id} sizes={sizes} showAudience={showAudience} />
+        <div className="lm-shot-stack">
+          {published.map((view, index) => {
+            const current = view.id === active.id;
+            return (
+              <div key={view.id} className="lm-shot-stack-item" data-current={current} aria-hidden={current ? undefined : true}>
+                <ProductViewFigure
+                  view={view}
+                  caption={hasCopy ? null : undefined}
+                  priority={priority && index === 0}
+                  sizes={sizes}
+                  showAudience={false}
+                  deferImage={!seenIds.includes(view.id)}
+                />
+              </div>
+            );
+          })}
+        </div>
+        {showAudience && <p className="lm-shot-audience lm-shot-group-audience">{audienceCaptions[active.audience]}</p>}
       </div>
     </div>
   );

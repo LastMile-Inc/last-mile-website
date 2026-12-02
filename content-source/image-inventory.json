@@ -442,22 +442,17 @@
         "/platform"
       ],
       "placement": "Platform product explorer (Operations overview). Replaced on Home on 2026-12-01 by the transformer recommended-action crop.",
-      "alt": "Last Mile operations overview showing a global site map, site status, selected-site details and contacts.",
-      "caption": "Operations overview: site status, incoming data and selected-site context in one place.",
-      "deliveryFiles": [
-        "public/images/product-views/operations-overview-640.avif",
-        "public/images/product-views/operations-overview-640.webp",
-        "public/images/product-views/operations-overview-960.avif",
-        "public/images/product-views/operations-overview-960.webp",
-        "public/images/product-views/operations-overview-1280.avif",
-        "public/images/product-views/operations-overview-1280.webp",
-        "public/images/product-views/operations-overview-1920.avif",
-        "public/images/product-views/operations-overview-1920.webp",
-        "public/images/product-views/operations-overview-2880.avif",
-        "public/images/product-views/operations-overview-2880.webp",
-        "public/images/product-views/operations-overview.jpg"
+      "alt": "Operations overview with the Rotterdam cold store selected on the globe and its site details alongside.",
+      "caption": null,
+      "crops": [
+        { "basename": "operations-overview", "box": [24, 106, 2880, 1779], "size": "2856x1673", "widths": [480, 640, 960, 1280, 1920, 2856], "use": "Content area below the application header" },
+        { "basename": "operations-overview-globe", "box": [590, 132, 1490, 1120], "size": "900x988", "widths": [480, 640, 900], "use": "900px and below: the selected site and the globe" }
       ],
-      "notes": "Customer-facing product screenshot with example operating data; audience line `Product screenshot · Example operating data.` Resized only (never upscaled); delivered at 640w, 960w, 1280w, 1920w, and 2880w in AVIF/WebP with a 1440w JPEG fallback by scripts/prepare-product-screenshots.py. Example values are not marketing statistics or customer traction."
+      "deliveryFiles": [
+        "public/images/product-views/operations-overview.jpg",
+        "public/images/product-views/operations-overview-globe.jpg"
+      ],
+      "notes": "Customer-facing product screenshot with example operating data; the Platform tour carries one `Example operating data.` line for all three views. Since 2026-12-01 published only as panel-edge crops without the application header (see `crops`); each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Never upscaled. No enlarge control. Example values are not marketing statistics or customer traction."
     },
     {
       "status": "active",
@@ -476,22 +471,17 @@
         "/platform"
       ],
       "placement": "Platform product explorer (Asset detail). Replaced on the Infinit-Control hero on 2026-12-01 by the transformer decision list crop.",
-      "alt": "Last Mile asset detail showing transformer readings, operating conditions, equipment information and replacement history.",
-      "caption": "Current readings, equipment details, active conditions and replacement history—together in the asset view.",
-      "deliveryFiles": [
-        "public/images/product-views/asset-detail-640.avif",
-        "public/images/product-views/asset-detail-640.webp",
-        "public/images/product-views/asset-detail-960.avif",
-        "public/images/product-views/asset-detail-960.webp",
-        "public/images/product-views/asset-detail-1280.avif",
-        "public/images/product-views/asset-detail-1280.webp",
-        "public/images/product-views/asset-detail-1920.avif",
-        "public/images/product-views/asset-detail-1920.webp",
-        "public/images/product-views/asset-detail-2880.avif",
-        "public/images/product-views/asset-detail-2880.webp",
-        "public/images/product-views/asset-detail.jpg"
+      "alt": "Asset detail for Transformer T2 with its condition, current readings and two active conditions.",
+      "caption": null,
+      "crops": [
+        { "basename": "asset-detail", "box": [64, 148, 2816, 1760], "size": "2752x1612", "widths": [480, 640, 960, 1280, 1920, 2752], "use": "Content area below the application header" },
+        { "basename": "asset-detail-conditions", "box": [1118, 804, 1858, 1212], "size": "740x408", "widths": [480, 640, 740], "use": "900px and below: the Active Conditions panel" }
       ],
-      "notes": "Customer-facing product screenshot with example operating data; audience line `Product screenshot · Example operating data.` Resized only (never upscaled); delivered at 640w, 960w, 1280w, 1920w, and 2880w in AVIF/WebP with a 1440w JPEG fallback by scripts/prepare-product-screenshots.py. Example values are not marketing statistics or customer traction. Recaptured later on 2026-11-22 so its readings (16.3 MVA, 60.6 °C, 82.3 °C) match the corrected Asset_Trend.png for the same transformer and time; replaces the first capture (15.0 MVA, 59.6 °C, 79.0 °C)."
+      "deliveryFiles": [
+        "public/images/product-views/asset-detail.jpg",
+        "public/images/product-views/asset-detail-conditions.jpg"
+      ],
+      "notes": "Customer-facing product screenshot with example operating data; the Platform tour carries one `Example operating data.` line for all three views. Since 2026-12-01 published only as panel-edge crops without the application header (see `crops`); each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Never upscaled. No enlarge control. Example values are not marketing statistics or customer traction. Recaptured later on 2026-11-22 so its readings (16.3 MVA, 60.6 °C, 82.3 °C) match the corrected Asset_Trend.png for the same transformer and time; replaces the first capture (15.0 MVA, 59.6 °C, 79.0 °C)."
     },
     {
       "status": "active",
@@ -510,22 +500,17 @@
         "/platform"
       ],
       "placement": "Platform product explorer (Equipment trends)",
-      "alt": "Last Mile equipment trend chart showing readings over time, warning thresholds and reported conditions.",
+      "alt": "Trend chart of Transformer T2’s load, top-oil and hot-spot readings over 24 hours against their warning and breach limits.",
       "caption": null,
-      "deliveryFiles": [
-        "public/images/product-views/equipment-trends-640.avif",
-        "public/images/product-views/equipment-trends-640.webp",
-        "public/images/product-views/equipment-trends-960.avif",
-        "public/images/product-views/equipment-trends-960.webp",
-        "public/images/product-views/equipment-trends-1280.avif",
-        "public/images/product-views/equipment-trends-1280.webp",
-        "public/images/product-views/equipment-trends-1920.avif",
-        "public/images/product-views/equipment-trends-1920.webp",
-        "public/images/product-views/equipment-trends-2880.avif",
-        "public/images/product-views/equipment-trends-2880.webp",
-        "public/images/product-views/equipment-trends.jpg"
+      "crops": [
+        { "basename": "equipment-trends", "box": [64, 148, 2816, 1760], "size": "2752x1612", "widths": [480, 640, 960, 1280, 1920, 2752], "use": "Content area below the application header" },
+        { "basename": "equipment-trends-chart", "box": [64, 552, 2020, 1760], "size": "1956x1208", "widths": [480, 640, 960, 1280, 1956], "use": "900px and below: the chart panel with its legend, thresholds and time axis. At phone width its labels are still below the legibility target; the source has no narrower crop that keeps the time axis." }
       ],
-      "notes": "Customer-facing product screenshot with example operating data; audience line `Product screenshot · Example operating data.` Resized only (never upscaled); delivered at 640w, 960w, 1280w, 1920w, and 2880w in AVIF/WebP with a 1440w JPEG fallback by scripts/prepare-product-screenshots.py. Example values are not marketing statistics or customer traction. Corrected capture supplied later on 2026-11-22; it replaces the first Asset_Trend.png, which was withheld because its summary values and reported conditions were inconsistent. Its last readings (16.3 MVA, 60.6 °C, 82.3 °C) match the recaptured Asset_detail.png."
+      "deliveryFiles": [
+        "public/images/product-views/equipment-trends.jpg",
+        "public/images/product-views/equipment-trends-chart.jpg"
+      ],
+      "notes": "Customer-facing product screenshot with example operating data; the Platform tour carries one `Example operating data.` line for all three views. Since 2026-12-01 published only as panel-edge crops without the application header (see `crops`); each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Never upscaled. No enlarge control. Example values are not marketing statistics or customer traction. Corrected capture supplied later on 2026-11-22; it replaces the first Asset_Trend.png, which was withheld because its summary values and reported conditions were inconsistent. Its last readings (16.3 MVA, 60.6 °C, 82.3 °C) match the recaptured Asset_detail.png."
     },
     {
       "status": "active",
@@ -544,22 +529,17 @@
         "/our-service"
       ],
       "placement": "Our Service Cloud Operations viewer (Site context, default)",
-      "alt": "Last Mile Cloud Operations view showing one connected site’s connectivity, incoming data, support contacts and recent interactions.",
-      "caption": "Site connectivity, incoming data, named contacts and recent interactions in one working view.",
-      "deliveryFiles": [
-        "public/images/product-views/cloud-operations-site-context-640.avif",
-        "public/images/product-views/cloud-operations-site-context-640.webp",
-        "public/images/product-views/cloud-operations-site-context-960.avif",
-        "public/images/product-views/cloud-operations-site-context-960.webp",
-        "public/images/product-views/cloud-operations-site-context-1280.avif",
-        "public/images/product-views/cloud-operations-site-context-1280.webp",
-        "public/images/product-views/cloud-operations-site-context-1920.avif",
-        "public/images/product-views/cloud-operations-site-context-1920.webp",
-        "public/images/product-views/cloud-operations-site-context-2880.avif",
-        "public/images/product-views/cloud-operations-site-context-2880.webp",
-        "public/images/product-views/cloud-operations-site-context.jpg"
+      "alt": "Cloud Operations view of one connected site with its connectivity, named contacts and incoming data.",
+      "caption": null,
+      "crops": [
+        { "basename": "cloud-operations-site-context", "box": [24, 106, 2880, 1692], "size": "2856x1586", "widths": [480, 640, 960, 1280, 1920, 2856], "use": "Content area below the application header and above the shell bar" },
+        { "basename": "cloud-operations-site-footprint", "box": [2080, 106, 2880, 1050], "size": "800x944", "widths": [480, 640, 800], "use": "900px and below: the Site Footprint panel through its contacts" }
       ],
-      "notes": "Internal Last Mile Cloud Operations team view with example operating data; audience line `Last Mile Cloud Operations team view · Example operating data.` The public delivery files are cropped to the top 1692 of 1800 rows to remove the administrative shortcut and shell bar; the uncropped original is preserved outside public/ and is never served. The enlarged viewer uses the same cropped files."
+      "deliveryFiles": [
+        "public/images/product-views/cloud-operations-site-context.jpg",
+        "public/images/product-views/cloud-operations-site-footprint.jpg"
+      ],
+      "notes": "Internal Last Mile Cloud Operations team view with example operating data; audience line `Last Mile Cloud Operations team view · Example operating data.` The line appears once beneath the two team views. The public files are crops that stop above row 1692 of 1800, which removes the administrative shortcut and shell bar, and since 2026-12-01 also leave out the application header (see `crops`); the original is preserved outside public/ and is never served. The earlier list-style caption and the enlarge control are removed."
     },
     {
       "status": "active",
@@ -578,22 +558,17 @@
         "/our-service"
       ],
       "placement": "Our Service Cloud Operations viewer (Connected sites)",
-      "alt": "Last Mile Cloud Operations view showing connected-site health, open issues and incoming data.",
-      "caption": "A shared view of connected sites, open issues and platform telemetry.",
-      "deliveryFiles": [
-        "public/images/product-views/cloud-operations-connected-sites-640.avif",
-        "public/images/product-views/cloud-operations-connected-sites-640.webp",
-        "public/images/product-views/cloud-operations-connected-sites-960.avif",
-        "public/images/product-views/cloud-operations-connected-sites-960.webp",
-        "public/images/product-views/cloud-operations-connected-sites-1280.avif",
-        "public/images/product-views/cloud-operations-connected-sites-1280.webp",
-        "public/images/product-views/cloud-operations-connected-sites-1920.avif",
-        "public/images/product-views/cloud-operations-connected-sites-1920.webp",
-        "public/images/product-views/cloud-operations-connected-sites-2880.avif",
-        "public/images/product-views/cloud-operations-connected-sites-2880.webp",
-        "public/images/product-views/cloud-operations-connected-sites.jpg"
+      "alt": "Cloud Operations view of connected sites with their open issues listed beside the globe.",
+      "caption": null,
+      "crops": [
+        { "basename": "cloud-operations-connected-sites", "box": [24, 132, 2856, 1692], "size": "2832x1560", "widths": [480, 640, 960, 1280, 1920, 2832], "use": "Content area below the application header and above the shell bar" },
+        { "basename": "cloud-operations-open-issues", "box": [24, 132, 676, 960], "size": "652x828", "widths": [480, 652], "use": "900px and below: the top of the Open Issues list" }
       ],
-      "notes": "Internal Last Mile Cloud Operations team view with example operating data; audience line `Last Mile Cloud Operations team view · Example operating data.` The public delivery files are cropped to the top 1692 of 1800 rows to remove the administrative shortcut and shell bar; the uncropped original is preserved outside public/ and is never served. The enlarged viewer uses the same cropped files."
+      "deliveryFiles": [
+        "public/images/product-views/cloud-operations-connected-sites.jpg",
+        "public/images/product-views/cloud-operations-open-issues.jpg"
+      ],
+      "notes": "Internal Last Mile Cloud Operations team view with example operating data; audience line `Last Mile Cloud Operations team view · Example operating data.` The line appears once beneath the two team views. The public files are crops that stop above row 1692 of 1800, which removes the administrative shortcut and shell bar, and since 2026-12-01 also leave out the application header (see `crops`); the original is preserved outside public/ and is never served. The earlier list-style caption and the enlarge control are removed."
     },
     {
       "status": "active",
@@ -607,7 +582,7 @@
       "route": "/how-it-works",
       "routes": ["/how-it-works"],
       "placement": "Transformer walkthrough, chapter 1, default view (Operations overview)",
-      "alt": "Operations overview with Transformer T2 first in the open issues list: thermal breach, hot-spot 121.6 °C, 115/25 kV Substation, Wichita, ticket INC0012107, opened 2:11 PM. On the globe, the substation is marked Down.",
+      "alt": "Transformer T2’s thermal breach is the first open issue in the operations overview, opened at 2:11 PM for the Wichita substation.",
       "caption": "With T1 out for maintenance, T2 is carrying nearly its full load. Fan bank B loses output at 1:07 PM. At 2:10 PM, the hot-spot rule flags T2 as critical.",
       "crops": [
         { "basename": "transformer-operations-overview", "box": [502, 130, 2856, 1010], "size": "2354x880", "widths": [480, 640, 960, 1280, 1920, 2354], "use": "Open Issues list (top) with the Global Overview panel" },
@@ -631,7 +606,7 @@
       "route": "/how-it-works, /infinit-flow",
       "routes": ["/how-it-works", "/infinit-flow"],
       "placement": "Transformer walkthrough, chapter 1, second view (Power distribution workflow); Infinit-Flow coordinated response routing introduction",
-      "alt": "Workflow canvas with two asset steps and two rule steps. Transformer T1 is paused, out since 6:00 AM. Transformer T2 is marked Down with load 39.2 MVA, top-oil 97.1 °C and hot-spot 121.8 °C. Its paths lead to Hot-Spot Limit, above 120 °C for 5 minutes, fired 2:10 PM, and Top-Oil Limit, above 95 °C for 10 minutes, fired 2:12 PM.",
+      "alt": "In the power distribution workflow, Transformer T2’s readings trigger the hot-spot rule and then the top-oil rule while Transformer T1 is paused.",
       "caption": "The power distribution workflow shows T1 paused, T2 under load, and both temperature rules firing. The hot-spot rule triggers first at 2:10 PM. The top-oil rule follows at 2:12 PM.",
       "crops": [
         { "basename": "transformer-workflow-rules", "box": [985, 212, 1788, 798], "size": "803x586", "widths": [480, 640, 803], "use": "T1 and T2 asset steps with the hot-spot and top-oil rule steps" }
@@ -653,7 +628,7 @@
       "route": "/how-it-works",
       "routes": ["/how-it-works"],
       "placement": "Transformer walkthrough, chapter 2, second view (Ticket Watch)",
-      "alt": "Selected ticket INC0012107, Transformer T2 thermal breach, P1 Critical, new. Asset Transformer T2, 115/25 kV, at the Wichita substation. Rule: hot-spot above 120 °C for 5 minutes. Group Substation Operations. On-call Owen Pike, paged 2:11 PM. Readings at 2:16 PM: load 39.2 MVA, top-oil 97.6 °C, hot-spot 122.3 °C.",
+      "alt": "Ticket INC0012107 shows the affected transformer, the hot-spot rule that opened it, the on-call operator, and the latest load and temperature readings.",
       "caption": "The on-call operator can see the affected transformer, the rule that opened the ticket, and the latest load and temperature readings in one place.",
       "crops": [
         { "basename": "transformer-selected-ticket", "box": [502, 1122, 2022, 1776], "size": "1520x654", "widths": [480, 640, 960, 1280, 1520], "use": "Selected Ticket panel" }
@@ -675,7 +650,7 @@
       "route": "/how-it-works",
       "routes": ["/how-it-works"],
       "placement": "Transformer walkthrough, chapter 2, default view (Ticket and temperature trend)",
-      "alt": "Temperature chart for Transformer T2 over the last three hours, with breach and warning lines. Hot-spot and top-oil climb faster after fan bank B drops to 0 % at 1:07 PM. Markers show the rule firing at 2:10 PM and the escalation at 2:19 PM, with hot-spot above 120 °C and top-oil above 95 °C.",
+      "alt": "T2’s hot-spot and top-oil temperatures climb after fan bank B stops and cross their limits before the ticket is escalated.",
       "caption": "The workflow opens INC0012107 and pages Owen Pike at 2:11 PM. He acknowledges the ticket at 2:17 PM and escalates it for a crew decision at 2:19 PM.",
       "crops": [
         { "basename": "transformer-temperature-trend", "box": [502, 514, 2022, 1134], "size": "1520x620", "widths": [480, 640, 960, 1280, 1520], "use": "Temperatures, Last 3 Hours panel" }
@@ -697,15 +672,17 @@
       "route": "/how-it-works, /infinit-control",
       "routes": ["/how-it-works", "/infinit-control"],
       "placement": "Transformer walkthrough, chapter 3, second view (Leadership decision list); Infinit-Control hero",
-      "alt": "Open issues that need a decision. Transformer T2 thermal breach is first: 115/25 kV Substation, P1 Critical, ticket INC0012107, opened 2:11 PM, impact listed as the 18,400 customers served by feeders F1–F4. Four lower-priority issues follow.",
+      "alt": "The T2 thermal breach is first in the decision list, marked P1 Critical, with ticket INC0012107 and the 18,400 customers served by feeders F1–F4 as its potential impact.",
       "caption": "Leadership sees the T2 thermal breach at the top of the decision list. The same ticket connects the priority, potential impact, and recommended response.",
       "crops": [
         { "basename": "transformer-decision-list", "box": [502, 314, 2384, 934], "size": "1882x620", "widths": [480, 640, 960, 1280, 1882], "use": "Open Issues, Decision Needed panel through the Impact column (walkthrough)" },
-        { "basename": "transformer-decision-queue", "box": [502, 314, 1844, 934], "size": "1342x620", "widths": [480, 640, 960, 1342], "use": "The same panel through the Ticket column (Infinit-Control hero; phone crop in the walkthrough)" }
+        { "basename": "transformer-decision-queue", "box": [502, 314, 1844, 934], "size": "1342x620", "widths": [480, 640, 960, 1342], "use": "The same panel through the Ticket column (Infinit-Control hero; 900px and below in the walkthrough, where its text is slightly under the legibility target at phone width)" },
+        { "basename": "transformer-decision-priority", "box": [502, 314, 1586, 934], "size": "1084x620", "widths": [480, 640, 960, 1084], "use": "The same panel through the Priority column (Infinit-Control hero at 900px and below)" }
       ],
       "deliveryFiles": [
         "public/images/product-views/transformer-decision-list.jpg",
-        "public/images/product-views/transformer-decision-queue.jpg"
+        "public/images/product-views/transformer-decision-queue.jpg",
+        "public/images/product-views/transformer-decision-priority.jpg"
       ],
       "notes": "Transformer T2 incident capture with example operating data. Both crops are cut on a column rule, so the per-issue Confidence and Rec. Action columns are not shown, and neither is the dashboard's separate Average Confidence figure. The 18,400 customers are those served by feeders F1–F4; the capture does not show a loss of power."
     },
@@ -721,7 +698,7 @@
       "route": "/, /how-it-works",
       "routes": ["/", "/how-it-works"],
       "placement": "Home Inside Last Mile section; Transformer walkthrough, chapter 3, default view (Crew recommendation)",
-      "alt": "Last Mile recommended action for Transformer T2: dispatch Crew 2 to restore fan bank B, confidence 91 %. Reasons shown: fan bank B output 0 % since 1:07 PM, load stays near rating while T1 is out, and Crew 2 has fan-motor parts on the truck.",
+      "alt": "Last Mile recommends dispatching Crew 2 to restore fan bank B, with 91% confidence and three supporting reasons.",
       "caption": "Infinit-Control recommends Crew 2 with 91% confidence. The crew has the cooling-system skills and fan-motor parts for the job. Crew 2 is assigned at 2:31 PM and arrives at 2:49 PM.",
       "crops": [
         { "basename": "transformer-recommended-action", "box": [1670, 234, 2856, 706], "size": "1186x472", "widths": [480, 640, 960, 1186], "use": "Recommended Action panel (Home)" },
@@ -733,7 +710,7 @@
         "public/images/product-views/transformer-recommended-action-compact.jpg",
         "public/images/product-views/transformer-crew-recommendation.jpg"
       ],
-      "notes": "Transformer T2 incident capture with example operating data. The 91 % figure is the confidence shown for this crew recommendation. The Home figure has no caption and no Enlarge control; it carries the audience line `Product screenshot · Example operating data.` The pictured Assign Crew 2 button is part of the image and is not a website control."
+      "notes": "Transformer T2 incident capture with example operating data. The 91 % figure is the confidence shown for this crew recommendation. The Home figure has no caption; it carries the line `Example operating data.` The pictured Assign Crew 2 button is part of the image and is not a website control."
     },
     {
       "status": "active",
@@ -747,7 +724,7 @@
       "route": "/how-it-works, /infinit-control",
       "routes": ["/how-it-works", "/infinit-control"],
       "placement": "Transformer walkthrough, chapter 4 (Temperatures chart with Validation Checks); Infinit-Control work status versus operating result",
-      "alt": "Temperature chart for Transformer T2 from before 1 PM to after 5 PM. Hot-spot and top-oil rise after the fan trip at 1:07 PM; the rule fires at 2:10 PM and the crew is assigned at 2:31 PM. Hot-spot peaks at 127.7 °C, below a dashed projection of 128.5 °C for the unrepaired fault. Both traces fall after fan bank B is restored at 3:14 PM. At 5:16 PM: hot-spot 100.5 °C, top-oil 82.9 °C, fan B 100 %, load 39.6 MVA.",
+      "alt": "After fan bank B returns to full output, T2’s hot-spot and top-oil temperatures fall below their warning levels.",
       "caption": null,
       "crops": [
         { "basename": "transformer-verified-repair", "box": [502, 398, 2022, 998], "size": "1520x600", "widths": [480, 640, 960, 1280, 1520], "use": "Temperatures panel" },

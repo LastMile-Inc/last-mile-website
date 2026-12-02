@@ -24,9 +24,11 @@ Show how Infinit-Control gives each role a clear, governed view of operating con
 
 **Hero visual (2026-12-01):** the decision list cropped from `website-lc5-control-summary.png` (LC5; the Open Issues, Decision Needed panel through the Ticket column, with Transformer T2 first), delivered as `/images/product-views/transformer-decision-queue-{480,640,960,1342}.{avif,webp}` with `.jpg` fallback, beside the opening copy on desktop and beneath it on narrower screens. It replaces the full-width `Asset_detail.png` figure of 2026-11-22, which stays in the `/platform` product explorer. It answers one question: what needs a decision?
 
+At 900 pixels and below the crop stops after the Priority column (`transformer-decision-priority`) so the issue names and priorities stay readable on a phone.
+
 **Hero image caption:** none.
 
-**Audience line:** Product screenshot · Example operating data.
+**Disclosure line:** Example operating data.
 
 ## Role-based explanation
 
@@ -50,7 +52,9 @@ The section `Keep the wider operation in view.`, with its paragraph and the full
 
 **Link beside the chart:** Follow the transformer incident — /how-it-works#transformer-incident
 
-**Audience line:** Product screenshot · Example operating data.
+**Disclosure line:** Example operating data.
+
+Neither image has an enlarge control (2026-12-01). On a phone the chart’s own labels are too small to read; the sentence beside it states the result.
 
 The two product views on this page come from the Transformer T2 example (`CLM-CTRL-005`): an example operating scenario with example data, not a customer result. The full incident is told only on `/how-it-works#transformer-incident`.
 

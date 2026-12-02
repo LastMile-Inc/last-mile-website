@@ -44,9 +44,9 @@ Directed on 2026-12-01: this section shows one decision from the Transformer T2 
 
 **Link (the only one in this section):** Follow the transformer incident — /how-it-works#transformer-incident
 
-**Visual:** the Recommended Action panel cropped from `website-lc6-control-issue-detail.png` (LC6), delivered as `/images/product-views/transformer-recommended-action-{480,640,960,1186}.{avif,webp}` with a `.jpg` fallback through the shared `ProductViewFigure` component (`incidentViews.recommendedAction` in `src/app/content/transformerIncident.ts`). It keeps the 91 % confidence score, the dispatch recommendation, and the three supporting reasons together, and excludes the navigation, map, crews, and the rest of the dashboard. At 640 pixels and below, a tighter crop of the same panel (`transformer-recommended-action-compact`, below the panel’s title bar) keeps the three reasons legible. No caption and no Enlarge control. The HTML body gives the reasons and the 18-minute ETA, which the image does not show.
+**Visual:** the Recommended Action panel cropped from `website-lc6-control-issue-detail.png` (LC6), delivered as `/images/product-views/transformer-recommended-action-{480,640,960,1186}.{avif,webp}` with a `.jpg` fallback through the shared `ProductViewFigure` component (`incidentViews.recommendedAction` in `src/app/content/transformerIncident.ts`). It keeps the 91 % confidence score, the dispatch recommendation, and the three supporting reasons together, and excludes the navigation, map, crews, and the rest of the dashboard. At 900 pixels and below, a tighter crop of the same panel (`transformer-recommended-action-compact`, below the panel’s title bar) keeps the three reasons legible. No caption, and from 2026-12-01 no enlarge control on any product image. The HTML body gives the reasons and the 18-minute ETA, which the image does not show.
 
-**Audience line:** Product screenshot · Example operating data.
+**Disclosure line (once, under the image):** Example operating data.
 
 This is an example operating scenario (`CLM-CTRL-005`). Do not present it as a customer result, do not say an outage was prevented, and do not reuse the 91 % score as anything other than the confidence shown for this crew recommendation.
 

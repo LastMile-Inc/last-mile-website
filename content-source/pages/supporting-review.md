@@ -51,7 +51,7 @@ Four chapters in ordinary vertical reading order. Chapters 1 to 3 show one image
 - Second, `Leadership decision list` (LC5; the Open Issues, Decision Needed panel through the Impact column; through the Ticket column on phones): Leadership sees the T2 thermal breach at the top of the decision list. The same ticket connects the priority, potential impact, and recommended response.
 
 **Chapter 4 — Verify the repair before closing the ticket** (the one panel in the section; always visible, no selector)
-- Principal image: the LC7 Temperatures panel, with the LC7 Validation Checks panel beside it on wide screens and beneath it otherwise. The chart takes the larger share of the width.
+- Principal image: the LC7 Temperatures panel across the full width of the chapter. It is the one wide image on the page, because both curves have to be followed across time. The copy and the outcome record sit directly beneath it. The LC7 Validation Checks panel sits lower, beside the ticket and equipment status, at up to 560 pixels wide; it is left out at 640 pixels and below, where its table is too wide to read and the outcome record states the same checks. On a phone the chapter’s panel is dropped so the chart gets the full content row.
 - Copy: Crew 2 replaced the failed run contactor on fan motor 2B. Fan bank B returned to full output at 3:14 PM. T2’s hot-spot peaked at 127.7 °C. The earlier projection if the fault continued was 128.5 °C. After the repair, both temperatures fell below their warning levels and stayed there for 30 minutes.
 - Outcome record (HTML list): 3:14 PM — Fan bank B restored to 100% output. 5:04 PM — The 30-minute stability check passed. 5:07 PM — Owen Pike confirmed the repair. 5:09 PM — Ticket INC0012107 closed, 2 hours 58 minutes after opening.
 - Status in page text: `Ticket INC0012107` / `Closed` and `Transformer T2` / `Amber`.
@@ -65,6 +65,17 @@ Four chapters in ordinary vertical reading order. Chapters 1 to 3 show one image
 - No third-party ticket-system name in crops, copy, captions, or alt text. Use Infinit-Signal, Singularity, Infinit-Flow, and Infinit-Control in HTML.
 - Crops only: nothing is redrawn, no status or text is changed, and pictured application buttons are not website controls.
 - Open point: the LC3 Selected Ticket panel itself reads `Infinite Flow · Power Distribution` in its `Opened By` row. It is shown as captured.
+
+## Product image presentation (2026-12-01)
+
+This supersedes the earlier statements on this page about per-image captions, the audience line, and the enlarged viewer.
+
+- No product image has an enlarge control, lightbox, or zoom. The view selectors are the only controls.
+- Product images are crops on the interface’s own panel edges, without the application header or navigation, in a plain frame: thin neutral border, 8-pixel radius, no shadow.
+- `/our-service`: the two Cloud Operations team views keep their selectors and the group label `Last Mile Cloud Operations team views`. Their captions (`Site connectivity, incoming data, named contacts and recent interactions in one working view.` and `A shared view of connected sites, open issues and platform telemetry.`) are removed because they listed what the screens show. One line, `Last Mile Cloud Operations team view · Example operating data.`, sits beneath the pair. At 900 pixels and below the views show the Site Footprint panel and the top of the Open Issues list.
+- `/how-it-works`: the walkthrough’s only disclosure is its introductory source line. The image area of each chapter keeps one height when the view changes.
+- Alt text is one sentence on what the image demonstrates. Figures, times, and status meanings a reader needs are in HTML.
+- Known limits at phone width, where the supplied captures have no narrower crop that keeps the content: the LC4 and LC7 temperature charts (time axis), the LC3 Selected Ticket panel (two columns of fields), and the LC5 decision list in the walkthrough (through the Ticket column). Their captions and the chapter 4 copy carry the facts.
 
 ## Conversion behavior
 

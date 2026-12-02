@@ -8,7 +8,7 @@ import { incidentViews, incidentWalkthroughPath } from "@/app/content/transforme
 import { trackEvent } from "@/app/lib/analytics";
 
 const demoUrl = "/demo";
-const decisionSizes = "(max-width: 640px) calc(100vw - 34px), (max-width: 1020px) calc(100vw - 74px), 600px";
+const decisionSizes = "(max-width: 1020px) min(calc(100vw - 74px), 620px), 600px";
 const industries = [
   { name: "Manufacturing", icon: Factory, title: "Keep the line moving.", text: "When a machine shows signs of trouble, help production and maintenance see the same information, agree on the next step, and keep each other informed.", challenge: "Equipment condition · Production uptime · Clear responsibilities" },
   { name: "Data centers", icon: Server, title: "Keep cooling problems from escalating.", text: "When temperatures rise or cooling equipment needs attention, help the team see what changed, organize the response, and check that temperatures return to the expected range.", challenge: "Cooling performance · Temperature checks · Clear responsibilities" },
@@ -71,7 +71,7 @@ export function HomePage() {
           </a>
         </div>
 
-        <ProductViewFigure view={incidentViews.recommendedAction} sizes={decisionSizes} enlarge={false} />
+        <ProductViewFigure view={incidentViews.recommendedAction} sizes={decisionSizes} />
       </section>
 
       <section className="industries-section" id="your-industry" aria-labelledby="industries-title">

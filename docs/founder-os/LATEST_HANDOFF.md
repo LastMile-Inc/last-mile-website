@@ -2,6 +2,21 @@
 
 Updated: 2026-12-01
 
+## Product screenshot polish (2026-12-01, second change on the same branch)
+
+Same branch, `cursor/transformer-incident-walkthrough`. Not merged. Nothing was deployed. Review at `preview.lastmileinc.ai`. Where this section and the walkthrough section below disagree about screenshot presentation, this section is current.
+
+- **Removed everywhere**: the `Enlarge screenshot` control and its dialog; the `Product screenshot ·` prefix; the two Cloud Operations captions.
+- **Disclosure**: `Example operating data.` once per example or tour (`/`, `/platform` tour, `/infinit-flow`, the two `/infinit-control` images); the walkthrough’s introductory line only on `/how-it-works`; the team-view line once on `/our-service`.
+- **`/platform#product-tour`**: three tabs unchanged. Each image is the capture’s content area without the application header, up to 1120 pixels wide, all at one proportion, so nothing moves when the tab changes. At 900 pixels and below: the selected site on the globe, the Active Conditions panel, the chart panel.
+- **`/how-it-works`**: chapter 4 shows the recovery chart across the chapter width, then the paragraph and outcome record, then the Validation Checks crop beside `Closed` / `Amber` and the closing sentence. On a phone the chart has the full content row with the result directly beneath; the Validation Checks crop is not shown there. Chapters 1 to 3 keep one height when the view changes.
+- **`/infinit-control`**: hero crop stops after the Priority column at 900 pixels and below. **`/infinit-flow`** and **`/`**: placement unchanged; control and label removed.
+- **`/our-service`**: the two team views are cropped below the application header and have phone crops (Site Footprint panel, top of the Open Issues list).
+- **Shared implementation**: `ProductViews.tsx` is now a plain figure plus the selector group; `product-views.css` has no dialog, shadow, or pointer styles; `scripts/prepare-product-screenshots.py` holds every crop rectangle in one list and takes an optional basename prefix (`python3 scripts/prepare-product-screenshots.py transformer-`).
+- **Checks**: `npm run validate` passes (18 tests). In a browser at 390, 768, and 1440 pixels on `/`, `/platform`, `/how-it-works`, `/infinit-flow`, and `/infinit-control`: no enlarge controls or dialogs, no horizontal overflow, every selected image loaded, and the explorer height identical across tabs. Tabs were operated by keyboard on `/platform` (arrow keys, Enter) and by click events elsewhere. `/our-service` was checked at 1440 only.
+- **Below the phone legibility target (about 9 CSS pixels for interface text)**: Platform Equipment trends chart (about 5.5), LC7 recovery chart and LC4 trend chart (about 7), LC3 Selected Ticket (about 7), LC5 decision list in the walkthrough (about 8). The supplied captures have no narrower crop that keeps their time axis or columns.
+- **Left behind**: a temporary checkout of the previous commit at `/tmp/lm-before`, used for before captures. Remove it with `git worktree remove /tmp/lm-before`.
+
 ## Transformer incident walkthrough (2026-12-01)
 
 Branch `cursor/transformer-incident-walkthrough`, based on `main` after PR #22. Not merged. Nothing was deployed by this work. Review at `preview.lastmileinc.ai` (the existing tunnel to Vite on port 5173, serving this checkout).

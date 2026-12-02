@@ -130,9 +130,9 @@ const ringStages: RingStage[] = [
   },
 ];
 
-const chapterSizes = "(max-width: 640px) calc(100vw - 34px), (max-width: 1020px) calc(100vw - 74px), 972px";
-const repairChartSizes = "(max-width: 640px) calc(100vw - 74px), (max-width: 1100px) calc(100vw - 138px), 760px";
-const repairChecksSizes = "(max-width: 640px) calc(100vw - 74px), (max-width: 1100px) calc(100vw - 138px), 470px";
+const chapterSizes = "(max-width: 800px) calc(100vw - 40px), (max-width: 1020px) calc(100vw - 74px), 972px";
+const repairChartSizes = "(max-width: 640px) calc(100vw - 40px), (max-width: 1150px) calc(100vw - 138px), 1100px";
+const repairChecksSizes = "(max-width: 1020px) calc(100vw - 138px), 560px";
 
 /** What the ticket record shows after the repair, in the order it happened. */
 const repairRecord = [
@@ -406,18 +406,13 @@ export function HowItWorksPage() {
               </h3>
             </div>
 
-            <div className="lm-incident-verify-media">
-              <ProductViewFigure
-                view={incidentViews.verifiedRepair}
-                sizes={repairChartSizes}
-                showAudience={false}
-              />
-              <ProductViewFigure
-                view={incidentViews.validationChecks}
-                sizes={repairChecksSizes}
-                showAudience={false}
-              />
-            </div>
+            {/* The one wide image on the page: both curves have to be followed across time. */}
+            <ProductViewFigure
+              view={incidentViews.verifiedRepair}
+              className="lm-incident-chart"
+              sizes={repairChartSizes}
+              showAudience={false}
+            />
 
             <div className="lm-incident-outcome">
               <p className="lm-incident-outcome-copy">
@@ -437,22 +432,31 @@ export function HowItWorksPage() {
               </ol>
             </div>
 
-            <div className="lm-incident-status">
-              <dl aria-label="Where things stood when the ticket closed">
-                <div>
-                  <dt>Ticket INC0012107</dt>
-                  <dd>Closed</dd>
-                </div>
-                <div>
-                  <dt>Transformer T2</dt>
-                  <dd>Amber</dd>
-                </div>
-              </dl>
-              <p>
-                The cooling fault was resolved. T2 remained amber because T1
-                was still out for maintenance and T2 was still carrying nearly
-                its full load.
-              </p>
+            <div className="lm-incident-close">
+              {/* Left out on phones, where the table is too wide to read; the record above states the same checks. */}
+              <ProductViewFigure
+                view={incidentViews.validationChecks}
+                className="lm-incident-checks"
+                sizes={repairChecksSizes}
+                showAudience={false}
+              />
+              <div className="lm-incident-status">
+                <dl aria-label="Where things stood when the ticket closed">
+                  <div>
+                    <dt>Ticket INC0012107</dt>
+                    <dd>Closed</dd>
+                  </div>
+                  <div>
+                    <dt>Transformer T2</dt>
+                    <dd>Amber</dd>
+                  </div>
+                </dl>
+                <p>
+                  The cooling fault was resolved. T2 remained amber because T1
+                  was still out for maintenance and T2 was still carrying nearly
+                  its full load.
+                </p>
+              </div>
             </div>
           </article>
 

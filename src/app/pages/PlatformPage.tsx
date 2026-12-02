@@ -327,7 +327,7 @@ export function PlatformPage() {
             <h2 id="pf-tour-title">From the whole operation to the individual asset.</h2>
             <p className="pf-tour-lead">See where attention is needed, bring the equipment into context, and examine how its operating conditions have changed.</p>
           </header>
-          <ProductViewExplorer views={productViewSets.platformTour} label="Product views" priority />
+          <ProductViewExplorer views={productViewSets.platformTour} label="Product views" sizes="(max-width: 1200px) calc(100vw - 74px), 1120px" priority />
         </section>
 
         <section className="pf-together" aria-label="How the four products work together">

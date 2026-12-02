@@ -1,5 +1,19 @@
 # Decision log
 
+## 2026-12-01 — Product screenshots: no viewer, tighter crops, one plain style
+
+Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only): polish how product screenshots are presented on `/`, `/platform`, `/how-it-works`, `/infinit-flow`, `/infinit-control`, and `/our-service`. Incident facts, approved copy, image assignments, photography, and navigation are unchanged.
+- **No image viewer.** The `Enlarge screenshot` control and its dialog are removed from the shared component, with their styles and analytics event. View selectors, industry selectors, and links are unchanged.
+- **One disclosure, fewer labels.** The customer line is now `Example operating data.` (was `Product screenshot · Example operating data.`) and appears once per standalone example or grouped tour. The walkthrough keeps only its introductory source line. The Cloud Operations team views keep `Last Mile Cloud Operations team view · Example operating data.` once beneath the pair, so customer and internal views stay distinguishable (2026-11-22 decision). The two Cloud Operations captions and the unused operations-overview and asset-detail captions are removed because they listed what the screens show.
+- **Crops, not full captures.** The Platform tour and Cloud Operations images are now the content area below the application header, cut on panel edges. This supersedes the 2026-11-22 statement that those screenshots are resized only. The three Platform crops share one proportion. Views that are too dense for a phone have a second, tighter crop served at 900 pixels and below. Originals are untouched in `assets/originals/`.
+- **Stable tabs.** In every selectable group, all views share one grid cell, so the largest reserves the space and nothing below moves when the selection changes. A view’s image is requested the first time it is selected.
+- **Recovery chart.** On `/how-it-works` the LC7 chart takes the full chapter width with the result directly beneath it; the Validation Checks crop moves beside the closing status and is left out on phones.
+- **Style.** Thin steel border, 8-pixel radius, no shadow, native screenshot background. The 2026-11-22 palette exception for dark product interfaces is unchanged and still limited to the images.
+- **Known limits.** At phone width these stay below the legibility target because the supplied captures offer no narrower crop that keeps their content: the LC4 and LC7 temperature charts, the Platform Equipment trends chart, the LC3 Selected Ticket panel, and the LC5 decision list in the walkthrough. Their meaning is carried by HTML beside them.
+- **Not changed.** Industries, Singularity, and Infinit-Signal keep their photographs and diagrams; no product capture was added to them, because none of the supplied captures shows the equipment or claim those sections discuss. The Infinit-Flow routing illustration stays as the architectural explanation.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
 ## 2026-12-01 — One transformer incident told with the seven supplied product captures
 
 Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only): use the seven supplied captures (LC1 to LC7) to tell one example incident, a cooling failure on Transformer T2 at a Wichita substation during Transformer T1’s planned outage, from the first thermal warning to ticket closure.

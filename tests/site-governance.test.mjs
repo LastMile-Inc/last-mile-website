@@ -89,7 +89,8 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.match(home, /<ServiceTeaser/);
   // The non-breaking space keeps "Crew 2" on one line.
   assert.match(home, /See why Crew&nbsp;2 is the right call\./);
-  assert.match(home, /<ProductViewFigure view=\{incidentViews\.recommendedAction\}[^>]*enlarge=\{false\}/);
+  assert.match(home, /<ProductViewFigure view=\{incidentViews\.recommendedAction\}/);
+  assert.equal(home.match(/href=\{demoUrl\}/g)?.length, 2, "the demo button belongs to the hero and the closing section only");
   assert.match(home, /href=\{incidentWalkthroughPath\}/);
   assert.doesNotMatch(home, /productViews\.operationsOverview|productTourUrl/);
   assert.doesNotMatch(home, /platform-overview-illustration/);
@@ -203,20 +204,41 @@ test("product screenshots: unpublished views ship nothing, team views stay cropp
   assert.deepEqual(productViewSets.platformTour.map((view) => view.id), ["operations-overview", "asset-detail", "equipment-trends"]);
   assert.deepEqual(productViewSets.cloudOperations.map((view) => view.id), ["cloud-operations-site-context", "cloud-operations-connected-sites"]);
 
-  assert.equal(audienceCaptions.customer, "Product screenshot · Example operating data.");
+  // One discreet disclosure per example or tour; team views keep their own designation.
+  assert.equal(audienceCaptions.customer, "Example operating data.");
   assert.equal(audienceCaptions["internal-team"], "Last Mile Cloud Operations team view · Example operating data.");
 
   for (const view of Object.values(productViews)) {
     assert.ok(view.alt.length > 40, `${view.id} needs descriptive alt text`);
+    assert.equal(view.caption, undefined, `${view.id} should not carry a caption that lists what the dashboard shows`);
     const internal = view.id.startsWith("cloud-operations-");
     assert.equal(view.audience, internal ? "internal-team" : "customer");
-    // Team views are served only as the crop that removes the administrative shortcut and shell bar.
-    assert.equal(view.image.height, internal ? 1692 : 1800);
     if (!view.published) continue;
-    for (const width of view.image.widths) {
-      for (const extension of ["avif", "webp"]) assert.ok(fs.existsSync(path.join(publicDir, `${view.image.basePath}-${width}.${extension}`)), `${view.id} missing ${width}.${extension}`);
+    for (const image of [view.image, view.mobileImage].filter(Boolean)) {
+      // Published images are crops below the application header. Team views also stop above
+      // the administrative shortcut and shell bar (row 1692 of the capture).
+      assert.ok(image.height < (internal ? 1692 : 1800), `${image.basePath} must not be a full capture`);
+      assert.equal(image.widths.at(-1), image.width);
+      for (const width of image.widths) {
+        for (const extension of ["avif", "webp"]) assert.ok(fs.existsSync(path.join(publicDir, `${image.basePath}-${width}.${extension}`)), `${image.basePath} missing ${width}.${extension}`);
+      }
+      assert.ok(fs.existsSync(path.join(publicDir, `${image.basePath}.jpg`)), `${image.basePath} missing fallback`);
     }
-    assert.ok(fs.existsSync(path.join(publicDir, `${view.image.basePath}.jpg`)), `${view.id} missing fallback`);
+  }
+  // The three Platform tour crops share one proportion, so the image area is the same for every tab.
+  const tourRatios = productViewSets.platformTour.map((view) => Math.round((view.image.width / view.image.height) * 100));
+  assert.equal(new Set(tourRatios).size, 1);
+
+  // Screenshots are plain figures: no enlarge control, lightbox, or zoom.
+  const productViewsComponent = read("src/app/components/makeover/ProductViews.tsx");
+  const productViewsStyles = read("src/styles/product-views.css");
+  assert.doesNotMatch(productViewsComponent, /Enlarge|Dialog|Zoom|Maximize/);
+  // The only button is a view selector.
+  assert.equal(productViewsComponent.match(/<button/g)?.length, 1);
+  assert.match(productViewsComponent, /<button[\s\S]*?role="tab"/);
+  assert.doesNotMatch(productViewsStyles, /lm-shot-(?:enlarge|dialog|overlay)|cursor:\s*(?:pointer|zoom-in)|object-fit|box-shadow/);
+  for (const page of ["HomePage", "PlatformPage", "HowItWorksPage", "InfinitFlowPage", "InfinitControlPage", "OurServicePage"]) {
+    assert.doesNotMatch(read(`src/app/pages/${page}.tsx`), /Product screenshot|Enlarge/);
   }
 
   const ourService = read("src/app/pages/OurServicePage.tsx");
@@ -247,8 +269,10 @@ test("transformer incident: all seven captures appear in the walkthrough as crop
   for (const view of Object.values(incidentViews)) {
     assert.equal(view.audience, "customer");
     assert.ok(view.published);
-    assert.ok(view.alt.length > 80, `${view.id} needs descriptive alt text`);
+    // One sentence on what the image demonstrates, not an inventory of its contents.
+    assert.ok(view.alt.length > 40 && view.alt.length < 190, `${view.id} needs concise, descriptive alt text`);
   }
+  assert.equal(incidentViews.verifiedRepair.alt, "After fan bank B returns to full output, T2’s hot-spot and top-oil temperatures fall below their warning levels.");
   for (const image of images) {
     assert.ok(image.width < 2880 && image.height < 1800, `${image.basePath} must be a crop, not a full capture`);
     assert.equal(image.widths.at(-1), image.width);
