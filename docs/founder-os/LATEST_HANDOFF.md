@@ -8,7 +8,7 @@ Updated: 2026-12-02
 - `/infinit-flow` no longer shows the note about configured connections and completed work not establishing recovery.
 - `/how-it-works` no longer has the `Explore cooling reference` link or the closing `LET’S GO THE LAST MILE` section.
 - Statements in the sections below that these were kept are superseded. The styles for the removed sections remain in the page stylesheets unused. The page contracts under `content-source/pages/` still describe the removed sections in places; the decision log entry for 2026-12-02 is the current record.
-- `npm run validate` passes. Not checked in a browser.
+- `npm run validate` passes. Each of the six pages was loaded in a browser to confirm it renders and the removed sections are absent; layout was not reviewed visually.
 
 ## Infinit-Flow and Singularity images (2026-12-01, eighth change on the same branch)
 
