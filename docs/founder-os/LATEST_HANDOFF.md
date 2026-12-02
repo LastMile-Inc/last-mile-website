@@ -10,6 +10,10 @@ Updated: 2026-12-02
 
 Compact `What’s at stake` panel on all four tabs; Accountable Operations Loop image in part 3 of the inline use case; stage number and title on one line; section text at full width; the concept-article link and reference source hidden on this page; the Manufacturing question block and the page's closing section removed. `OperatingUseCaseBody` takes an `embedded` flag for the Industries presentation, so the standalone use-case pages are unchanged. `scripts/prepare-loop-image.py` writes the two smaller loop images. Checked in a browser at 1440 only.
 
+## Home hero and Industries polish (2026-12-02, fifteenth change on the same branch)
+
+Home: eyebrow now `PLATFORM FOR INDUSTRIAL OPERATIONS`; heading on two lines (ink, then blue) with a fluid size scoped to `.lm-home` in `website-review.css`; `Municipal wastewater` added as the fourth industry tab. Industries: loop labels are positioned as percentages of the artwork in `supporting-pages.css` (no numbers), stage-card numbers are 18px like the titles, and the fit band is compact. Checked in a browser at 1440, 1210, 1040, and 390 pixels wide.
+
 ## Use-case pages retired (2026-12-02, fourteenth change on the same branch)
 
 The standalone use-case pages and the `/use-cases` index are gone; every earlier address redirects permanently to `/industries` or the matching tab, and the sitemap lists none of them. Links across the site point at the tabs. `OperatingUseCaseBody` is now a single presentation with no `embedded` flag. The validator, claim traceability, claims and concept maps, use-case contracts, tests, and image inventory were updated to the new model (see the decision log). The inventory file was rewritten by a JSON tool, so its diff is large but only three entries moved. The page contract `content-source/pages/supporting-review.md` still describes the earlier `/industries` (three industries linking to use cases); the decision log is current. Checked in a browser: the four old addresses redirect to the right tab.

@@ -1,6 +1,6 @@
 # Last Mile — Run your operation as one.
 
-Software for industrial operations. Last Mile brings information from your equipment and business systems into one place. It uses AI to help your team spot problems and decide what to do next. Your team can assign work, automate approved tasks, and check that the equipment is working as expected afterward.
+Platform for industrial operations. Last Mile brings information from your equipment and business systems into one place. It uses AI to help your team spot problems and decide what to do next. Your team can assign work, automate approved tasks, and check that the equipment is working as expected afterward.
 
 ## Seeing a problem is only the start
 
@@ -14,7 +14,7 @@ Example: a cooling unit gets too warm. The team checks its recent readings, assi
 
 ## Built for the operations you’re responsible for
 
-Keep production moving, keep cooling equipment working, and get the right people involved when something needs attention. Example uses for manufacturing, data centers, and cold storage.
+Keep production moving, keep cooling equipment working, and get the right people involved when something needs attention. Example uses for manufacturing, data centers, cold storage, and municipal wastewater.
 
 ## Good Service Remembers...Great Service Anticipates.
 

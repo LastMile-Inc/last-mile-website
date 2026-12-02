@@ -1,5 +1,14 @@
 # Decision log
 
+## 2026-12-02 — Home hero wording and fourth industry; Industries polish
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- **Home hero.** The eyebrow reads `PLATFORM FOR INDUSTRIAL OPERATIONS` (was `SOFTWARE FOR INDUSTRIAL OPERATIONS`). The heading is set on two lines: `Run your operation` in ink, `as one.` in blue; it is sized so the first line always fits its column, which makes it smaller than before on wide screens.
+- **Home industries.** `Municipal wastewater` is the fourth tab, using the heading and text of the `/industries` tab.
+- **Industries.** The loop's stage names carry no numbers and sit against their segments; stage-card numbers match the title size; the `LET'S ESTABLISH THE FIT` band is more compact.
+
+Source of truth updated first: `content-source/pages/home.md`; `public/index.md` follows. Not authorized: merge, publication, or deployment.
+
 ## 2026-12-02 — Standalone use-case pages and the /use-cases index retired
 
 Decision (chosen by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only): the four use cases are published on the Industries tabs, so the standalone pages and the `/use-cases` index are retired. This supersedes the "not yet retired" note in the entry below.

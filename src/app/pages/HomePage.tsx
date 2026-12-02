@@ -1,6 +1,6 @@
 import { SEO } from "@/app/components/SEO";
 import { useState } from "react";
-import { ArrowUpRight, ArrowRight, Factory, Server, Snowflake } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Droplets, Factory, Server, Snowflake } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/app/components/ui/tabs";
 import { ProductViewFigure } from "@/app/components/makeover/ProductViews";
 import { ServiceTeaser } from "@/app/components/makeover/SiteShell";
@@ -13,6 +13,7 @@ const industries = [
   { name: "Manufacturing", icon: Factory, title: "Keep the line moving.", text: "When a machine shows signs of trouble, help production and maintenance see the same information, agree on the next step, and keep each other informed.", challenge: "Equipment condition · Production uptime · Clear responsibilities" },
   { name: "Data centers", icon: Server, title: "Keep cooling problems from escalating.", text: "When temperatures rise or cooling equipment needs attention, help the team see what changed, organize the response, and check that temperatures return to the expected range.", challenge: "Cooling performance · Temperature checks · Clear responsibilities" },
   { name: "Cold storage", icon: Snowflake, title: "Keep stored goods at the right temperature.", text: "When storage temperatures move outside the expected range, help the team investigate, organize the work, and check that cooling has recovered.", challenge: "Storage temperatures · Cooling equipment · Clear responsibilities" },
+  { name: "Municipal wastewater", icon: Droplets, title: "Keep lift-station response coordinated.", text: "Connect station conditions, equipment context, and response work so teams can understand what needs attention and track the result.", challenge: "Pumping capacity · Wet-well level · Clear responsibilities" },
 ];
 
 export function HomePage() {
@@ -22,8 +23,8 @@ export function HomePage() {
     <main id="main" className="lm-home">
       <section className="hero wrap" aria-labelledby="home-hero-title">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="little-line" /> SOFTWARE FOR INDUSTRIAL OPERATIONS</p>
-          <h1 id="home-hero-title">Run your operation <span>as one.</span></h1>
+          <p className="eyebrow"><span className="little-line" /> PLATFORM FOR INDUSTRIAL OPERATIONS</p>
+          <h1 id="home-hero-title"><span className="hero-title-line">Run your operation</span> <span>as one.</span></h1>
           <p className="hero-description">Last Mile brings information from your equipment and business systems into one place. It uses AI to help your team spot problems and decide what to do next. Your team can assign work, automate approved tasks, and check that the equipment is working as expected afterward.</p>
           <div className="hero-actions">
             <a className="button" href={demoUrl} onClick={() => trackEvent("cta_demo_click", { placement: "home_hero", destination: demoUrl })}>Request a demo <ArrowUpRight size={16} aria-hidden="true" /></a>

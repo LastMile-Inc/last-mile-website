@@ -18,9 +18,9 @@ Later on 2026-10-15 the founder accepted the recovered structure and design and 
 
 ## 1. Hero — identify the product and its value
 
-**Eyebrow:** SOFTWARE FOR INDUSTRIAL OPERATIONS
+**Eyebrow:** PLATFORM FOR INDUSTRIAL OPERATIONS (changed from "SOFTWARE FOR INDUSTRIAL OPERATIONS" on 2026-12-02)
 
-**Heading:** Run your operation as one.
+**Heading:** Run your operation as one. (Two lines: "Run your operation" in ink, "as one." beneath it in blue.)
 
 **Body:** Last Mile brings information from your equipment and business systems into one place. It uses AI to help your team spot problems and decide what to do next. Your team can assign work, automate approved tasks, and check that the equipment is working as expected afterward.
 
@@ -63,6 +63,7 @@ Each tab is labeled “Example use.”
 - **Manufacturing — Keep the line moving.** When a machine shows signs of trouble, help production and maintenance see the same information, agree on the next step, and keep each other informed. *Equipment condition · Production uptime · Clear responsibilities*
 - **Data centers — Keep cooling problems from escalating.** When temperatures rise or cooling equipment needs attention, help the team see what changed, organize the response, and check that temperatures return to the expected range. *Cooling performance · Temperature checks · Clear responsibilities*
 - **Cold storage — Keep stored goods at the right temperature.** When storage temperatures move outside the expected range, help the team investigate, organize the work, and check that cooling has recovered. *Storage temperatures · Cooling equipment · Clear responsibilities*
+- **Municipal wastewater — Keep lift-station response coordinated.** Connect station conditions, equipment context, and response work so teams can understand what needs attention and track the result. *Pumping capacity · Wet-well level · Clear responsibilities* (Added 2026-12-02; heading and text match the `/industries` tab.)
 
 **Link:** Explore your industry — /industries
 

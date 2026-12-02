@@ -101,12 +101,12 @@ export function OperatingUseCaseBody({ scenario }: { scenario: OperatingScenario
                 The Accountable Operations Loop keeps the issue, approvals, and work connected across teams from the initial warning through post-work verification.
               </p>
             </div>
-            {/* The ring with its six stage names around it, in loop order: 1 and 2 above, 3 right, 4 and 5 below, 6 left. */}
+            {/* The ring with each stage name set against its segment, clockwise from the top. */}
             <figure className="lm-use-case-loop" aria-label="The Accountable Operations Loop: six connected stages">
               <img
                 src="/images/platform/accountable-operations-loop-v3-on-light-800.webp"
                 srcSet="/images/platform/accountable-operations-loop-v3-on-light-480.webp 480w, /images/platform/accountable-operations-loop-v3-on-light-800.webp 800w"
-                sizes="300px"
+                sizes="320px"
                 alt=""
                 width={800}
                 height={450}
@@ -114,8 +114,8 @@ export function OperatingUseCaseBody({ scenario }: { scenario: OperatingScenario
                 decoding="async"
               />
               <ol>
-                {scenario.response.map((step, index) => (
-                  <li key={step.stage}><span>{index + 1}</span>{step.stage}</li>
+                {scenario.response.map((step) => (
+                  <li key={step.stage}>{step.stage}</li>
                 ))}
               </ol>
             </figure>
