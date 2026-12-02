@@ -132,6 +132,11 @@ body.lm-makeover .lm-infinit-signal .signal-pipeline-figure {
   box-shadow: none;
 }
 
+/* The Signal Overview product view sits centred in the panel above the three columns. */
+body.lm-makeover .lm-infinit-signal .signal-pipeline-figure .lm-shot-frame {
+  margin-inline: auto;
+}
+
 body.lm-makeover .lm-infinit-signal .signal-pipeline-canvas {
   position: relative;
   width: 100%;

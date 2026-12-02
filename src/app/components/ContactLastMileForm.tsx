@@ -67,7 +67,7 @@ export function ContactLastMileForm({ mode = "contact" }: { mode?: "contact" | "
     <Field label="What measurement would prove the operation recovered? (optional)"><textarea rows={2} placeholder="e.g., pressure, flow, temperature, or stability window returning to expected range" {...register("recoveryMeasurement")} /></Field>
     <Field label="What is the business consequence when the response fails or takes too long? (optional)"><textarea rows={2} {...register("businessConsequence")} /></Field>
     </div></details>}
-    <p className="lm-form__warning">Do not submit credentials, proprietary source data, regulated personal information, or sensitive facility details. By submitting, you agree to our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
+    <p className="lm-form__warning">Do not submit credentials, proprietary source data, regulated personal information, or sensitive facility details.</p>
     {failed ? <p className="lm-form__error" role="alert">Submission failed. Try again or email <a href="mailto:contact@lastmileinc.ai">contact@lastmileinc.ai</a>.</p> : null}
     <button className="lm-form__submit" type="submit" disabled={submitting}>{submitting ? <><Loader2 className="animate-spin" aria-hidden="true" />Sending…</> : submitLabel}</button>
   </form>;

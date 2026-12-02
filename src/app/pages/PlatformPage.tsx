@@ -1,8 +1,8 @@
 import type { ComponentType } from "react";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, LayoutDashboard, Network, RadioTower, Workflow } from "lucide-react";
-import { ProductViewExplorer } from "@/app/components/makeover/ProductViews";
+import { ArrowRight, ArrowUpRight, Check, LayoutDashboard, Network, RadioTower, Workflow } from "lucide-react";
+import { ProductViewFigure } from "@/app/components/makeover/ProductViews";
 import { SEO } from "@/app/components/SEO";
-import { productViewSets } from "@/app/content/productViews";
+import { productViews } from "@/app/content/productViews";
 import { trackEvent } from "@/app/lib/analytics";
 import { createBreadcrumbSchema, createProductSchema } from "@/app/lib/structuredData";
 import "@/styles/platform-page.css";
@@ -48,7 +48,6 @@ const protocolLogos = [
 type Product = {
   id: string;
   name: string;
-  optional?: boolean;
   icon: ComponentType<{ size?: number; "aria-hidden"?: boolean | "true" }>;
   headline: string;
   body: string;
@@ -58,165 +57,6 @@ type Product = {
   imageBasename: string;
   imageAlt: string;
 };
-
-type OverviewProductCaption = {
-  id: string;
-  name: string;
-  optional?: boolean;
-  summary: string;
-  href: string;
-  cropBasename: string;
-  cropWidth: number;
-  cropHeight: number;
-  cropAlt: string;
-  cropLead?: string;
-};
-
-const overviewProducts: OverviewProductCaption[] = [
-  {
-    id: "infinit-signal",
-    name: "Infinit-Signal",
-    summary: "Reliable data from your existing systems.",
-    href: "/infinit-signal",
-    cropBasename: "platform-overview-crop-signal",
-    cropWidth: 384,
-    cropHeight: 312,
-    cropAlt: "Existing plant equipment and PLC cabinets sending readings into Infinit-Signal intake and verification.",
-    cropLead: "Your existing systems",
-  },
-  {
-    id: "singularity",
-    name: "Singularity",
-    summary: "Understand your equipment in context.",
-    href: "/singularity",
-    cropBasename: "platform-overview-crop-singularity",
-    cropWidth: 300,
-    cropHeight: 312,
-    cropAlt: "Singularity shared operational model connecting equipment, site context, and operating history.",
-  },
-  {
-    id: "infinit-flow",
-    name: "Infinit-Flow",
-    optional: true,
-    summary: "Keep work moving across teams and systems.",
-    href: "/infinit-flow",
-    cropBasename: "platform-overview-crop-flow",
-    cropWidth: 192,
-    cropHeight: 306,
-    cropAlt: "Infinit-Flow workflow sequence showing vibration alert, approval required, work order creation, and authorized action.",
-  },
-  {
-    id: "infinit-control",
-    name: "Infinit-Control",
-    summary: "See what needs attention and what changed.",
-    href: "/infinit-control",
-    cropBasename: "platform-overview-crop-control",
-    cropWidth: 232,
-    cropHeight: 376,
-    cropAlt: "Operator reviewing P-101 Feed Pump operating measurements and confirmed recovery in Infinit-Control.",
-  },
-];
-
-function PlatformOverviewIllustration() {
-  return (
-    <div className="pf-hero-showcase">
-      <figure className="pf-hero-figure">
-        <div className="pf-hero-canvas">
-          <picture>
-            <source
-              type="image/avif"
-              srcSet="/images/platform/platform-overview-illustration-640.avif 640w, /images/platform/platform-overview-illustration-800.avif 800w, /images/platform/platform-overview-illustration-1024.avif 1024w"
-              sizes="(max-width: 1150px) calc(100vw - 72px), 1300px"
-            />
-            <source
-              type="image/webp"
-              srcSet="/images/platform/platform-overview-illustration-640.webp 640w, /images/platform/platform-overview-illustration-800.webp 800w, /images/platform/platform-overview-illustration-1024.webp 1024w"
-              sizes="(max-width: 1150px) calc(100vw - 72px), 1300px"
-            />
-            <img
-              src="/images/platform/platform-overview-illustration.jpg"
-              alt="Illustration of the Last Mile platform connecting existing industrial equipment through Infinit-Signal, Singularity, Infinit-Flow, and Infinit-Control to verify equipment recovery."
-              width={1024}
-              height={470}
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-        </div>
-
-        <div className="pf-hero-caption-strip" aria-label="Platform components shown in the illustration">
-          <div className="pf-hero-caption-cell pf-hero-caption-origin">
-            <span className="pf-hero-origin-label">Your existing systems</span>
-          </div>
-          {overviewProducts.map(({ id, name, optional, summary, href }) => (
-            <div key={id} className="pf-hero-caption-cell">
-              <div className="pf-hero-caption-heading">
-                <a
-                  className="pf-hero-caption-title"
-                  href={href}
-                  onClick={() => trackEvent("cta_product_click", { placement: "platform_hero_overview", destination: href, product: name })}
-                >
-                  {name}
-                </a>
-                {optional && <span className="pf-optional-label">Optional</span>}
-              </div>
-              <p>{summary}</p>
-              <a
-                className="pf-hero-caption-link"
-                href={href}
-                onClick={() => trackEvent("cta_product_click", { placement: "platform_hero_overview", destination: href, product: name })}
-              >
-                Explore {name} <ArrowRight size={14} aria-hidden="true" />
-              </a>
-            </div>
-          ))}
-        </div>
-      </figure>
-
-      <div className="pf-hero-mobile-crops" aria-label="Platform overview in four stages">
-        {overviewProducts.map(({ id, name, optional, summary, href, cropBasename, cropWidth, cropHeight, cropAlt, cropLead }) => (
-          <article key={id} className="pf-hero-crop-card">
-            <div className="pf-hero-crop-media">
-              <picture>
-                <source type="image/avif" srcSet={`/images/platform/${cropBasename}.avif`} />
-                <source type="image/webp" srcSet={`/images/platform/${cropBasename}.webp`} />
-                <img
-                  src={`/images/platform/${cropBasename}.jpg`}
-                  alt={cropAlt}
-                  width={cropWidth}
-                  height={cropHeight}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </div>
-            <div className="pf-hero-crop-body">
-              {cropLead && <span className="pf-hero-crop-lead">{cropLead}</span>}
-              <div className="pf-hero-caption-heading">
-                <a
-                  className="pf-hero-caption-title"
-                  href={href}
-                  onClick={() => trackEvent("cta_product_click", { placement: "platform_hero_mobile_crop", destination: href, product: name })}
-                >
-                  {name}
-                </a>
-                {optional && <span className="pf-optional-label">Optional</span>}
-              </div>
-              <p>{summary}</p>
-              <a
-                className="pf-hero-caption-link"
-                href={href}
-                onClick={() => trackEvent("cta_product_click", { placement: "platform_hero_mobile_crop", destination: href, product: name })}
-              >
-                Explore {name} <ArrowRight size={14} aria-hidden="true" />
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function ProductIllustration({ basename, alt }: { basename: string; alt: string }) {
   return (
@@ -275,7 +115,6 @@ const products: Product[] = [
   {
     id: "infinit-flow",
     name: "Infinit-Flow",
-    optional: true,
     icon: Workflow,
     headline: "Turn the next step into organized work.",
     body: "Infinit-Flow helps your team assign work, get approvals, and coordinate tasks across people and systems. Approved tasks can run automatically where configured, while your team stays informed.",
@@ -319,29 +158,12 @@ export function PlatformPage() {
               <a className="text-link" href="#products">Explore the four products <ArrowRight size={17} aria-hidden="true" /></a>
             </div>
           </div>
-        </section>
-
-        <section className="pf-tour wrap" id="product-tour" aria-labelledby="pf-tour-title">
-          <header className="pf-tour-header">
-            <p className="eyebrow"><span className="little-line" /> EXPLORE THE PRODUCT</p>
-            <h2 id="pf-tour-title">From the whole operation to the individual asset.</h2>
-            <p className="pf-tour-lead">See where attention is needed, bring the equipment into context, and examine how its operating conditions have changed.</p>
-          </header>
-          <ProductViewExplorer views={productViewSets.platformTour} label="Product views" priority />
-        </section>
-
-        <section className="pf-together" aria-label="How the four products work together">
-          <div className="wrap">
-            <details className="pf-together-details">
-              <summary className="pf-together-summary">
-                <span>How the four products work together</span>
-                <ChevronDown size={20} aria-hidden="true" />
-              </summary>
-              <div className="pf-together-body">
-                <PlatformOverviewIllustration />
-              </div>
-            </details>
-          </div>
+          <ProductViewFigure
+            view={productViews.platformHud}
+            className="pf-hero-shot"
+            sizes="(max-width: 1020px) calc(100vw - 74px), 690px"
+            priority
+          />
         </section>
 
         <section className="pf-products" id="products" aria-labelledby="pf-products-title">
@@ -352,13 +174,12 @@ export function PlatformPage() {
                 One connected operation.
               </h2>
             </header>
-            {products.map(({ id, name, optional, icon: Icon, headline, body, capabilities, href, linkLabel, imageBasename, imageAlt }) => (
+            {products.map(({ id, name, icon: Icon, headline, body, capabilities, href, linkLabel, imageBasename, imageAlt }) => (
               <article key={id} className="pf-product" aria-labelledby={`pf-${id}-title`}>
                 <div className="pf-product-copy">
                   <p className="pf-product-name">
                     <Icon size={20} aria-hidden="true" />
                     <span>{name}</span>
-                    {optional && <span className="pf-optional-label">Optional</span>}
                   </p>
                   <h3 id={`pf-${id}-title`}>{headline}</h3>
                   <p>{body}</p>
@@ -377,7 +198,7 @@ export function PlatformPage() {
           <div className="wrap">
             <header className="pf-operation-header">
               <p className="eyebrow"><span className="little-line" /> BUILT TO FIT YOUR OPERATION</p>
-              <h2 id="pf-operation-title">Your systems. Your standards. We’ve got you.</h2>
+              <h2 id="pf-operation-title"><span className="pf-keep-together">Your systems. Your standards.</span> We’ve got you.</h2>
               <p className="pf-operation-intro">
                 You’ve invested in the equipment, software and standards that keep your business running. Last Mile builds on that foundation—connecting your existing systems, preserving the context your team relies on, and making operational information easier to use.
               </p>
@@ -473,13 +294,6 @@ export function PlatformPage() {
                     DNP3
                   </a>
                 </div>
-                <a
-                  className="text-link pf-operation-link"
-                  href="/infinit-signal"
-                  onClick={() => trackEvent("cta_product_click", { placement: "platform_operation_signal", destination: "/infinit-signal", product: "Infinit-Signal" })}
-                >
-                  Explore Infinit-Signal <ArrowRight size={16} aria-hidden="true" />
-                </a>
               </article>
 
               <article className="pf-op-panel">
@@ -516,13 +330,6 @@ export function PlatformPage() {
                   </a>
                   -aligned operational model.
                 </p>
-                <a
-                  className="text-link pf-operation-link"
-                  href="/singularity"
-                  onClick={() => trackEvent("cta_product_click", { placement: "platform_operation_singularity", destination: "/singularity", product: "Singularity" })}
-                >
-                  Explore Singularity <ArrowRight size={16} aria-hidden="true" />
-                </a>
               </article>
 
               <article className="pf-op-panel">
@@ -552,13 +359,6 @@ export function PlatformPage() {
                 <p className="pf-op-supporting pf-op-emphasis">
                   Infinit-Flow is an optional addition to the Last Mile platform.
                 </p>
-                <a
-                  className="text-link pf-operation-link"
-                  href="/infinit-flow"
-                  onClick={() => trackEvent("cta_product_click", { placement: "platform_operation_flow", destination: "/infinit-flow", product: "Infinit-Flow" })}
-                >
-                  Explore Infinit-Flow <ArrowRight size={16} aria-hidden="true" />
-                </a>
               </article>
 
               <article className="pf-op-panel">
@@ -591,14 +391,6 @@ export function PlatformPage() {
               </article>
             </div>
           </div>
-        </section>
-
-        <section className="closing wrap pf-closing" aria-labelledby="pf-closing-title">
-          <div>
-            <h2 id="pf-closing-title">See how Last Mile could work in your operation.</h2>
-            <p>Bring one problem your team spends too much time chasing. We’ll walk through the platform and discuss how it could fit your equipment, systems, and people.</p>
-          </div>
-          <a className="button closing-button" href={demoUrl} onClick={() => trackEvent("cta_demo_click", { placement: "platform_closing", destination: demoUrl })}>Request a demo <ArrowUpRight size={16} aria-hidden="true" /></a>
         </section>
       </main>
     </>

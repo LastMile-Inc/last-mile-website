@@ -2,7 +2,7 @@
 content_id: PAGE-PLATFORM-001
 status: approved
 owner: Platform Product Marketing
-last_reviewed: 2026-11-22
+last_reviewed: 2026-12-01
 claim_maturity: [designed, demonstrated]
 depends_on: [GOV-DOCTRINE-001, CLAIMS-REGISTRY-001]
 used_by: [/platform]
@@ -30,7 +30,13 @@ Write for operators and managers. Product names may appear; explain each immedia
 
 The hero is the stacked introduction only. The product explorer follows it directly.
 
-## 1a. Product explorer (`#product-tour`)
+## 1a. Product explorer (`#product-tour`) — moved to `/singularity` on 2026-12-02
+
+**`#built-for-your-operation` cards, directed later on 2026-12-02:** the `Explore Infinit-Signal`, `Explore Singularity`, and `Explore Infinit-Flow` links at the bottom of the cards are removed. The same links remain in the four-product section above.
+
+**Hero image, directed later on 2026-12-02:** the hero shows the operations overview in its flat-map (H.U.D.) presentation, `platform-hud-overview`, cropped to its content area from the supplied `website-operations-overview-hud.png`. It replaces the globe presentation (`transformer-operations-dashboard`) and has no separate phone crop. Only a 1024×640 copy was supplied.
+
+**Directed on 2026-12-02 (supersedes everything else in this section and the `Optional` label instructions in section 2):** the product explorer is no longer on `/platform`. Its eyebrow, heading, body, two selectors, and images are shown on `/singularity` inside the `SHARED OPERATIONAL CONTEXT` section (see `content-source/pages/singularity.md`). On `/platform` the four-product section (`#products`) follows the hero directly. The `Optional` label beside the `Infinit-Flow` identifier is removed; the sentence `Infinit-Flow is an optional addition to the Last Mile platform.` in `#built-for-your-operation` is unchanged. The remainder of this section is kept as the record of the explorer's content.
 
 Directed on 2026-11-22: the large platform illustration below the introduction is replaced by a screenshot explorer so the page leads with the actual interface.
 
@@ -40,7 +46,13 @@ Directed on 2026-11-22: the large platform illustration below the introduction i
 
 **Body:** See where attention is needed, bring the equipment into context, and examine how its operating conditions have changed.
 
-Three selectable views are configured in `src/app/content/productViews.ts` (`productViewSets.platformTour`) and rendered by `ProductViewExplorer`. One large screenshot shows at a time. Operations overview is the default. Selection is manual (no automatic rotation); the heading and description sit outside the image; each view has an `Enlarge screenshot` control and the audience line `Product screenshot · Example operating data.`
+**Directed later on 2026-12-01 (supersedes the conflicting statements in this contract):**
+- **Hero:** two columns on desktop. The copy and buttons are on the left; on the right is the operations overview from `website-lc1-operations-overview.png` (LC1), cropped to its content area without the navigation rail and application header (`transformer-operations-dashboard`), with the globe and Transformer T2 callout alone at 900 pixels and below (`transformer-operations-globe`). One column below 1021 pixels, copy first.
+- **Tour:** two selectors only, `Asset Detail` (default) and `Asset Trend` (formerly `Equipment trends`). The `Operations overview` tab is removed and `Ops.png` is unpublished. Headings, descriptions, and images of the two remaining views are unchanged.
+- **Removed:** the collapsed `How the four products work together` section with the platform overview illustration and its captions.
+- **`#built-for-your-operation` heading:** `Your systems. Your standards.` stays on one line wherever it fits; `We’ve got you.` follows.
+
+Three selectable views are configured in `src/app/content/productViews.ts` (`productViewSets.platformTour`) and rendered by `ProductViewExplorer`. One large screenshot shows at a time. Operations overview is the default. Selection is manual (no automatic rotation); the heading and description sit outside the image; no disclosure line sits beneath the tour (the `Example operating data.` line was removed sitewide on 2026-12-01). From 2026-12-01 the views have no enlarge control. Each image is the content area of its capture below the application header, and the three share one proportion (about 1.71:1, drawn up to 1120 pixels wide), so the image area and everything below it stay in place when the tab changes. At 900 pixels and below each tab shows a tighter crop: the selected site on the globe, the Active Conditions panel, and the chart panel. On a phone the chart panel’s labels remain below the legibility target because no narrower crop keeps its time axis.
 
 1. **Operations overview** (`Ops.png` -> `operations-overview`) — **Know where to focus.** See sites, operating conditions and incoming data in a shared view, with site details and contacts close at hand.
 2. **Asset detail** (`Asset_detail.png` -> `asset-detail`) — **Give every reading its context.** Review current readings alongside equipment details, active conditions and replacement history.

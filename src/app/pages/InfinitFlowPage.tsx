@@ -1,5 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ProductViewFigure } from "@/app/components/makeover/ProductViews";
 import { SEO } from "@/app/components/SEO";
+import { incidentViews } from "@/app/content/transformerIncident";
 import { trackEvent } from "@/app/lib/analytics";
 import {
   createBreadcrumbSchema,
@@ -77,41 +79,6 @@ const handoffPreservedItems = [
     term: "Return evidence for the next step",
     detail:
       "What equipment readings and stability checks must be reviewed after the work finishes. Closing a work order records that the task finished, while Singularity checks the equipment readings after the work to confirm whether the issue is resolved.",
-  },
-] as const;
-
-const connectedProducts = [
-  {
-    step: "01",
-    name: "Infinit-Signal",
-    role: "Reliable data",
-    summary: "Reliable data from your existing systems.",
-    href: "/infinit-signal",
-    current: false,
-  },
-  {
-    step: "02",
-    name: "Singularity",
-    role: "The operational world model",
-    summary: "Understand your equipment in context.",
-    href: "/singularity",
-    current: false,
-  },
-  {
-    step: "03",
-    name: "Infinit-Flow",
-    role: "Coordinated work",
-    summary: "Keep work moving across teams and systems.",
-    href: "/infinit-flow",
-    current: true,
-  },
-  {
-    step: "04",
-    name: "Infinit-Control",
-    role: "Role-based visibility",
-    summary: "See what needs attention and what changed.",
-    href: "/infinit-control",
-    current: false,
   },
 ] as const;
 
@@ -197,103 +164,35 @@ export function InfinitFlowPage() {
         </figure>
       </section>
 
-      {/* B. Main Explanatory Image (Industrial Data Flow Network.png -> orchestration-routing-web-v4) */}
+      {/* B. Main product view: the power distribution workflow, with the four stages beneath it */}
       <section
         className="flow-section flow-section--canvas"
         aria-labelledby="flow-routing-title"
       >
         <div className="wrap">
-          <div className="flow-section-header flow-section-header--wide">
-            <p className="eyebrow">
-              <span className="little-line" />
-              COORDINATED RESPONSE ROUTING
-            </p>
-            <h2 id="flow-routing-title">
-              You got workflows?  We do workflows.
-            </h2>
-            <p className="flow-section-lead">
-              When an issue crosses operations, maintenance, and service
-              providers, responsibility can become unclear. Infinit-Flow keeps
-              the owner, approvals, work, and next step connected.
-            </p>
+          <div className="flow-routing-intro">
+            <div className="flow-section-header flow-section-header--wide">
+              <p className="eyebrow">
+                <span className="little-line" />
+                COORDINATED RESPONSE ROUTING
+              </p>
+              <h2 id="flow-routing-title">
+                You got workflows?  We do workflows.
+              </h2>
+              <p className="flow-section-lead">
+                When an issue crosses operations, maintenance, and service
+                providers, responsibility can become unclear. Infinit-Flow keeps
+                the owner, approvals, work, and next step connected.
+              </p>
+            </div>
           </div>
 
-          <figure
-            className="flow-routing-figure"
-            aria-label="Diagram of Infinit-Flow connecting operating context, rules and approvals, people and systems, and progress and evidence"
-          >
-            <div className="flow-routing-canvas">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcSet="/images/platform/orchestration-routing-web-v4-640.avif 640w, /images/platform/orchestration-routing-web-v4-960.avif 960w, /images/platform/orchestration-routing-web-v4-1280.avif 1280w, /images/platform/orchestration-routing-web-v4-1672.avif 1672w"
-                  sizes="(max-width: 1320px) calc(100vw - 48px), 1260px"
-                />
-                <source
-                  type="image/webp"
-                  srcSet="/images/platform/orchestration-routing-web-v4-640.webp 640w, /images/platform/orchestration-routing-web-v4-960.webp 960w, /images/platform/orchestration-routing-web-v4-1280.webp 1280w, /images/platform/orchestration-routing-web-v4-1672.webp 1672w"
-                  sizes="(max-width: 1320px) calc(100vw - 48px), 1260px"
-                />
-                <img
-                  className="flow-routing-img"
-                  src="/images/platform/orchestration-routing-web-v4.png"
-                  alt="Diagram showing operating context routing through rules and approvals to people and systems, with progress and evidence connected across the response."
-                  width={1672}
-                  height={941}
-                  loading="eager"
-                  decoding="async"
-                />
-              </picture>
-
-              {/* Desktop SVG leader lines connecting the four live labels to their exact regions */}
-              <svg
-                className="flow-routing-leaders"
-                viewBox="0 0 1672 941"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                {/* 1. Operating context */}
-                <line x1="154" y1="226" x2="154" y2="380" />
-                <circle cx="154" cy="380" r="4.5" />
-
-                {/* 2. Rules and approvals */}
-                <line x1="646" y1="154" x2="646" y2="286" />
-                <circle cx="646" cy="286" r="4.5" />
-
-                {/* 3. People and systems */}
-                <polyline points="962,154 962,226 1066,226" fill="none" />
-                <circle cx="1066" cy="226" r="4.5" />
-
-                {/* 4. Progress and evidence */}
-                <line x1="1485" y1="290" x2="1485" y2="478" />
-                <circle cx="1485" cy="478" r="4.5" />
-              </svg>
-
-              {/* Desktop live HTML labels aligned to the four regions */}
-              <div className="flow-routing-overlay">
-                <div className="flow-routing-tag flow-routing-tag--left">
-                  <strong>Operating context</strong>
-                </div>
-                <div className="flow-routing-tag flow-routing-tag--center">
-                  <strong>Rules and approvals</strong>
-                </div>
-                <div className="flow-routing-tag flow-routing-tag--destinations">
-                  <strong>People and systems</strong>
-                </div>
-                <div className="flow-routing-tag flow-routing-tag--return">
-                  <strong>Progress and evidence</strong>
-                </div>
-              </div>
-            </div>
-
-            <figcaption className="flow-routing-caption">
-              <span className="flow-routing-caption-note">
-                Configured connections to your existing operational, work, and
-                notification systems are scoped during implementation. Returned
-                updates and completed work provide evidence for the next check; they
-                do not automatically establish physical recovery.
-              </span>
-            </figcaption>
+          <div className="flow-routing-figure">
+            <ProductViewFigure
+              view={incidentViews.workflowCanvas}
+              caption="The power distribution workflow connects T2’s readings to the rules that open a ticket and notify the on-call operator."
+              sizes="(max-width: 900px) calc(100vw - 96px), 760px"
+            />
 
             {/* Simple editorial columns below the image */}
             <div
@@ -307,7 +206,7 @@ export function InfinitFlowPage() {
                 </div>
               ))}
             </div>
-          </figure>
+          </div>
         </div>
       </section>
 
@@ -398,89 +297,6 @@ export function InfinitFlowPage() {
                   </div>
                 ))}
               </dl>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* D. Connected Platform Context & Closing CTA */}
-      <section
-        className="flow-section flow-section--canvas"
-        aria-labelledby="flow-platform-title"
-      >
-        <div className="wrap">
-          <div className="flow-section-header">
-            <p className="eyebrow">
-              <span className="little-line" />
-              CONNECTED PLATFORM
-            </p>
-            <h2 id="flow-platform-title">
-              Where Infinit-Flow fits in Last Mile.
-            </h2>
-            <p className="flow-section-lead">
-              Infinit-Flow turns shared operational context from Singularity
-              into coordinated work, and hands live response progress and outcome
-              checks to Infinit-Control.
-            </p>
-          </div>
-
-          <div
-            className="flow-platform-grid"
-            role="list"
-            aria-label="Last Mile platform products"
-          >
-            {connectedProducts.map((product) => (
-              <article
-                key={product.name}
-                role="listitem"
-                className={`flow-platform-card${
-                  product.current ? " is-current" : ""
-                }`}
-              >
-                <div className="flow-platform-card-top">
-                  <span className="flow-platform-step">{product.step}</span>
-                  {product.current ? (
-                    <span className="flow-platform-badge">Current page</span>
-                  ) : null}
-                </div>
-                <h3>{product.name}</h3>
-                <p className="flow-platform-role">{product.role}</p>
-                <p className="flow-platform-summary">{product.summary}</p>
-                {!product.current ? (
-                  <a href={product.href} className="text-link">
-                    Explore {product.name}{" "}
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </a>
-                ) : null}
-              </article>
-            ))}
-          </div>
-
-          <div className="flow-closing-panel">
-            <div className="flow-closing-copy">
-              <p className="eyebrow">
-                <span className="little-line" />
-                NEXT STEP
-              </p>
-              <h2>See how work and approvals stay connected.</h2>
-              <p>
-                Walk through an operational issue from initial context through
-                routing, approvals, execution, and post-work verification.
-              </p>
-            </div>
-            <div className="flow-closing-actions">
-              <a
-                className="button"
-                href={demoUrl}
-                onClick={() =>
-                  trackEvent("cta_demo_click", {
-                    placement: "infinit_flow_closing",
-                    destination: demoUrl,
-                  })
-                }
-              >
-                Request a demo <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
             </div>
           </div>
         </div>

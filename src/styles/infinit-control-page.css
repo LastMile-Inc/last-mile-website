@@ -7,13 +7,33 @@ body.lm-makeover .lm-infinit-control {
 /* Section A: Hero */
 body.lm-makeover .lm-infinit-control .control-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
-  padding-block: 56px 72px;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 56px;
+  align-items: center;
+  padding-block: 64px 76px;
 }
 
 body.lm-makeover .lm-infinit-control .control-hero-copy {
-  max-width: 860px;
+  max-width: 600px;
+}
+
+/* The repair chart beside its one-line explanation, above the worked example. */
+body.lm-makeover .lm-infinit-control .control-recovery-evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+  margin-bottom: 44px;
+}
+
+body.lm-makeover .lm-infinit-control .control-recovery-note p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--lm-ink);
+}
+
+body.lm-makeover .lm-infinit-control .control-recovery-note .text-link {
+  margin-top: 20px;
 }
 
 body.lm-makeover .lm-infinit-control .control-hero h1 {
@@ -524,6 +544,12 @@ body.lm-makeover .lm-infinit-control .control-closing-actions {
 
   body.lm-makeover .lm-infinit-control .control-hero-copy {
     max-width: 100%;
+  }
+
+  body.lm-makeover .lm-infinit-control .control-recovery-evidence {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
   }
 
   body.lm-makeover .lm-infinit-control .control-roles-grid {

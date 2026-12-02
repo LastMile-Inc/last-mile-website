@@ -7,7 +7,9 @@ import {
   GitBranch,
   Users,
 } from "lucide-react";
+import { ProductViewExplorer, ProductViewFigure } from "@/app/components/makeover/ProductViews";
 import { SEO } from "@/app/components/SEO";
+import { productViews, productViewSets } from "@/app/content/productViews";
 import { trackEvent } from "@/app/lib/analytics";
 import { createBreadcrumbSchema, createProductSchema } from "@/app/lib/structuredData";
 import "@/styles/singularity-page.css";
@@ -85,41 +87,6 @@ const outcomeStates = [
   "Insufficient return data",
 ] as const;
 
-const platformCards = [
-  {
-    name: "Infinit-Signal",
-    href: "/infinit-signal",
-    current: false,
-    badge: "Dependable inputs",
-    description: "Reliable data from your existing systems.",
-    cta: "Explore Infinit-Signal",
-  },
-  {
-    name: "Singularity",
-    href: "/singularity",
-    current: true,
-    badge: "Current page",
-    description: "Understand your equipment in context.",
-    cta: "Viewing Singularity",
-  },
-  {
-    name: "Infinit-Flow",
-    href: "/infinit-flow",
-    current: false,
-    badge: "Coordinated response",
-    description: "Keep work moving across teams and systems.",
-    cta: "Explore Infinit-Flow",
-  },
-  {
-    name: "Infinit-Control",
-    href: "/infinit-control",
-    current: false,
-    badge: "Operational visibility",
-    description: "See what needs attention and what changed.",
-    cta: "Explore Infinit-Control",
-  },
-];
-
 export function SSOMPage() {
   return (
     <main className="lm-product-detail lm-singularity" id="main">
@@ -175,31 +142,12 @@ export function SSOMPage() {
           </div>
         </div>
 
-        <figure className="singularity-hero-figure">
-          <div className="singularity-hero-media">
-            <picture>
-              <source
-                type="image/avif"
-                srcSet="/images/platform/platform-singularity-640.avif 640w, /images/platform/platform-singularity-960.avif 960w, /images/platform/platform-singularity-1280.avif 1280w, /images/platform/platform-singularity-1448.avif 1448w"
-                sizes="(max-width: 1080px) calc(100vw - 64px), 580px"
-              />
-              <source
-                type="image/webp"
-                srcSet="/images/platform/platform-singularity-640.webp 640w, /images/platform/platform-singularity-960.webp 960w, /images/platform/platform-singularity-1280.webp 1280w, /images/platform/platform-singularity-1448.webp 1448w"
-                sizes="(max-width: 1080px) calc(100vw - 64px), 580px"
-              />
-              <img
-                src="/images/platform/platform-singularity.png"
-                alt="Water facility engineers reviewing how equipment, systems, and readings relate"
-                width={1448}
-                height={1086}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
-          </div>
-        </figure>
+        <ProductViewFigure
+          view={productViews.trendChart}
+          className="singularity-hero-shot"
+          sizes="(max-width: 1080px) calc(100vw - 64px), 600px"
+          priority
+        />
       </section>
 
       {/* B. Main Explanatory Image */}
@@ -223,87 +171,31 @@ export function SSOMPage() {
             </p>
           </div>
 
-          <figure
-            className="singularity-record-figure"
-            aria-label="Diagram showing source information, connected context, and a shared operating record"
-          >
-            <div className="singularity-record-canvas">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcSet="/images/platform/semantic-operating-record-v3-640.avif 640w, /images/platform/semantic-operating-record-v3-960.avif 960w, /images/platform/semantic-operating-record-v3-1280.avif 1280w, /images/platform/semantic-operating-record-v3-1672.avif 1672w"
-                  sizes="(max-width: 1320px) calc(100vw - 48px), 1260px"
-                />
-                <source
-                  type="image/webp"
-                  srcSet="/images/platform/semantic-operating-record-v3-640.webp 640w, /images/platform/semantic-operating-record-v3-960.webp 960w, /images/platform/semantic-operating-record-v3-1280.webp 1280w, /images/platform/semantic-operating-record-v3-1672.webp 1672w"
-                  sizes="(max-width: 1320px) calc(100vw - 48px), 1260px"
-                />
-                <img
-                  className="singularity-record-img"
-                  src="/images/platform/semantic-operating-record-v3.png"
-                  alt="Diagram showing six disparate operational sources passing through a connected context layer into one shared operating record."
-                  width={1672}
-                  height={941}
-                  loading="eager"
-                  decoding="async"
-                />
-              </picture>
-
-              {/* Subtle SVG leader lines connecting the three live labels to the composition on desktop/tablet */}
-              <svg
-                className="singularity-record-leaders"
-                viewBox="0 0 1672 941"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <line x1="388" y1="88" x2="388" y2="136" />
-                <circle cx="388" cy="136" r="4" />
-                <line x1="844" y1="88" x2="844" y2="118" />
-                <circle cx="844" cy="118" r="4" />
-                <line x1="1338" y1="88" x2="1338" y2="164" />
-                <circle cx="1338" cy="164" r="4" />
-              </svg>
-
-              {/* Three live labels aligned to the composition */}
-              <div className="singularity-record-labels">
-                <div className="singularity-record-pill singularity-record-pill--left">
-                  <span className="singularity-record-pill-num">1.</span>
-                  <strong>Source information</strong>
-                </div>
-                <div className="singularity-record-pill singularity-record-pill--center">
-                  <span className="singularity-record-pill-num">2.</span>
-                  <strong>Connected context</strong>
-                </div>
-                <div className="singularity-record-pill singularity-record-pill--right">
-                  <span className="singularity-record-pill-num">3.</span>
-                  <strong>Shared operating record</strong>
-                </div>
-              </div>
-
-              {/* Compact numbered markers on narrow mobile where full labels appear immediately below */}
-              <div
-                className="singularity-record-mobile-markers"
-                aria-hidden="true"
-              >
-                <span className="singularity-mobile-marker singularity-mobile-marker--left">
-                  1
-                </span>
-                <span className="singularity-mobile-marker singularity-mobile-marker--center">
-                  2
-                </span>
-                <span className="singularity-mobile-marker singularity-mobile-marker--right">
-                  3
-                </span>
-              </div>
+          <div className="singularity-record-figure">
+            {/* The product explorer, moved here from /platform. */}
+            <div className="singularity-tour" id="product-tour">
+              <header className="singularity-tour-header">
+                <p className="eyebrow">
+                  <span className="little-line" /> EXPLORE THE PRODUCT
+                </p>
+                <h3>From the whole operation to the individual asset.</h3>
+                <p>
+                  See where attention is needed, bring the equipment into context, and examine how its operating conditions have changed.
+                </p>
+              </header>
+              <ProductViewExplorer
+                views={productViewSets.platformTour}
+                label="Product views"
+                sizes="(max-width: 1200px) calc(100vw - 110px), 1120px"
+              />
             </div>
 
-            <figcaption className="singularity-record-caption">
+            <p className="singularity-record-caption">
               <span>
                 Original source identities and timestamps remain attached when
                 records are connected in Singularity.
               </span>
-            </figcaption>
+            </p>
 
             <div
               className="singularity-composition-grid"
@@ -319,7 +211,7 @@ export function SSOMPage() {
                 </div>
               ))}
             </div>
-          </figure>
+          </div>
         </div>
       </section>
 
@@ -543,69 +435,6 @@ export function SSOMPage() {
                 </div>
               </div>
             </details>
-          </div>
-        </div>
-      </section>
-
-      {/* E. Connected Platform and Closing CTA */}
-      <section
-        className="singularity-section"
-        aria-labelledby="singularity-connected-platform-title"
-      >
-        <div className="wrap">
-          <div className="singularity-section-header">
-            <p className="eyebrow">
-              <span className="little-line" />
-              CONNECTED PLATFORM
-            </p>
-            <h2 id="singularity-connected-platform-title">
-              Shared context across every stage of the response.
-            </h2>
-          </div>
-
-          <div className="singularity-platform-grid">
-            {platformCards.map((card) => (
-              <a
-                key={card.name}
-                href={card.href}
-                className={`singularity-platform-card${card.current ? " singularity-platform-card--current" : ""}`}
-                aria-current={card.current ? "page" : undefined}
-              >
-                <div>
-                  <span className="singularity-platform-badge">
-                    {card.badge}
-                  </span>
-                  <h3>{card.name}</h3>
-                  <p>{card.description}</p>
-                </div>
-                <span className="singularity-platform-card-link">
-                  {card.cta}{" "}
-                  {!card.current && <ArrowRight size={15} aria-hidden="true" />}
-                </span>
-              </a>
-            ))}
-          </div>
-
-          <div className="singularity-closing-panel">
-            <div className="singularity-closing-copy">
-              <h2>
-                See how shared operational context guides coordinated action.
-              </h2>
-            </div>
-            <div className="singularity-closing-actions">
-              <a
-                className="button"
-                href={demoUrl}
-                onClick={() =>
-                  trackEvent("cta_demo_click", {
-                    placement: "singularity_closing",
-                    destination: demoUrl,
-                  })
-                }
-              >
-                Request a demo <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            </div>
           </div>
         </div>
       </section>

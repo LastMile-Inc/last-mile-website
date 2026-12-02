@@ -1,5 +1,210 @@
 # Decision log
 
+## 2026-12-02 — Founder approval to merge the review branch into main
+
+Decision (Rodney, 2026-12-02, given in answer to a direct question about the founder-approval gate): `cursor/transformer-incident-walkthrough` is approved for merge into `main`. This supersedes the "Not authorized: merge" notes in today's earlier entries; it covers the merge only.
+- **Merge.** By pull request, after `npm run validate` passed on the branch.
+- **Deployment.** Not performed by the agent. Rodney promotes the `dist` build to production himself.
+- **Branch cleanup approved.** Only branches already contained in `main`, plus the review branch once merged. The unmerged recovery, checkpoint, backup, `makeover`, and snapshot branches, the stashes, and the two open Dependabot pull requests are left as they are.
+- **Open at the time of merge.** The points recorded as "confirm before public release": a third-party ticket system's name and the text `To Infinite Control` inside the Home flow designer image; the Singularity hero's mockup source; two images made from 1024-pixel attachments; no privacy policy or terms pages; `noindex` on several pages; and the unregistered vendor comparison in the Home service copy.
+
+## 2026-12-02 — Sitewide type and chrome consistency
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- **Hero supporting text.** One size and colour on every redesigned page: 18 pixels (17 on phones), line height 1.6, body-copy grey (`--lm-copy`). Home was 16 pixels and Platform 18, both in that grey; 18 was taken as the standard, so Home's text is slightly larger than before.
+- **Wordmark.** `LAST MILE` in the header and footer is body-copy grey (`--lm-copy`) instead of ink, with 5 pixels of letter spacing (2 pixels in the header on phones, where 5 does not fit beside the demo button). No new colour was introduced.
+- **Footer.** The logo is larger (150 pixels wide) and centred in the space beside the link columns, with the same wordmark beneath it. Links sit closer together. Applies to every page, including those in the older shell.
+- **Service line.** `Good Service Remembers...` is grey and `Great Service Anticipates.` is blue in the Home service heading, the `/our-service` heading, and the footer.
+- **`/platform`.** The `Explore …` links at the bottom of the `Built to fit your operation` cards are removed.
+- **`/why-last-mile`.** The heading is set exactly like the Home hero: `The platform industry` in ink and `has been waiting for.` in blue beneath it, at the same size. Its capital `I` in `Industry` became lower case to match Home.
+
+Not authorized: merge, publication, or deployment.
+
+## 2026-12-02 — Platform hero: flat-map operations overview
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only): the `/platform` hero image is the operations overview in its flat-map (H.U.D.) presentation (`platform-hud-overview`), replacing the globe presentation of the same view, which stays on Home. Cropped to the content area like the other dashboards. Open point: only a 1024×640 copy was supplied, so the image is softer than the other product views on high-density screens. Source of truth updated first: `content-source/pages/platform.md`. Not authorized: merge, publication, or deployment.
+
+## 2026-12-02 — Section rules and scroll reveal on every redesigned page
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only), for the thirteen pages in the redesigned shell (Home, Platform, the four product pages, How it works, Industries, Why Last Mile, Our service, About, Demo, Private beta):
+- **Rules.** One steel horizontal rule separates each pair of top-level sections. Sections no longer carry any other top or bottom rule, so pale rules and doubled rules are gone. Defined once in `src/styles/website-review.css`.
+- **Scroll reveal.** Each section's content after the first slides up into place the first time it scrolls into view (`useSectionReveal`, called from `ReviewRoot`). Content already on screen when a page opens does not move, readers who ask for reduced motion see no movement, and content is never hidden without JavaScript.
+- **Not covered.** Resources, Newsroom, Contact and the other pages in the older shell keep their existing behaviour.
+
+Not authorized: merge, publication, or deployment.
+
+## 2026-12-02 — Home end-to-end view: full flow designer image and full-size modal
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only). This amends the entry below.
+- **Flow designer image.** The second image is now the whole flow designer content area (`transformer-flow-designer`), not the crop that stops before its right-hand side. **This is an exception to the standing rule that third-party ticket-system branding stays out of public crops:** the step that opens a ticket in that named system appears in the image (canvas and execution trace) and is legible at full size. The name remains out of page text, captions, and alt text, and every other LC2 crop still excludes it. The image also shows the step text `To Infinite Control`. Confirm both before public release.
+- **Same size.** All three images are the content area of their capture at one proportion and one size at every screen width.
+- **Full-size modal.** Selecting an image opens it at full delivered resolution in a centred modal over a blurred page, with no badge or label on the image. This is an exception, for this section only, to the 2026-12-01 decision that product images have no enlarge control; the shared `ProductViews` components are unchanged. The third image has only an 838-pixel-wide source, so its modal is smaller than the other two.
+
+Not authorized: merge, publication, or deployment.
+
+## 2026-12-02 — Home: end-to-end view section, section order, service wording
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- **New section under the hero.** Eyebrow `OBSERVABILITY TO ALL LEVELS OF YOUR OPERATION`, heading `Your end-to-end view as you need to see it`, and three product views side by side on one card with centred captions: the operations overview (`Overview of your entire operational status`), the flow designer (`...the workflows in action`), and the Cooling Loop B recovery view (`...validated recovery when something goes wrong.`).
+- **Images.** The first two reuse published crops of LC1 and LC2. The flow designer is the existing crop that stops before the Act And Tell column, because the full capture names a third-party ticket system; the full capture is not published. The third is a new asset, `cooling-validated-recovery`, cropped to its content area. Only a 1024×640 copy was supplied, and the view names SAP; both are recorded as open points in the image inventory.
+- **Order.** `Your World. Your Last Mile.` now comes before `Inside Last Mile`.
+- **Service wording (founder-supplied).** Introduction begins `We are re-defining what it means to serve enterprise platform customers.`; `We make the first call` now reads `When our internal Last Mile platform health checks flag an issue, WE REACH OUT DIRECTLY to your designated teams. What software vendor or supplier does that? Last Mile does!` The comparison with other vendors is not a registered claim. The items beside it sit closer together.
+
+Source of truth updated first: `content-source/pages/home.md`; `public/index.md` follows. Not authorized: merge, publication, or deployment.
+
+## 2026-12-02 — Home hero headline and portrait
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only): the home headline is `The platform industry has been waiting for.` (superseding `Run your operation as one.`), on two lines: `The platform industry` in ink, `has been waiting for.` in blue. The portrait loses its pale frame, is the same height as the copy from the eyebrow to the bottom of the buttons, and sits directly beside the headline. Source of truth updated first: `content-source/pages/home.md`; `public/index.md` follows. The page title and description for search are unchanged. Not authorized: merge, publication, or deployment.
+
+## 2026-12-02 — Product explorer moves from Platform to Singularity
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- **`/platform`.** The `EXPLORE THE PRODUCT` explorer is removed, so `Four products. One connected operation.` follows the hero. The `Optional` label beside Infinit-Flow is removed; the sentence `Infinit-Flow is an optional addition to the Last Mile platform.` further down the page is unchanged.
+- **`/singularity`.** The hero image is now the Trend Chart product view (previously in the `SHARED OPERATIONAL CONTEXT` section), replacing the water-facility concept illustration, which remains in use on `/platform`. The explorer (eyebrow, heading, body, `Asset Detail` and `Asset Trend` selectors and images) sits in the `SHARED OPERATIONAL CONTEXT` section where the Trend Chart was, above the existing caption and three cards.
+- **Claim record.** `CLM-CTRL-004` (the explorer's body sentence) is now recorded as used on `/singularity`, and `/singularity` is added to its allowed routes. Wording and maturity are unchanged.
+- **Open point carried forward.** The Trend Chart source is a design mockup; it is now the first image on the page.
+
+Source of truth updated first: `content-source/pages/platform.md` and `content-source/pages/singularity.md`. Not authorized: merge, publication, or deployment.
+
+## 2026-12-02 — Home hero wording and fourth industry; Industries polish
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- **Home hero.** The eyebrow reads `PLATFORM FOR INDUSTRIAL OPERATIONS` (was `SOFTWARE FOR INDUSTRIAL OPERATIONS`). The heading is set on two lines: `Run your operation` in ink, `as one.` in blue; it is sized so the first line always fits its column, which makes it smaller than before on wide screens.
+- **Home industries.** `Municipal wastewater` is the fourth tab, using the heading and text of the `/industries` tab.
+- **Industries.** The loop's stage names carry no numbers and sit against their segments; stage-card numbers match the title size; the `LET'S ESTABLISH THE FIT` band is more compact.
+
+Source of truth updated first: `content-source/pages/home.md`; `public/index.md` follows. Not authorized: merge, publication, or deployment.
+
+## 2026-12-02 — Standalone use-case pages and the /use-cases index retired
+
+Decision (chosen by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only): the four use cases are published on the Industries tabs, so the standalone pages and the `/use-cases` index are retired. This supersedes the "not yet retired" note in the entry below.
+- **Addresses.** Each scenario's canonical address is now its industry tab (`/industries#manufacturing`, `#data-centers`, `#cold-storage`, `#municipal-wastewater`). `/use-cases` redirects permanently to `/industries`; every use-case address, including the older aliases, redirects permanently to its tab. The redirects are client-side routes, as the earlier aliases were; no hosting redirect files were changed. The sitemap no longer lists any `/use-cases` address.
+- **Links.** Links from Resources, Infinit-Control, Contact, Newsroom, and the older shared navigation and footer components now point at the industry tabs.
+- **Removed.** `OperatingUseCasePage.tsx`, `UseCasesPage.tsx`, and `use-case-page.css`. The three use-case introduction photographs are no longer displayed and are recorded as superseded.
+- **Content no longer published anywhere.** The per-use-case introduction headline and paragraph (except wastewater's, reused on its industry tab), the top notice that a scenario is illustrative, the concept-article link from each use case, and the linked reference sources (now named in the table footnote instead).
+- **Governance records changed to match.** Source of truth: `content-source/pages/use-cases.md` (rewritten) and the four use-case contracts (`used_by` now `/industries`). The content-control validator now requires each scenario's address to be an Industries tab and its retired use-case address to redirect, instead of requiring `/use-cases/...` routes and sitemap entries. Claim uses that were recorded against the use-case routes are recorded against `/industries`, and claim traceability accepts the scenario data file as a consumer for that route. The concept map no longer lists the four use-case routes as linking to the Operational Outcome Thread article. No claim wording or maturity changed.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
+## 2026-12-02 — Industries: every tab shows its use case; loop labels; reference footnote
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only), on `/industries`:
+- **All four tabs** now show their use case on the page under the introduction, in the format approved for Manufacturing: Manufacturing (compressed air), Data centers (cooling redundancy), Cold storage (refrigeration), Municipal wastewater (lift station). The three remaining question blocks, their demo buttons, and their links to the use-case pages are removed. A tab can be opened directly by address, for example `/industries#cold-storage`.
+- **Accountable Operations Loop.** The six stage names sit around the ring as HTML text in loop order. The pale box is gone: the page uses a copy of the artwork whose backdrop is lifted to white (a white-point adjustment written by `scripts/prepare-loop-image.py`; nothing is redrawn) and blends it into the gridded band. The original artwork and its use on `/how-it-works` are unchanged.
+- **Reference footnote.** Under each evidence table: `* Example site values for this scenario; each site sets its own limits. Reference: …`, naming the scenario's published reference(s) and what each supports, without a link. The wording says the reference supports the approach, not that the example values are taken from it, because the scenario data records the values as site-configured.
+- **Standalone use-case pages: not yet retired.** Their content is now duplicated on `/industries`, so they are redundant as content. They were left in place because removing them also touches: the `/use-cases` index; links from Resources and `/infinit-control`; the sitemap; the permanent redirects from older addresses; the content-control validator and tests, which require the four use-case routes; and the claims and concept maps, which trace wording to those routes. Retiring them (redirecting each address to its Industries tab and updating those records) is a separate change awaiting a decision.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
+## 2026-12-02 — Industries layout trial, second pass
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only), on `/industries`:
+- **`What’s at stake` panel, all four industries.** A compact panel sized to its content and as tall as the introduction beside it; the large icon became a small one beside the label. The introduction text now runs the available width.
+- **Use case shown on the page (Manufacturing).** In part 3 the heading `Evidence → Understand → Decide → Coordinate → Act → Verify` is replaced by the Accountable Operations Loop artwork, 360 pixels wide, to the right of the section label inside the gridded band and above the six stage panels. Each stage panel shows its number and title on one line. Section text runs the width of its section. The link `Read why a closed work order doesn’t prove the problem is fixed` and the reference source (U.S. DOE Compressed Air Sourcebook) are not shown.
+- **Scope of those changes.** They apply to the use case as shown on `/industries`. The standalone use-case pages are unchanged: they keep the arrow heading, the concept-article link (which the content-control map requires of those routes), and their reference sources.
+- **Removed from the page.** The closing `LET’S GO THE LAST MILE` section, and under Manufacturing the question block `Which recurring equipment issue sends your team chasing answers?` with its demo button. The other three tabs keep their question block for now because it carries the link to their use case.
+- **Note.** With the reference source hidden, the page shows reference bands such as specific power without citing where they come from.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
+## 2026-12-02 — Industries: fourth tab, and a use case shown on the page (layout trial)
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- `/industries` has a fourth tab, `Municipal wastewater`. Its title and paragraph reuse the approved introduction of the municipal wastewater use case (`Keep lift-station response coordinated.`). Its audience line, three `What’s at stake` items, and closing question were written for this change and are not yet reviewed copy.
+- **Layout trial, Manufacturing only.** The compressed-air use case is shown on the page directly under the Manufacturing introduction, in place of the link to `/use-cases/manufacturing-compressed-air`. It is the same four parts as the use-case page (what needs attention, who responds, how the response stays connected, how recovery is checked), rendered by one shared component so the scenario is written once. The other three tabs still link to their use-case pages until the layout is approved.
+- The use-case pages and their addresses are unchanged. This supersedes, for Manufacturing, the 2026-10-16 arrangement in which each industry tab links to its reference use case.
+- The Industries page does not carry the use-case page's top notice that the scenario is illustrative; that notice is not part of the shared sections. Decide whether it should appear here when the layout is approved.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
+## 2026-12-02 — Footer column and the Privacy and Terms pages removed
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- The footer's `TAKE THE NEXT STEP` column is removed (`Request a demo`, `Explore the beta`, `Privacy`, `Terms`). The demo and private-beta pages remain and are still linked from the header and the `MEET LAST MILE` column.
+- The `/privacy` and `/terms` routes, their page file (`LegalPage.tsx`), and their sitemap entries are removed. Those addresses now show the site's not-found page.
+- Because the pages no longer exist, the sentence `By submitting, you agree to our Privacy Policy and Terms.` is removed from the inquiry form used on `/demo`, `/private-beta`, and `/contact`. The warning not to submit credentials or sensitive data stays.
+- **Open point for the founder before public release.** The site still collects names, email addresses, and messages through that form, and now publishes no privacy policy or website terms. The removed Terms page was also where the site said its content creates no warranty or service commitment. Confirm with counsel whether a privacy notice is required where the site will be published.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
+## 2026-12-02 — Closing sections removed from product, platform, and How it works pages
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- **`/infinit-signal`, `/singularity`, `/infinit-flow`, `/infinit-control`.** The final section is removed: the `CONNECTED PLATFORM` heading, the four product cards that linked to the sibling product pages, and the closing call-to-action panel with its `Request a demo` button. Each page now ends with its last content section.
+- **`/platform`.** The closing call to action (`See how Last Mile could work in your operation.`) is removed. The page has no `Connected Platform` section; `#products` and `#built-for-your-operation` are unchanged.
+- **`/infinit-flow`.** The note `Configured connections to your existing operational, work, and notification systems are scoped during implementation. Returned updates and completed work provide evidence for the next check; they do not automatically establish physical recovery.` is removed. That sentence was the page's visible qualifier that connections are scoped per implementation and that completed work does not by itself establish recovery (the `Exclusions` in `content-source/pages/infinit-flow.md`). The `What every handoff preserves` list further down still says closing a work order only records that the task finished.
+- **`/how-it-works`.** The `Explore cooling reference` link and the closing `LET’S GO THE LAST MILE` section are removed. This reverses the 2026-12-01 choice to keep one link to the cooling use case; the use-case page is unchanged and still reachable from Resources, Industries, Use cases, and `/infinit-control`.
+- **Effect on navigation.** These pages no longer end with a demo button; the header's `Request a demo` and each hero's button remain. The product pages no longer link to each other at the bottom; the Platform menu and the footer still do.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
+## 2026-12-01 — Infinit-Flow and Singularity: supplied screens replace the concept illustrations
+
+Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only):
+- **`/infinit-flow`.** Under `You got workflows?  We do workflows.`, the LC2 flow designer canvas replaces the AI-generated routing illustration and the labels positioned over it. The existing caption, note, and four columns stay beneath it. The image is not the whole capture: it stops before the `Act And Tell` column and above the execution trace, because both name a third-party ticket system and the 2026-12-01 walkthrough decision keeps that name out of public images. The smaller LC2 crop that sat beside the introduction is no longer shown separately.
+- **`/singularity`.** Under `Different sources. One connected understanding.`, the supplied Trend Chart image replaces the AI-generated illustration and its three labels. The caption and three cards stay beneath it.
+- **Open point for the founder.** The Trend Chart source is a design mockup, not a capture of the running product: it is marked `MOCKUP` in its bottom-right corner. The published crop stops just above that label. Confirm before public release that it may be shown this way. No claim was registered against it.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
+## 2026-12-01 — Infinit-Control hero shows the whole Control Overview
+
+Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only): the `/infinit-control` hero image is the whole LC5 Control Overview (content area without the navigation rail and application header) instead of the decision-list panel alone, drawn no wider than 640 pixels beside the opening copy. On phones it remains the decision list through the Priority column. The image includes the dashboard's summary cards, which the walkthrough crop of LC5 leaves out.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
+## 2026-12-01 — Infinit-Signal: product capture replaces the concept illustration
+
+Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only): on `/infinit-signal`, under `From incoming signals to meaningful context.`, the supplied Signal Overview capture replaces the AI-generated concept illustration (`signal-handoff-web-v3`). The live region headings and five qualification labels that were positioned over the illustration are removed with it, because they pointed at parts of that picture. The three editorial columns stay beneath the new image. The image is the capture's content area without the navigation rail and application header, with the Signal Overview panel alone at 900 pixels and below. Open point: inside the capture, the Pipeline Custody panel reads `Infinite Signal` rather than Infinit-Signal; it is shown as captured. The product-views claim scope (`CLM-CTRL-004`) was not extended to this page; no new claim wording was added.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
+## 2026-12-01 — Platform page: operations overview in the hero, two-tab tour, illustration section removed
+
+Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only), on `/platform`:
+- The hero is two columns with the LC1 operations overview on the right of `Turn operational complexity into proven outcomes.` The image is the capture's content area without the navigation rail and application header, following the 2026-12-01 rule that full captures are not published (the rail spells the product names differently from the public website).
+- The tour keeps two selectors, `Asset Detail` and `Asset Trend`. The `Operations overview` tab is removed and `Ops.png` is unpublished; `Equipment trends` is renamed `Asset Trend`.
+- The collapsed `How the four products work together` section and its platform overview illustration are removed from the page. The illustration files stay in `public/images/platform/` unreferenced.
+- In the `#built-for-your-operation` heading, `Your systems. Your standards.` stays on one line.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
+## 2026-12-01 — "Example operating data" text removed from the site
+
+Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only): remove every "example operating data" line from the website. That is the `Example operating data.` line under product images on `/`, `/platform`, `/infinit-flow`, and `/infinit-control`; `Last Mile Cloud Operations team view · Example operating data.` on `/our-service`; and `Product screens shown with example operating data.` on `/how-it-works`.
+- **What still marks the internal views.** The group label `Last Mile Cloud Operations team views` stays above the two `/our-service` views, so they remain distinguishable from customer product views.
+- **What this changes in the record.** The 2026-11-22 decision relied on those lines to label screenshots as example data, and `CLM-CTRL-004`, `CLM-CTRL-005`, and `CLM-SERVICE-007` are scoped to "example operating data". The claims and their prohibited inferences are unchanged, but the pages no longer say the data is an example. The only remaining on-page cue is the wording of the walkthrough itself. Before public release, the founder should confirm that showing these screens without the disclosure is acceptable.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
+## 2026-12-01 — Product screenshots: no viewer, tighter crops, one plain style
+
+Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only): polish how product screenshots are presented on `/`, `/platform`, `/how-it-works`, `/infinit-flow`, `/infinit-control`, and `/our-service`. Incident facts, approved copy, image assignments, photography, and navigation are unchanged.
+- **No image viewer.** The `Enlarge screenshot` control and its dialog are removed from the shared component, with their styles and analytics event. View selectors, industry selectors, and links are unchanged.
+- **One disclosure, fewer labels.** The customer line is now `Example operating data.` (was `Product screenshot · Example operating data.`) and appears once per standalone example or grouped tour. The walkthrough keeps only its introductory source line. The Cloud Operations team views keep `Last Mile Cloud Operations team view · Example operating data.` once beneath the pair, so customer and internal views stay distinguishable (2026-11-22 decision). The two Cloud Operations captions and the unused operations-overview and asset-detail captions are removed because they listed what the screens show.
+- **Crops, not full captures.** The Platform tour and Cloud Operations images are now the content area below the application header, cut on panel edges. This supersedes the 2026-11-22 statement that those screenshots are resized only. The three Platform crops share one proportion. Views that are too dense for a phone have a second, tighter crop served at 900 pixels and below. Originals are untouched in `assets/originals/`.
+- **Stable tabs.** In every selectable group, all views share one grid cell, so the largest reserves the space and nothing below moves when the selection changes. A view’s image is requested the first time it is selected.
+- **Recovery chart.** On `/how-it-works` the LC7 chart takes the full chapter width with the result directly beneath it; the Validation Checks crop moves beside the closing status and is left out on phones.
+- **Style.** Thin steel border, 8-pixel radius, no shadow, native screenshot background. The 2026-11-22 palette exception for dark product interfaces is unchanged and still limited to the images.
+- **Known limits.** At phone width these stay below the legibility target because the supplied captures offer no narrower crop that keeps their content: the LC4 and LC7 temperature charts, the Platform Equipment trends chart, the LC3 Selected Ticket panel, and the LC5 decision list in the walkthrough. Their meaning is carried by HTML beside them.
+- **Not changed.** Industries, Singularity, and Infinit-Signal keep their photographs and diagrams; no product capture was added to them, because none of the supplied captures shows the equipment or claim those sections discuss. The Infinit-Flow routing illustration stays as the architectural explanation.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
+## 2026-12-01 — One transformer incident told with the seven supplied product captures
+
+Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only): use the seven supplied captures (LC1 to LC7) to tell one example incident, a cooling failure on Transformer T2 at a Wichita substation during Transformer T1’s planned outage, from the first thermal warning to ticket closure.
+- **Where.** The full sequence is only on `/how-it-works#transformer-incident`, in four chapters, replacing the featured cooling-pump walkthrough at the same position. `/` shows one decision (the crew recommendation) in `Inside Last Mile` and links to the walkthrough. `/infinit-flow` shows the workflow rules beside its routing introduction. `/infinit-control` shows the decision list beside its opening copy and the repair chart at the recovery question; its repeated operations map section is removed. `/platform`, `/industries`, `/singularity`, `/infinit-signal`, and the cooling use-case page are unchanged.
+- **Source of truth.** Page copy is in `content-source/pages/home.md`, `supporting-review.md` (`/how-it-works transformer incident walkthrough`), `infinit-flow.md`, and `infinit-control.md`. Crop, alt text, and caption configuration is in `src/app/content/transformerIncident.ts`. Assets are in `content-source/image-inventory.json`. One claim is registered at `Demonstrated` maturity, scoped to the supplied captures with example operating data: `CLM-CTRL-005`, with release-gate entry `LM-WEB-INCIDENT-001`. `CLM-CTRL-004` no longer has uses on `/` or `/infinit-control`, because the sentences it traced there are gone.
+- **Fidelity.** Published images are rectangles cut from the original captures on the interface’s own panel edges, then resized. Nothing is redrawn, no status or value is changed, and explanatory text is HTML outside the images. The full captures stay outside `public/`: outside the cropped panels they name a third-party ticket system and spell the product names differently from the public website.
+- **Supplied format.** The request named `.webp` source files. The files supplied were `2880×1800` PNGs with the same base names, so those lossless files are the preserved originals and the public crops are delivered as AVIF and WebP with a JPEG fallback.
+- **Editorial boundary.** This is an example operating scenario, not a customer result or field-performance claim. T2 kept carrying load; no loss of customer power, prevented outage, or saving is stated. The 18,400 customers are those served by feeders F1–F4. 91% is the confidence of the crew recommendation, 127.7 °C is the observed hot-spot peak, and 128.5 °C is the projection if the fault had continued. The closed ticket and T2’s remaining amber status are stated separately in page text.
+- **Palette.** The 2026-11-22 exception for dark product interfaces applies unchanged: it is limited to the cropped images, framed on light surfaces. T2’s remaining status is the word `Amber` in ink; no amber color was added to the palette.
+- **Superseded.** `hud.png` (operations overview, map view) is unpublished and its delivery files are removed from `public/`. `Ops.png` and `Asset_detail.png` remain in the `/platform` explorer only.
+- **Open point.** The LC3 Selected Ticket panel itself reads `Infinite Flow · Power Distribution`. It cannot be removed without cutting into the panel or altering the capture, so it is shown as captured pending a recapture or a decision to drop that view.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
 ## 2026-11-22 — Product screenshots replace conceptual visuals on four routes
 
 Decision (requested by Rodney, 2026-11-22; review branch `cursor/product-screenshot-evidence-1094` only): use the six supplied product screenshots as product evidence on `/`, `/platform`, `/infinit-control`, and `/our-service`, replacing existing visuals instead of adding a gallery.

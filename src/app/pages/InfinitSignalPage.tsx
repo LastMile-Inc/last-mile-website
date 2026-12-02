@@ -5,7 +5,9 @@ import {
   CheckCircle2,
   ShieldCheck,
 } from "lucide-react";
+import { ProductViewFigure } from "../components/makeover/ProductViews";
 import { SEO } from "../components/SEO";
+import { productViews } from "../content/productViews";
 import { trackEvent } from "../lib/analytics";
 import { createBreadcrumbSchema, createProductSchema } from "../lib/structuredData";
 import "@/styles/infinit-signal-page.css";
@@ -13,14 +15,6 @@ import "@/styles/infinit-signal-page.css";
 const demoUrl = "/demo";
 const pageDescription =
   "Infinit-Signal brings information from your existing equipment and systems into Last Mile, checks its quality, and preserves where it came from.";
-
-const qualificationLabels = [
-  { number: "1.", label: "Preserve source identity" },
-  { number: "2.", label: "Preserve event time" },
-  { number: "3.", label: "Check data quality" },
-  { number: "4.", label: "Recognize repeated delivery" },
-  { number: "5.", label: "Structure consistent records" },
-] as const;
 
 type RecordConditionExample = {
   id: string;
@@ -109,41 +103,6 @@ const infinitSignalPoints = [
   "Checks timing, completeness, and consistency.",
   "Preserves source details for review.",
   "Passes reliable information into Singularity.",
-];
-
-const platformCards = [
-  {
-    name: "Infinit-Signal",
-    href: "/infinit-signal",
-    current: true,
-    badge: "Current page",
-    description: "Reliable data from your existing systems.",
-    cta: "Viewing Infinit-Signal",
-  },
-  {
-    name: "Singularity",
-    href: "/singularity",
-    current: false,
-    badge: "Shared context",
-    description: "Understand your equipment in context.",
-    cta: "Explore Singularity",
-  },
-  {
-    name: "Infinit-Flow",
-    href: "/infinit-flow",
-    current: false,
-    badge: "Coordinated response",
-    description: "Keep work moving across teams and systems.",
-    cta: "Explore Infinit-Flow",
-  },
-  {
-    name: "Infinit-Control",
-    href: "/infinit-control",
-    current: false,
-    badge: "Operational visibility",
-    description: "See what needs attention and what changed.",
-    cta: "Explore Infinit-Control",
-  },
 ];
 
 export function InfinitSignalPage() {
@@ -271,114 +230,13 @@ export function InfinitSignalPage() {
             </p>
           </div>
 
-          <figure
-            className="signal-pipeline-figure"
-            aria-label="Diagram of Infinit-Signal qualification, Singularity shared operational context, and connected work and oversight"
-          >
-            <div className="signal-pipeline-canvas">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcSet="/images/platform/signal-handoff-web-v3-640.avif 640w, /images/platform/signal-handoff-web-v3-960.avif 960w, /images/platform/signal-handoff-web-v3-1280.avif 1280w, /images/platform/signal-handoff-web-v3-1672.avif 1672w"
-                  sizes="(max-width: 1320px) calc(100vw - 48px), 1260px"
-                />
-                <source
-                  type="image/webp"
-                  srcSet="/images/platform/signal-handoff-web-v3-640.webp 640w, /images/platform/signal-handoff-web-v3-960.webp 960w, /images/platform/signal-handoff-web-v3-1280.webp 1280w, /images/platform/signal-handoff-web-v3-1672.webp 1672w"
-                  sizes="(max-width: 1320px) calc(100vw - 48px), 1260px"
-                />
-                <img
-                  className="signal-pipeline-img"
-                  src="/images/platform/signal-handoff-web-v3.png"
-                  alt="Diagram showing factory equipment signals entering Infinit-Signal for five qualification checks, connecting into Singularity for shared operational context, and supporting coordinated work and oversight in Infinit-Flow and Infinit-Control."
-                  width={1672}
-                  height={941}
-                  loading="eager"
-                  decoding="async"
-                />
-              </picture>
+          <div className="signal-pipeline-figure">
+            <ProductViewFigure
+              view={productViews.signalOverview}
+              sizes="(max-width: 1160px) calc(100vw - 120px), 1040px"
+            />
 
-              {/* Subtle SVG leader lines connecting the top region headings to the 3 regions on desktop */}
-              <svg
-                className="signal-pipeline-leaders"
-                viewBox="0 0 1672 941"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <line x1="802" y1="145" x2="802" y2="192" />
-                <circle cx="802" cy="192" r="4" />
-                <line x1="1190" y1="145" x2="1190" y2="196" />
-                <circle cx="1190" cy="196" r="4" />
-                <line x1="1532" y1="168" x2="1532" y2="224" />
-                <circle cx="1532" cy="224" r="4" />
-              </svg>
-
-              {/* Desktop live region headings aligned to the three regions */}
-              <div className="signal-pipeline-regions-overlay">
-                <div className="signal-region-tag signal-region-tag--left">
-                  <span className="signal-region-product">Infinit-Signal</span>
-                  <strong>Qualify incoming information</strong>
-                </div>
-                <div className="signal-region-tag signal-region-tag--center">
-                  <span className="signal-region-product">Singularity</span>
-                  <strong>Connect operational context</strong>
-                </div>
-                <div className="signal-region-tag signal-region-tag--right">
-                  <span className="signal-region-product">
-                    Infinit-Flow + Infinit-Control
-                  </span>
-                  <strong>Coordinate work and oversight</strong>
-                </div>
-              </div>
-
-              {/* Desktop five live qualification row labels aligned inside the five qualification rows */}
-              <ol
-                className="signal-pipeline-rows-overlay"
-                aria-label="Infinit-Signal qualification checks"
-              >
-                {qualificationLabels.map((item, idx) => (
-                  <li
-                    key={item.label}
-                    className={`signal-row-label signal-row-label--${idx + 1}`}
-                  >
-                    <span className="signal-row-num">{item.number}</span>
-                    <span className="signal-row-text">{item.label}</span>
-                  </li>
-                ))}
-              </ol>
-
-              {/* Collective label in the right-hand card header area on desktop */}
-              <div
-                className="signal-pipeline-right-collective"
-                aria-hidden="true"
-              >
-                <span>Coordinated workflows &amp; operational views</span>
-              </div>
-
-              {/* Compact numbered markers on tablet/mobile where full text moves below the image */}
-              <div
-                className="signal-pipeline-mobile-markers"
-                aria-hidden="true"
-              >
-                <span className="signal-mobile-row-badge signal-mobile-row-badge--1">
-                  1
-                </span>
-                <span className="signal-mobile-row-badge signal-mobile-row-badge--2">
-                  2
-                </span>
-                <span className="signal-mobile-row-badge signal-mobile-row-badge--3">
-                  3
-                </span>
-                <span className="signal-mobile-row-badge signal-mobile-row-badge--4">
-                  4
-                </span>
-                <span className="signal-mobile-row-badge signal-mobile-row-badge--5">
-                  5
-                </span>
-              </div>
-            </div>
-
-            {/* Simple editorial columns below the illustration */}
+            {/* Simple editorial columns below the product view */}
             <div
               className="signal-regions-breakdown"
               aria-label="Connected capability stages"
@@ -410,7 +268,7 @@ export function InfinitSignalPage() {
                 </p>
               </div>
             </div>
-          </figure>
+          </div>
 
           {/* C. Compact Selectable Record-Handling Example */}
           <div
@@ -574,71 +432,6 @@ export function InfinitSignalPage() {
             </div>
           </div>
 
-        </div>
-      </section>
-
-      {/* E. Connected Platform and Closing CTA */}
-      <section
-        className="signal-section signal-section--canvas"
-        aria-labelledby="signal-connected-platform-title"
-      >
-        <div className="wrap">
-          <div className="signal-section-header">
-            <p className="eyebrow">
-              <span className="little-line" />
-              CONNECTED PLATFORM
-            </p>
-            <h2 id="signal-connected-platform-title">
-              One connected platform, built on dependable information.
-            </h2>
-          </div>
-
-          <div className="signal-platform-grid">
-            {platformCards.map((card) => (
-              <a
-                key={card.name}
-                href={card.href}
-                className={`signal-platform-card${card.current ? " signal-platform-card--current" : ""}`}
-                aria-current={card.current ? "page" : undefined}
-              >
-                <div>
-                  <span className="signal-platform-badge">{card.badge}</span>
-                  <h3>{card.name}</h3>
-                  <p>{card.description}</p>
-                </div>
-                <span className="signal-platform-card-link">
-                  {card.cta}{" "}
-                  {!card.current && <ArrowRight size={15} aria-hidden="true" />}
-                </span>
-              </a>
-            ))}
-          </div>
-
-          <div className="signal-closing-panel">
-            <div className="signal-closing-copy">
-              <h2>
-                See how your operating information becomes a foundation for
-                action.
-              </h2>
-            </div>
-            <div className="signal-closing-actions">
-              <a
-                className="button"
-                href={demoUrl}
-                onClick={() =>
-                  trackEvent("cta_demo_click", {
-                    placement: "infinit_signal_closing",
-                    destination: demoUrl,
-                  })
-                }
-              >
-                Request a demo <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-              <a href="/singularity" className="text-link">
-                Explore Singularity <ArrowRight size={17} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
         </div>
       </section>
     </main>

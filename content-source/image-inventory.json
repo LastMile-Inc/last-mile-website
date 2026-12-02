@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-11-22",
-  "scope": "Home (/), Platform (/platform), Infinit-Signal (/infinit-signal), Singularity (/singularity), Infinit-Flow (/infinit-flow), Infinit-Control (/infinit-control), Our Service (/our-service), and Use Cases (/use-cases/*) approved imagery and reserved supporting-page assets",
+  "lastUpdated": "2026-12-02",
+  "scope": "Home (/), How it works (/how-it-works), Platform (/platform), Infinit-Signal (/infinit-signal), Singularity (/singularity), Infinit-Flow (/infinit-flow), Infinit-Control (/infinit-control), Our Service (/our-service), and Use Cases (/use-cases/*) approved imagery and reserved supporting-page assets",
   "activeAssets": [
     {
       "status": "active",
@@ -34,48 +34,6 @@
         "public/images/home/home-chuck-hero.jpg"
       ],
       "notes": "Native 1086x1448 portrait (3:4 aspect ratio); supersedes Picture10(1).jpg (443x540). Delivered at 400w, 600w, 800w, and 1086w in AVIF/WebP with an optimized JPEG fallback so the raw PNG is never served by default."
-    },
-    {
-      "status": "active",
-      "deliveryBasename": "platform-overview-illustration",
-      "sourceFilename": "last-mile-platform-overview-placemat.jpg",
-      "canonicalSpecName": "last-mile-platform-overview-placemat.jpg",
-      "preservedOriginalPath": "assets/originals/2026-10-approved/last-mile-platform-overview-placemat.jpg",
-      "originalDimensions": {
-        "width": 1024,
-        "height": 625
-      },
-      "originalBytes": 393706,
-      "originalSha256": "32d1c0e750c637a1",
-      "route": "/platform",
-      "routes": [
-        "/platform"
-      ],
-      "placement": "Platform collapsed section \"How the four products work together\"",
-      "alt": "Illustration of the Last Mile platform connecting existing industrial equipment through Infinit-Signal, Singularity, Infinit-Flow, and Infinit-Control to verify equipment recovery.",
-      "caption": null,
-      "deliveryFiles": [
-        "public/images/platform/platform-overview-illustration-640.avif",
-        "public/images/platform/platform-overview-illustration-640.webp",
-        "public/images/platform/platform-overview-illustration-800.avif",
-        "public/images/platform/platform-overview-illustration-800.webp",
-        "public/images/platform/platform-overview-illustration-1024.avif",
-        "public/images/platform/platform-overview-illustration-1024.webp",
-        "public/images/platform/platform-overview-illustration.jpg",
-        "public/images/platform/platform-overview-crop-signal.avif",
-        "public/images/platform/platform-overview-crop-signal.webp",
-        "public/images/platform/platform-overview-crop-signal.jpg",
-        "public/images/platform/platform-overview-crop-singularity.avif",
-        "public/images/platform/platform-overview-crop-singularity.webp",
-        "public/images/platform/platform-overview-crop-singularity.jpg",
-        "public/images/platform/platform-overview-crop-flow.avif",
-        "public/images/platform/platform-overview-crop-flow.webp",
-        "public/images/platform/platform-overview-crop-flow.jpg",
-        "public/images/platform/platform-overview-crop-control.avif",
-        "public/images/platform/platform-overview-crop-control.webp",
-        "public/images/platform/platform-overview-crop-control.jpg"
-      ],
-      "notes": "Cleaned 1024x470 central illustration derived from the 1024x625 placemat source (printed header, product-caption strip, and navy footer removed), plus four intentional mobile detail crops. From 2026-11-22 the illustration is no longer shown on Home and is lazy-loaded inside the collapsed Platform disclosure."
     },
     {
       "status": "active",
@@ -112,35 +70,66 @@
     },
     {
       "status": "active",
-      "deliveryBasename": "signal-handoff-web-v3",
-      "sourceFilename": "Futuristic Factory-to-AI Data Pipeline.png",
-      "canonicalSpecName": "Futuristic Factory-to-AI Data Pipeline.png",
-      "preservedOriginalPath": "assets/originals/2026-10-approved/Futuristic Factory-to-AI Data Pipeline.png",
+      "deliveryBasename": "signal-overview",
+      "sourceFilename": "signal overview (2).png",
+      "canonicalSpecName": "signal-overview.png",
+      "preservedOriginalPath": "assets/originals/2026-12-product-screenshots/signal-overview.png",
       "originalDimensions": {
-        "width": 1672,
-        "height": 941
+        "width": 2880,
+        "height": 1800
       },
-      "originalBytes": 2031717,
-      "originalSha256": "4aeaa09d6c823339",
+      "originalBytes": 565648,
+      "originalSha256": "df717dffecc1a6ea",
       "route": "/infinit-signal",
       "routes": [
         "/infinit-signal"
       ],
-      "placement": "/infinit-signal main explanatory illustration",
-      "alt": "Conceptual illustration showing factory equipment signals entering Infinit-Signal for five qualification checks, connecting into Singularity for shared operational context, and supporting coordinated work and oversight in Infinit-Flow and Infinit-Control.",
-      "caption": "Concept illustration",
-      "deliveryFiles": [
-        "public/images/platform/signal-handoff-web-v3-640.avif",
-        "public/images/platform/signal-handoff-web-v3-640.webp",
-        "public/images/platform/signal-handoff-web-v3-960.avif",
-        "public/images/platform/signal-handoff-web-v3-960.webp",
-        "public/images/platform/signal-handoff-web-v3-1280.avif",
-        "public/images/platform/signal-handoff-web-v3-1280.webp",
-        "public/images/platform/signal-handoff-web-v3-1672.avif",
-        "public/images/platform/signal-handoff-web-v3-1672.webp",
-        "public/images/platform/signal-handoff-web-v3.png"
+      "placement": "/infinit-signal section `From incoming signals to meaningful context.`, above the three editorial columns",
+      "alt": "Signal overview showing DNP3, Modbus TCP and OPC UA streams flowing into Singularity, with source status, record counts and pipeline measurements around them.",
+      "caption": null,
+      "crops": [
+        {
+          "basename": "signal-overview",
+          "box": [
+            480,
+            108,
+            2880,
+            1800
+          ],
+          "size": "2400x1692",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1920,
+            2400
+          ],
+          "use": "Content area beside the navigation rail and below the application header"
+        },
+        {
+          "basename": "signal-overview-flow",
+          "box": [
+            1080,
+            108,
+            2218,
+            1004
+          ],
+          "size": "1138x896",
+          "widths": [
+            480,
+            640,
+            960,
+            1138
+          ],
+          "use": "900px and below: the Signal Overview panel with the streams flowing into Singularity"
+        }
       ],
-      "notes": "16:9 aspect ratio (1672x941 native). Cleaned replacement for ai-ready-handoff-v2.png with live HTML/SVG region headings and qualification row labels."
+      "deliveryFiles": [
+        "public/images/product-views/signal-overview.jpg",
+        "public/images/product-views/signal-overview-flow.jpg"
+      ],
+      "notes": "Product capture supplied 2026-12-01 (saved without spaces in its name); it replaces the AI-generated concept illustration signal-handoff-web-v3 and the live labels that were positioned over it. Published as panel-edge crops only, each delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Open point: inside the Pipeline Custody panel the `Protocol Agent` value reads `Infinite Signal`, which differs from the public product name Infinit-Signal; it is shown as captured."
     },
     {
       "status": "active",
@@ -154,12 +143,11 @@
       },
       "originalBytes": 2632219,
       "originalSha256": "ee3608717f3c001a",
-      "route": "/platform, /singularity",
+      "route": "/platform",
       "routes": [
-        "/platform",
-        "/singularity"
+        "/platform"
       ],
-      "placement": "Platform Singularity section and /singularity hero",
+      "placement": "Platform Singularity section",
       "alt": "Concept illustration of water facility engineers reviewing how equipment, systems, and readings relate",
       "caption": "Concept illustration",
       "deliveryFiles": [
@@ -173,39 +161,151 @@
         "public/images/platform/platform-singularity-1448.webp",
         "public/images/platform/platform-singularity.png"
       ],
-      "notes": "4:3 aspect ratio (1448x1086 native). Shared across Platform Singularity section and /singularity hero."
+      "notes": "4:3 aspect ratio (1448x1086 native). Shown in the Platform Singularity section. It was also the /singularity hero until 2026-12-02, when the trend-chart product view replaced it there."
     },
     {
       "status": "active",
-      "deliveryBasename": "semantic-operating-record-v3",
-      "sourceFilename": "semantic-operating-record-v3.png",
-      "canonicalSpecName": "semantic-operating-record-v3.png",
-      "preservedOriginalPath": "assets/originals/2026-10-approved/semantic-operating-record-v3.png",
+      "deliveryBasename": "trend-chart",
+      "sourceFilename": "trend chart.png",
+      "canonicalSpecName": "trend-chart.png",
+      "preservedOriginalPath": "assets/originals/2026-12-product-screenshots/trend-chart.png",
       "originalDimensions": {
-        "width": 1672,
-        "height": 941
+        "width": 2880,
+        "height": 1800
       },
-      "originalBytes": 2044473,
-      "originalSha256": "e6191b18615d17f7",
+      "originalBytes": 768746,
+      "originalSha256": "a458ec7ae6e0d725",
       "route": "/singularity",
       "routes": [
         "/singularity"
       ],
-      "placement": "/singularity main explanatory illustration",
-      "alt": "Conceptual illustration showing six disparate operational sources passing through a connected context layer into one shared operating record.",
-      "caption": "Concept illustration",
-      "deliveryFiles": [
-        "public/images/platform/semantic-operating-record-v3-640.avif",
-        "public/images/platform/semantic-operating-record-v3-640.webp",
-        "public/images/platform/semantic-operating-record-v3-960.avif",
-        "public/images/platform/semantic-operating-record-v3-960.webp",
-        "public/images/platform/semantic-operating-record-v3-1280.avif",
-        "public/images/platform/semantic-operating-record-v3-1280.webp",
-        "public/images/platform/semantic-operating-record-v3-1672.avif",
-        "public/images/platform/semantic-operating-record-v3-1672.webp",
-        "public/images/platform/semantic-operating-record-v3.png"
+      "placement": "/singularity hero (since 2026-12-02; previously in the section `Different sources. One connected understanding.`)",
+      "alt": "Trend chart for Transformer T2 showing load and top-oil temperature over 24 hours against their warning and breach limits, with the conditions raised in that period.",
+      "caption": null,
+      "crops": [
+        {
+          "basename": "trend-chart",
+          "box": [
+            505,
+            180,
+            2848,
+            1766
+          ],
+          "size": "2343x1586",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1920,
+            2343
+          ],
+          "use": "The Trend Chart panels beside the navigation rail and below the breadcrumb"
+        },
+        {
+          "basename": "trend-chart-conditions",
+          "box": [
+            2318,
+            492,
+            2848,
+            1040
+          ],
+          "size": "530x548",
+          "widths": [
+            530
+          ],
+          "use": "900px and below: the Conditions In Range panel"
+        }
       ],
-      "notes": "16:9 aspect ratio (1672x941 native). Displayed with live HTML labels for Source information, Connected context, and Shared operating record."
+      "deliveryFiles": [
+        "public/images/product-views/trend-chart.jpg",
+        "public/images/product-views/trend-chart-conditions.jpg"
+      ],
+      "notes": "Supplied 2026-12-01 (saved without spaces in its name); it replaces the AI-generated concept illustration semantic-operating-record-v3 and the three live labels positioned over it. OPEN POINT FOR THE FOUNDER: the source is a design mockup, not a capture of the running product. It carries a small MOCKUP label over its bottom-right corner (rows 1767 to 1785), and its interface differs from the other captures. The published crop stops at row 1766, just above that label, so the label is not shown and the bottom border of the two lowest panels is cut. Confirm before public release that a mockup may be shown here without that label."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "platform-hud-overview",
+      "sourceFilename": "website-operations-overview-hud.png",
+      "canonicalSpecName": "operations-overview-hud.jpg",
+      "preservedOriginalPath": "assets/originals/2026-12-product-screenshots/operations-overview-hud.jpg",
+      "originalDimensions": {
+        "width": 1024,
+        "height": 640
+      },
+      "originalBytes": 161648,
+      "originalSha256": "8bf8cc31ed941d12",
+      "route": "/platform",
+      "routes": [
+        "/platform"
+      ],
+      "placement": "Platform hero, right of the opening copy",
+      "alt": "The Last Mile operations overview: open issues listed beside a map of connected sites, with site telemetry below and Transformer T2 flagged at the Wichita substation.",
+      "caption": null,
+      "crops": [
+        {
+          "basename": "platform-hud-overview",
+          "box": [
+            178,
+            46,
+            1016,
+            632
+          ],
+          "size": "838x586",
+          "widths": [
+            480,
+            640,
+            838
+          ],
+          "use": "The operations overview content area beside the navigation rail and below the application header"
+        }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/platform-hud-overview.jpg"
+      ],
+      "notes": "Supplied 2026-12-02 as a chat attachment; it replaces the globe presentation of the same overview (`transformer-operations-dashboard`, LC1) in the Platform hero. The only copy received is a 1024x640 JPEG (named .png), so the crop box is in pixels of that file and the crop is 838 pixels wide, less than twice the 690 pixels it is drawn at on a desktop. A full-resolution capture would replace it without other changes. It has no separate phone crop."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "cooling-validated-recovery",
+      "sourceFilename": "website-cooling-loop-b-validated-recovery.png",
+      "canonicalSpecName": "cooling-loop-b-validated-recovery.jpg",
+      "preservedOriginalPath": "assets/originals/2026-12-product-screenshots/cooling-loop-b-validated-recovery.jpg",
+      "originalDimensions": {
+        "width": 1024,
+        "height": 640
+      },
+      "originalBytes": 178043,
+      "originalSha256": "550d860a1f564716",
+      "route": "/",
+      "routes": [
+        "/"
+      ],
+      "placement": "Home section `Your end-to-end view as you need to see it`, third of three images",
+      "alt": "Ticket Watch for Cooling Loop B after the repair: loop differential pressure back in its approved band, the work marked complete, and all six validation checks passed.",
+      "caption": "...validated recovery when something goes wrong.",
+      "crops": [
+        {
+          "basename": "cooling-validated-recovery",
+          "box": [
+            178,
+            46,
+            1016,
+            632
+          ],
+          "size": "838x586",
+          "widths": [
+            480,
+            640,
+            838
+          ],
+          "use": "The Ticket Watch content area beside the navigation rail and below the application header"
+        }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/cooling-validated-recovery.jpg"
+      ],
+      "notes": "Supplied 2026-12-02 as a chat attachment. The only copy received is a 1024x640 JPEG (named .png), so the crop box is in pixels of that file and the crop is 838 pixels wide; it is shown small. A full-resolution capture would replace it without other changes. OPEN POINT: the view names SAP (an `Open In SAP` button and three Activity entries) and a provider dispatch number; they are shown as captured."
     },
     {
       "status": "active",
@@ -305,197 +405,6 @@
     },
     {
       "status": "active",
-      "deliveryBasename": "orchestration-routing-web-v4",
-      "sourceFilename": "Industrial Data Flow Network.png",
-      "canonicalSpecName": "Industrial Data Flow Network.png",
-      "preservedOriginalPath": "assets/originals/2026-10-approved/Industrial Data Flow Network.png",
-      "originalDimensions": {
-        "width": 1672,
-        "height": 941
-      },
-      "originalBytes": 1887567,
-      "originalSha256": "d5510cbe6e0a5079",
-      "route": "/infinit-flow",
-      "routes": [
-        "/infinit-flow"
-      ],
-      "placement": "/infinit-flow main explanatory illustration",
-      "alt": "Conceptual illustration showing operating context routing through response rules and approvals to people and connected systems, with progress and return evidence converging at a right-hand return junction.",
-      "caption": "Concept illustration",
-      "deliveryFiles": [
-        "public/images/platform/orchestration-routing-web-v4-640.avif",
-        "public/images/platform/orchestration-routing-web-v4-640.webp",
-        "public/images/platform/orchestration-routing-web-v4-960.avif",
-        "public/images/platform/orchestration-routing-web-v4-960.webp",
-        "public/images/platform/orchestration-routing-web-v4-1280.avif",
-        "public/images/platform/orchestration-routing-web-v4-1280.webp",
-        "public/images/platform/orchestration-routing-web-v4-1672.avif",
-        "public/images/platform/orchestration-routing-web-v4-1672.webp",
-        "public/images/platform/orchestration-routing-web-v4.png"
-      ],
-      "notes": "16:9 aspect ratio (1672x941 native). Simplified replacement for orchestration-routing-v3.png with live HTML/SVG labels."
-    },
-    {
-      "status": "active",
-      "deliveryBasename": "manufacturing-compressed-air",
-      "sourceFilename": "manufacturing-compressed-air.webp",
-      "canonicalSpecName": "manufacturing-compressed-air.webp",
-      "preservedOriginalPath": "assets/originals/2026-10-approved/manufacturing-compressed-air.webp",
-      "originalDimensions": {
-        "width": 1024,
-        "height": 640
-      },
-      "originalBytes": 78356,
-      "originalSha256": "b16593fa3b28885d",
-      "route": "/use-cases/manufacturing-compressed-air",
-      "routes": [
-        "/use-cases/manufacturing-compressed-air"
-      ],
-      "placement": "/use-cases/manufacturing-compressed-air introductory visual",
-      "alt": "Concept illustration of a utilities technician holding a tablet and checking a pressure gauge on a vertical air receiver tank beside compressed-air dryers and compressor cabinets.",
-      "caption": "Concept illustration",
-      "deliveryFiles": [
-        "public/images/use-cases/manufacturing-compressed-air-640.avif",
-        "public/images/use-cases/manufacturing-compressed-air-640.webp",
-        "public/images/use-cases/manufacturing-compressed-air-800.avif",
-        "public/images/use-cases/manufacturing-compressed-air-800.webp",
-        "public/images/use-cases/manufacturing-compressed-air-1024.avif",
-        "public/images/use-cases/manufacturing-compressed-air-1024.webp",
-        "public/images/use-cases/manufacturing-compressed-air.webp"
-      ],
-      "notes": "16:10 aspect ratio (1024x640 native). Primary introductory visual for the compressed-air use case."
-    },
-    {
-      "status": "active",
-      "deliveryBasename": "cold-storage-refrigeration-v2",
-      "sourceFilename": "cold-storage-refrigeration-v2.webp",
-      "canonicalSpecName": "cold-storage-refrigeration-v2.webp",
-      "preservedOriginalPath": "assets/originals/2026-10-approved/cold-storage-refrigeration-v2.webp",
-      "originalDimensions": {
-        "width": 1024,
-        "height": 576
-      },
-      "originalBytes": 90322,
-      "originalSha256": "c93d6e5c0bd00ef8",
-      "route": "/use-cases/cold-storage-refrigeration",
-      "routes": [
-        "/use-cases/cold-storage-refrigeration"
-      ],
-      "placement": "/use-cases/cold-storage-refrigeration introductory visual",
-      "alt": "Concept illustration of a refrigeration machinery room with compressor racks, insulated piping, and pressure gauges beside an open doorway into a palletized cold-storage freezer.",
-      "caption": "Concept illustration",
-      "deliveryFiles": [
-        "public/images/use-cases/cold-storage-refrigeration-v2-640.avif",
-        "public/images/use-cases/cold-storage-refrigeration-v2-640.webp",
-        "public/images/use-cases/cold-storage-refrigeration-v2-800.avif",
-        "public/images/use-cases/cold-storage-refrigeration-v2-800.webp",
-        "public/images/use-cases/cold-storage-refrigeration-v2-1024.avif",
-        "public/images/use-cases/cold-storage-refrigeration-v2-1024.webp",
-        "public/images/use-cases/cold-storage-refrigeration-v2.webp"
-      ],
-      "notes": "16:9 aspect ratio (1024x576 native). Primary introductory visual for the cold-storage refrigeration use case; presented as refrigeration context rather than a documented customer installation."
-    },
-    {
-      "status": "active",
-      "deliveryBasename": "municipal-wastewater",
-      "sourceFilename": "municipal-wastewater.webp",
-      "canonicalSpecName": "municipal-wastewater.webp",
-      "preservedOriginalPath": "assets/originals/2026-10-approved/municipal-wastewater.webp",
-      "originalDimensions": {
-        "width": 1024,
-        "height": 640
-      },
-      "originalBytes": 91254,
-      "originalSha256": "8d5b04be1945f643",
-      "route": "/use-cases/municipal-wastewater",
-      "routes": [
-        "/use-cases/municipal-wastewater"
-      ],
-      "placement": "/use-cases/municipal-wastewater introductory visual",
-      "alt": "Concept illustration of a wastewater operator in a hard hat overlooking a concrete lift-station wet well with vertical pumps, discharge piping, and isolation valves.",
-      "caption": "Concept illustration",
-      "deliveryFiles": [
-        "public/images/use-cases/municipal-wastewater-640.avif",
-        "public/images/use-cases/municipal-wastewater-640.webp",
-        "public/images/use-cases/municipal-wastewater-800.avif",
-        "public/images/use-cases/municipal-wastewater-800.webp",
-        "public/images/use-cases/municipal-wastewater-1024.avif",
-        "public/images/use-cases/municipal-wastewater-1024.webp",
-        "public/images/use-cases/municipal-wastewater.webp"
-      ],
-      "notes": "16:10 aspect ratio (1024x640 native). Primary introductory visual for the municipal wastewater lift-station use case."
-    },
-    {
-      "status": "active",
-      "deliveryBasename": "operations-overview",
-      "sourceFilename": "Ops.png",
-      "canonicalSpecName": "Ops.png",
-      "preservedOriginalPath": "assets/originals/2026-11-product-screenshots/Ops.png",
-      "originalDimensions": {
-        "width": 2880,
-        "height": 1800
-      },
-      "originalBytes": 1237460,
-      "originalSha256": "946b268c342b1da2",
-      "route": "/, /platform",
-      "routes": [
-        "/",
-        "/platform"
-      ],
-      "placement": "Home product section; Platform product explorer (Operations overview)",
-      "alt": "Last Mile operations overview showing a global site map, site status, selected-site details and contacts.",
-      "caption": "Operations overview: site status, incoming data and selected-site context in one place.",
-      "deliveryFiles": [
-        "public/images/product-views/operations-overview-640.avif",
-        "public/images/product-views/operations-overview-640.webp",
-        "public/images/product-views/operations-overview-960.avif",
-        "public/images/product-views/operations-overview-960.webp",
-        "public/images/product-views/operations-overview-1280.avif",
-        "public/images/product-views/operations-overview-1280.webp",
-        "public/images/product-views/operations-overview-1920.avif",
-        "public/images/product-views/operations-overview-1920.webp",
-        "public/images/product-views/operations-overview-2880.avif",
-        "public/images/product-views/operations-overview-2880.webp",
-        "public/images/product-views/operations-overview.jpg"
-      ],
-      "notes": "Customer-facing product screenshot with example operating data; audience line `Product screenshot · Example operating data.` Resized only (never upscaled); delivered at 640w, 960w, 1280w, 1920w, and 2880w in AVIF/WebP with a 1440w JPEG fallback by scripts/prepare-product-screenshots.py. Example values are not marketing statistics or customer traction."
-    },
-    {
-      "status": "active",
-      "deliveryBasename": "operations-overview-map",
-      "sourceFilename": "hud.png",
-      "canonicalSpecName": "hud.png",
-      "preservedOriginalPath": "assets/originals/2026-11-product-screenshots/hud.png",
-      "originalDimensions": {
-        "width": 2880,
-        "height": 1800
-      },
-      "originalBytes": 989498,
-      "originalSha256": "9062bea5cf54ddf9",
-      "route": "/infinit-control",
-      "routes": [
-        "/infinit-control"
-      ],
-      "placement": "Infinit-Control shared oversight section",
-      "alt": "Last Mile operations overview in map view showing site status across a world map with the selected site’s details and contacts.",
-      "caption": "Operations overview · Map view with selected-site context.",
-      "deliveryFiles": [
-        "public/images/product-views/operations-overview-map-640.avif",
-        "public/images/product-views/operations-overview-map-640.webp",
-        "public/images/product-views/operations-overview-map-960.avif",
-        "public/images/product-views/operations-overview-map-960.webp",
-        "public/images/product-views/operations-overview-map-1280.avif",
-        "public/images/product-views/operations-overview-map-1280.webp",
-        "public/images/product-views/operations-overview-map-1920.avif",
-        "public/images/product-views/operations-overview-map-1920.webp",
-        "public/images/product-views/operations-overview-map-2880.avif",
-        "public/images/product-views/operations-overview-map-2880.webp",
-        "public/images/product-views/operations-overview-map.jpg"
-      ],
-      "notes": "Customer-facing product screenshot with example operating data; audience line `Product screenshot · Example operating data.` Resized only (never upscaled); delivered at 640w, 960w, 1280w, 1920w, and 2880w in AVIF/WebP with a 1440w JPEG fallback by scripts/prepare-product-screenshots.py. Example values are not marketing statistics or customer traction. Alternative presentation of the same operations overview as Ops.png, not a separate product."
-    },
-    {
-      "status": "active",
       "deliveryBasename": "asset-detail",
       "sourceFilename": "Asset_detail.png",
       "canonicalSpecName": "Asset_detail.png",
@@ -506,28 +415,55 @@
       },
       "originalBytes": 575381,
       "originalSha256": "2185581a34b7cbcc",
-      "route": "/platform, /infinit-control",
+      "route": "/singularity",
       "routes": [
-        "/platform",
-        "/infinit-control"
+        "/singularity"
       ],
-      "placement": "Platform product explorer (Asset detail); Infinit-Control hero",
-      "alt": "Last Mile asset detail showing transformer readings, operating conditions, equipment information and replacement history.",
-      "caption": "Current readings, equipment details, active conditions and replacement history—together in the asset view.",
+      "placement": "Product explorer (Asset detail), on /singularity since 2026-12-02 and on /platform before that. Replaced on the Infinit-Control hero on 2026-12-01 by the transformer decision list crop.",
+      "alt": "Asset detail for Transformer T2 with its condition, current readings and two active conditions.",
+      "caption": null,
+      "crops": [
+        {
+          "basename": "asset-detail",
+          "box": [
+            64,
+            148,
+            2816,
+            1760
+          ],
+          "size": "2752x1612",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1920,
+            2752
+          ],
+          "use": "Content area below the application header"
+        },
+        {
+          "basename": "asset-detail-conditions",
+          "box": [
+            1118,
+            804,
+            1858,
+            1212
+          ],
+          "size": "740x408",
+          "widths": [
+            480,
+            640,
+            740
+          ],
+          "use": "900px and below: the Active Conditions panel"
+        }
+      ],
       "deliveryFiles": [
-        "public/images/product-views/asset-detail-640.avif",
-        "public/images/product-views/asset-detail-640.webp",
-        "public/images/product-views/asset-detail-960.avif",
-        "public/images/product-views/asset-detail-960.webp",
-        "public/images/product-views/asset-detail-1280.avif",
-        "public/images/product-views/asset-detail-1280.webp",
-        "public/images/product-views/asset-detail-1920.avif",
-        "public/images/product-views/asset-detail-1920.webp",
-        "public/images/product-views/asset-detail-2880.avif",
-        "public/images/product-views/asset-detail-2880.webp",
-        "public/images/product-views/asset-detail.jpg"
+        "public/images/product-views/asset-detail.jpg",
+        "public/images/product-views/asset-detail-conditions.jpg"
       ],
-      "notes": "Customer-facing product screenshot with example operating data; audience line `Product screenshot · Example operating data.` Resized only (never upscaled); delivered at 640w, 960w, 1280w, 1920w, and 2880w in AVIF/WebP with a 1440w JPEG fallback by scripts/prepare-product-screenshots.py. Example values are not marketing statistics or customer traction. Recaptured later on 2026-11-22 so its readings (16.3 MVA, 60.6 °C, 82.3 °C) match the corrected Asset_Trend.png for the same transformer and time; replaces the first capture (15.0 MVA, 59.6 °C, 79.0 °C)."
+      "notes": "Customer-facing product screenshot with example operating data; no example-data line is shown on the page (removed sitewide 2026-12-01). Since 2026-12-01 published only as panel-edge crops without the application header (see `crops`); each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Never upscaled. No enlarge control. Example values are not marketing statistics or customer traction. Recaptured later on 2026-11-22 so its readings (16.3 MVA, 60.6 °C, 82.3 °C) match the corrected Asset_Trend.png for the same transformer and time; replaces the first capture (15.0 MVA, 59.6 °C, 79.0 °C)."
     },
     {
       "status": "active",
@@ -541,27 +477,57 @@
       },
       "originalBytes": 436497,
       "originalSha256": "ac2ca527dab2934a",
-      "route": "/platform",
+      "route": "/singularity",
       "routes": [
-        "/platform"
+        "/singularity"
       ],
-      "placement": "Platform product explorer (Equipment trends)",
-      "alt": "Last Mile equipment trend chart showing readings over time, warning thresholds and reported conditions.",
+      "placement": "Product explorer (Asset Trend), on /singularity since 2026-12-02 and on /platform before that",
+      "alt": "Trend chart of Transformer T2’s load, top-oil and hot-spot readings over 24 hours against their warning and breach limits.",
       "caption": null,
-      "deliveryFiles": [
-        "public/images/product-views/equipment-trends-640.avif",
-        "public/images/product-views/equipment-trends-640.webp",
-        "public/images/product-views/equipment-trends-960.avif",
-        "public/images/product-views/equipment-trends-960.webp",
-        "public/images/product-views/equipment-trends-1280.avif",
-        "public/images/product-views/equipment-trends-1280.webp",
-        "public/images/product-views/equipment-trends-1920.avif",
-        "public/images/product-views/equipment-trends-1920.webp",
-        "public/images/product-views/equipment-trends-2880.avif",
-        "public/images/product-views/equipment-trends-2880.webp",
-        "public/images/product-views/equipment-trends.jpg"
+      "crops": [
+        {
+          "basename": "equipment-trends",
+          "box": [
+            64,
+            148,
+            2816,
+            1760
+          ],
+          "size": "2752x1612",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1920,
+            2752
+          ],
+          "use": "Content area below the application header"
+        },
+        {
+          "basename": "equipment-trends-chart",
+          "box": [
+            64,
+            552,
+            2020,
+            1760
+          ],
+          "size": "1956x1208",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1956
+          ],
+          "use": "900px and below: the chart panel with its legend, thresholds and time axis. At phone width its labels are still below the legibility target; the source has no narrower crop that keeps the time axis."
+        }
       ],
-      "notes": "Customer-facing product screenshot with example operating data; audience line `Product screenshot · Example operating data.` Resized only (never upscaled); delivered at 640w, 960w, 1280w, 1920w, and 2880w in AVIF/WebP with a 1440w JPEG fallback by scripts/prepare-product-screenshots.py. Example values are not marketing statistics or customer traction. Corrected capture supplied later on 2026-11-22; it replaces the first Asset_Trend.png, which was withheld because its summary values and reported conditions were inconsistent. Its last readings (16.3 MVA, 60.6 °C, 82.3 °C) match the recaptured Asset_detail.png."
+      "deliveryFiles": [
+        "public/images/product-views/equipment-trends.jpg",
+        "public/images/product-views/equipment-trends-chart.jpg"
+      ],
+      "notes": "Customer-facing product screenshot with example operating data; no example-data line is shown on the page (removed sitewide 2026-12-01). Since 2026-12-01 published only as panel-edge crops without the application header (see `crops`); each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback by scripts/prepare-product-screenshots.py. Never upscaled. No enlarge control. Example values are not marketing statistics or customer traction. Corrected capture supplied later on 2026-11-22; it replaces the first Asset_Trend.png, which was withheld because its summary values and reported conditions were inconsistent. Its last readings (16.3 MVA, 60.6 °C, 82.3 °C) match the recaptured Asset_detail.png."
     },
     {
       "status": "active",
@@ -580,22 +546,50 @@
         "/our-service"
       ],
       "placement": "Our Service Cloud Operations viewer (Site context, default)",
-      "alt": "Last Mile Cloud Operations view showing one connected site’s connectivity, incoming data, support contacts and recent interactions.",
-      "caption": "Site connectivity, incoming data, named contacts and recent interactions in one working view.",
-      "deliveryFiles": [
-        "public/images/product-views/cloud-operations-site-context-640.avif",
-        "public/images/product-views/cloud-operations-site-context-640.webp",
-        "public/images/product-views/cloud-operations-site-context-960.avif",
-        "public/images/product-views/cloud-operations-site-context-960.webp",
-        "public/images/product-views/cloud-operations-site-context-1280.avif",
-        "public/images/product-views/cloud-operations-site-context-1280.webp",
-        "public/images/product-views/cloud-operations-site-context-1920.avif",
-        "public/images/product-views/cloud-operations-site-context-1920.webp",
-        "public/images/product-views/cloud-operations-site-context-2880.avif",
-        "public/images/product-views/cloud-operations-site-context-2880.webp",
-        "public/images/product-views/cloud-operations-site-context.jpg"
+      "alt": "Cloud Operations view of one connected site with its connectivity, named contacts and incoming data.",
+      "caption": null,
+      "crops": [
+        {
+          "basename": "cloud-operations-site-context",
+          "box": [
+            24,
+            106,
+            2880,
+            1692
+          ],
+          "size": "2856x1586",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1920,
+            2856
+          ],
+          "use": "Content area below the application header and above the shell bar"
+        },
+        {
+          "basename": "cloud-operations-site-footprint",
+          "box": [
+            2080,
+            106,
+            2880,
+            1050
+          ],
+          "size": "800x944",
+          "widths": [
+            480,
+            640,
+            800
+          ],
+          "use": "900px and below: the Site Footprint panel through its contacts"
+        }
       ],
-      "notes": "Internal Last Mile Cloud Operations team view with example operating data; audience line `Last Mile Cloud Operations team view · Example operating data.` The public delivery files are cropped to the top 1692 of 1800 rows to remove the administrative shortcut and shell bar; the uncropped original is preserved outside public/ and is never served. The enlarged viewer uses the same cropped files."
+      "deliveryFiles": [
+        "public/images/product-views/cloud-operations-site-context.jpg",
+        "public/images/product-views/cloud-operations-site-footprint.jpg"
+      ],
+      "notes": "Internal Last Mile Cloud Operations team view with example operating data; identified on the page by the group label `Last Mile Cloud Operations team views`; no example-data line is shown (removed sitewide 2026-12-01). The public files are crops that stop above row 1692 of 1800, which removes the administrative shortcut and shell bar, and since 2026-12-01 also leave out the application header (see `crops`); the original is preserved outside public/ and is never served. The earlier list-style caption and the enlarge control are removed."
     },
     {
       "status": "active",
@@ -614,22 +608,562 @@
         "/our-service"
       ],
       "placement": "Our Service Cloud Operations viewer (Connected sites)",
-      "alt": "Last Mile Cloud Operations view showing connected-site health, open issues and incoming data.",
-      "caption": "A shared view of connected sites, open issues and platform telemetry.",
-      "deliveryFiles": [
-        "public/images/product-views/cloud-operations-connected-sites-640.avif",
-        "public/images/product-views/cloud-operations-connected-sites-640.webp",
-        "public/images/product-views/cloud-operations-connected-sites-960.avif",
-        "public/images/product-views/cloud-operations-connected-sites-960.webp",
-        "public/images/product-views/cloud-operations-connected-sites-1280.avif",
-        "public/images/product-views/cloud-operations-connected-sites-1280.webp",
-        "public/images/product-views/cloud-operations-connected-sites-1920.avif",
-        "public/images/product-views/cloud-operations-connected-sites-1920.webp",
-        "public/images/product-views/cloud-operations-connected-sites-2880.avif",
-        "public/images/product-views/cloud-operations-connected-sites-2880.webp",
-        "public/images/product-views/cloud-operations-connected-sites.jpg"
+      "alt": "Cloud Operations view of connected sites with their open issues listed beside the globe.",
+      "caption": null,
+      "crops": [
+        {
+          "basename": "cloud-operations-connected-sites",
+          "box": [
+            24,
+            132,
+            2856,
+            1692
+          ],
+          "size": "2832x1560",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1920,
+            2832
+          ],
+          "use": "Content area below the application header and above the shell bar"
+        },
+        {
+          "basename": "cloud-operations-open-issues",
+          "box": [
+            24,
+            132,
+            676,
+            960
+          ],
+          "size": "652x828",
+          "widths": [
+            480,
+            652
+          ],
+          "use": "900px and below: the top of the Open Issues list"
+        }
       ],
-      "notes": "Internal Last Mile Cloud Operations team view with example operating data; audience line `Last Mile Cloud Operations team view · Example operating data.` The public delivery files are cropped to the top 1692 of 1800 rows to remove the administrative shortcut and shell bar; the uncropped original is preserved outside public/ and is never served. The enlarged viewer uses the same cropped files."
+      "deliveryFiles": [
+        "public/images/product-views/cloud-operations-connected-sites.jpg",
+        "public/images/product-views/cloud-operations-open-issues.jpg"
+      ],
+      "notes": "Internal Last Mile Cloud Operations team view with example operating data; identified on the page by the group label `Last Mile Cloud Operations team views`; no example-data line is shown (removed sitewide 2026-12-01). The public files are crops that stop above row 1692 of 1800, which removes the administrative shortcut and shell bar, and since 2026-12-01 also leave out the application header (see `crops`); the original is preserved outside public/ and is never served. The earlier list-style caption and the enlarge control are removed."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-operations-overview",
+      "sourceFilename": "website-lc1-operations-overview.png",
+      "canonicalSpecName": "LC1",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc1-operations-overview.png",
+      "originalDimensions": {
+        "width": 2880,
+        "height": 1800
+      },
+      "originalBytes": 1136470,
+      "originalSha256": "7ae4faf6aaaf43ba",
+      "route": "/how-it-works, /",
+      "routes": [
+        "/how-it-works",
+        "/"
+      ],
+      "placement": "Transformer walkthrough, chapter 1, default view (Operations overview); Home `Your end-to-end view` section, first image (`transformer-operations-dashboard`, which was also the Platform hero until 2026-12-02)",
+      "alt": "Transformer T2’s thermal breach is the first open issue in the operations overview, opened at 2:11 PM for the Wichita substation.",
+      "caption": "With T1 out for maintenance, T2 is carrying nearly its full load. Fan bank B loses output at 1:07 PM. At 2:10 PM, the hot-spot rule flags T2 as critical.",
+      "crops": [
+        {
+          "basename": "transformer-operations-overview",
+          "box": [
+            502,
+            130,
+            2856,
+            1010
+          ],
+          "size": "2354x880",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1920,
+            2354
+          ],
+          "use": "Open Issues list (top) with the Global Overview panel"
+        },
+        {
+          "basename": "transformer-open-issue",
+          "box": [
+            502,
+            130,
+            1102,
+            438
+          ],
+          "size": "600x308",
+          "widths": [
+            480,
+            600
+          ],
+          "use": "Phone crop: the Transformer T2 issue alone"
+        },
+        {
+          "basename": "transformer-operations-dashboard",
+          "box": [
+            502,
+            130,
+            2856,
+            1776
+          ],
+          "size": "2354x1646",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1920,
+            2354
+          ],
+          "use": "Platform hero (2026-12-01): the whole content area, without the navigation rail and application header"
+        },
+        {
+          "basename": "transformer-operations-globe",
+          "box": [
+            1480,
+            130,
+            2480,
+            1010
+          ],
+          "size": "1000x880",
+          "widths": [
+            480,
+            640,
+            1000
+          ],
+          "use": "Platform hero at 900px and below: the globe with the Transformer T2 callout"
+        }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-operations-overview.jpg",
+        "public/images/product-views/transformer-open-issue.jpg",
+        "public/images/product-views/transformer-operations-dashboard.jpg",
+        "public/images/product-views/transformer-operations-globe.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. Published only as crops cut on panel edges by scripts/prepare-product-screenshots.py --incident; each crop is delivered at the listed widths in AVIF and WebP as `{basename}-{width}.{avif,webp}` plus the listed JPEG fallback. The full capture is not published. The capture was taken at 2:12 PM; the rule fired at 2:10 PM."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-workflow-rules",
+      "sourceFilename": "website-lc2-infinite-flow.png",
+      "canonicalSpecName": "LC2",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc2-infinite-flow.png",
+      "originalDimensions": {
+        "width": 2880,
+        "height": 1800
+      },
+      "originalBytes": 659497,
+      "originalSha256": "216bdca0c1b97723",
+      "route": "/how-it-works, /infinit-flow, /",
+      "routes": [
+        "/how-it-works",
+        "/infinit-flow",
+        "/"
+      ],
+      "placement": "Transformer walkthrough, chapter 1, second view (Power distribution workflow); Infinit-Flow coordinated response routing introduction; Home `Your end-to-end view` section, second image (`transformer-flow-designer`)",
+      "alt": "In the power distribution workflow, Transformer T2’s readings trigger the hot-spot rule and then the top-oil rule while Transformer T1 is paused.",
+      "caption": "The power distribution workflow shows T1 paused, T2 under load, and both temperature rules firing. The hot-spot rule triggers first at 2:10 PM. The top-oil rule follows at 2:12 PM.",
+      "crops": [
+        {
+          "basename": "transformer-workflow-rules",
+          "box": [
+            985,
+            212,
+            1788,
+            798
+          ],
+          "size": "803x586",
+          "widths": [
+            480,
+            640,
+            803
+          ],
+          "use": "T1 and T2 asset steps with the hot-spot and top-oil rule steps (walkthrough; Infinit-Flow at 900px and below)"
+        },
+        {
+          "basename": "transformer-workflow-canvas",
+          "box": [
+            502,
+            204,
+            1786,
+            1322
+          ],
+          "size": "1284x1118",
+          "widths": [
+            480,
+            640,
+            960,
+            1284
+          ],
+          "use": "Infinit-Flow main image from 2026-12-01: the designer canvas from its inputs through its rules, with the legend. It stops before the Act And Tell column and above the execution trace, which name a third-party ticket system."
+        },
+        {
+          "basename": "transformer-flow-designer",
+          "box": [
+            502,
+            130,
+            2856,
+            1776
+          ],
+          "size": "2354x1646",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1920,
+            2354
+          ],
+          "use": "Home `Your end-to-end view` section from 2026-12-02: the whole content area beside the navigation rail and below the application header. Shown small and, when selected, at full resolution in a modal."
+        }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-flow-designer.jpg",
+        "public/images/product-views/transformer-workflow-canvas.jpg",
+        "public/images/product-views/transformer-workflow-rules.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. The filename's `infinite` spelling is the supplied name and is kept. The crop is a region of the workflow canvas, which has no panel edge there: neighbouring paths and the top of the next asset step are cut at the edges. It excludes the navigation, the properties pane, the execution trace, and the step that names a third-party ticket system. On /infinit-flow the caption is `The power distribution workflow connects T2’s readings to the rules that open a ticket and notify the on-call operator.` EXCEPTION, directed 2026-12-02: `transformer-flow-designer` on Home keeps the right-hand side of the capture. It shows the step that opens a ticket in a named third-party ticket system (canvas and execution trace) and the step text `To Infinite Control`, which differs from the product name Infinit-Control. Both are legible in the full-resolution modal. Confirm before public release."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-selected-ticket",
+      "sourceFilename": "website-lc3-ticket-watch-list.png",
+      "canonicalSpecName": "LC3",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc3-ticket-watch-list.png",
+      "originalDimensions": {
+        "width": 2880,
+        "height": 1800
+      },
+      "originalBytes": 560911,
+      "originalSha256": "eac2a05df9ce8b08",
+      "route": "/how-it-works",
+      "routes": [
+        "/how-it-works"
+      ],
+      "placement": "Transformer walkthrough, chapter 2, second view (Ticket Watch)",
+      "alt": "Ticket INC0012107 shows the affected transformer, the hot-spot rule that opened it, the on-call operator, and the latest load and temperature readings.",
+      "caption": "The on-call operator can see the affected transformer, the rule that opened the ticket, and the latest load and temperature readings in one place.",
+      "crops": [
+        {
+          "basename": "transformer-selected-ticket",
+          "box": [
+            502,
+            1122,
+            2022,
+            1776
+          ],
+          "size": "1520x654",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1520
+          ],
+          "use": "Selected Ticket panel"
+        }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-selected-ticket.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. The crop excludes the toolbar, which names a third-party ticket system, and the other ticket rows. Open point: inside this panel the `Opened By` value reads `Infinite Flow · Power Distribution`, which differs from the public product name Infinit-Flow. It cannot be removed without cutting into the panel or altering the capture, so it is shown as captured."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-temperature-trend",
+      "sourceFilename": "website-lc4-ticket-detail.png",
+      "canonicalSpecName": "LC4",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc4-ticket-detail.png",
+      "originalDimensions": {
+        "width": 2880,
+        "height": 1800
+      },
+      "originalBytes": 588642,
+      "originalSha256": "2ce52e080cfb1841",
+      "route": "/how-it-works",
+      "routes": [
+        "/how-it-works"
+      ],
+      "placement": "Transformer walkthrough, chapter 2, default view (Ticket and temperature trend)",
+      "alt": "T2’s hot-spot and top-oil temperatures climb after fan bank B stops and cross their limits before the ticket is escalated.",
+      "caption": "The workflow opens INC0012107 and pages Owen Pike at 2:11 PM. He acknowledges the ticket at 2:17 PM and escalates it for a crew decision at 2:19 PM.",
+      "crops": [
+        {
+          "basename": "transformer-temperature-trend",
+          "box": [
+            502,
+            514,
+            2022,
+            1134
+          ],
+          "size": "1520x620",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1520
+          ],
+          "use": "Temperatures, Last 3 Hours panel"
+        }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-temperature-trend.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. The crop excludes the application header, which names a third-party ticket system."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-decision-list",
+      "sourceFilename": "website-lc5-control-summary.png",
+      "canonicalSpecName": "LC5",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc5-control-summary.png",
+      "originalDimensions": {
+        "width": 2880,
+        "height": 1800
+      },
+      "originalBytes": 561673,
+      "originalSha256": "d0438b1783ae0012",
+      "route": "/how-it-works, /infinit-control",
+      "routes": [
+        "/how-it-works",
+        "/infinit-control"
+      ],
+      "placement": "Transformer walkthrough, chapter 3, second view (Leadership decision list); Infinit-Control hero",
+      "alt": "The T2 thermal breach is first in the decision list, marked P1 Critical, with ticket INC0012107 and the 18,400 customers served by feeders F1–F4 as its potential impact.",
+      "caption": "Leadership sees the T2 thermal breach at the top of the decision list. The same ticket connects the priority, potential impact, and recommended response.",
+      "crops": [
+        {
+          "basename": "transformer-decision-list",
+          "box": [
+            502,
+            314,
+            2384,
+            934
+          ],
+          "size": "1882x620",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1882
+          ],
+          "use": "Open Issues, Decision Needed panel through the Impact column (walkthrough)"
+        },
+        {
+          "basename": "transformer-decision-queue",
+          "box": [
+            502,
+            314,
+            1844,
+            934
+          ],
+          "size": "1342x620",
+          "widths": [
+            480,
+            640,
+            960,
+            1342
+          ],
+          "use": "The same panel through the Ticket column (Infinit-Control hero; 900px and below in the walkthrough, where its text is slightly under the legibility target at phone width)"
+        },
+        {
+          "basename": "transformer-decision-priority",
+          "box": [
+            502,
+            314,
+            1586,
+            934
+          ],
+          "size": "1084x620",
+          "widths": [
+            480,
+            640,
+            960,
+            1084
+          ],
+          "use": "The same panel through the Priority column (Infinit-Control hero at 900px and below)"
+        },
+        {
+          "basename": "transformer-control-overview",
+          "box": [
+            502,
+            130,
+            2856,
+            1776
+          ],
+          "size": "2354x1646",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1920,
+            2354
+          ],
+          "use": "Infinit-Control hero from 2026-12-01: the whole content area, without the navigation rail and application header, drawn up to 640px wide. Unlike the walkthrough crops it includes the summary cards, including Average Confidence."
+        }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-control-overview.jpg",
+        "public/images/product-views/transformer-decision-list.jpg",
+        "public/images/product-views/transformer-decision-queue.jpg",
+        "public/images/product-views/transformer-decision-priority.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. Both crops are cut on a column rule, so the per-issue Confidence and Rec. Action columns are not shown, and neither is the dashboard's separate Average Confidence figure. The 18,400 customers are those served by feeders F1–F4; the capture does not show a loss of power."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-recommended-action",
+      "sourceFilename": "website-lc6-control-issue-detail.png",
+      "canonicalSpecName": "LC6",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc6-control-issue-detail.png",
+      "originalDimensions": {
+        "width": 2880,
+        "height": 1800
+      },
+      "originalBytes": 632556,
+      "originalSha256": "20fd1f2f8a75004a",
+      "route": "/, /how-it-works",
+      "routes": [
+        "/",
+        "/how-it-works"
+      ],
+      "placement": "Home Inside Last Mile section; Transformer walkthrough, chapter 3, default view (Crew recommendation)",
+      "alt": "Last Mile recommends dispatching Crew 2 to restore fan bank B, with 91% confidence and three supporting reasons.",
+      "caption": "Infinit-Control recommends Crew 2 with 91% confidence. The crew has the cooling-system skills and fan-motor parts for the job. Crew 2 is assigned at 2:31 PM and arrives at 2:49 PM.",
+      "crops": [
+        {
+          "basename": "transformer-recommended-action",
+          "box": [
+            1670,
+            234,
+            2856,
+            706
+          ],
+          "size": "1186x472",
+          "widths": [
+            480,
+            640,
+            960,
+            1186
+          ],
+          "use": "Recommended Action panel (Home)"
+        },
+        {
+          "basename": "transformer-recommended-action-compact",
+          "box": [
+            1670,
+            320,
+            2650,
+            706
+          ],
+          "size": "980x386",
+          "widths": [
+            480,
+            640,
+            980
+          ],
+          "use": "Home phone crop: score, recommendation and reasons, below the panel's title bar"
+        },
+        {
+          "basename": "transformer-crew-recommendation",
+          "box": [
+            1670,
+            234,
+            2856,
+            1124
+          ],
+          "size": "1186x890",
+          "widths": [
+            480,
+            640,
+            960,
+            1186
+          ],
+          "use": "Recommended Action panel with the Crew 2 card (walkthrough)"
+        }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-recommended-action.jpg",
+        "public/images/product-views/transformer-recommended-action-compact.jpg",
+        "public/images/product-views/transformer-crew-recommendation.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. The 91 % figure is the confidence shown for this crew recommendation. The Home figure has no caption and no example-data line. The pictured Assign Crew 2 button is part of the image and is not a website control."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "transformer-verified-repair",
+      "sourceFilename": "website-lc7-validated-fix.png",
+      "canonicalSpecName": "LC7",
+      "preservedOriginalPath": "assets/originals/2026-12-transformer-incident/website-lc7-validated-fix.png",
+      "originalDimensions": {
+        "width": 2880,
+        "height": 1800
+      },
+      "originalBytes": 747301,
+      "originalSha256": "d105b101b05da987",
+      "route": "/how-it-works, /infinit-control",
+      "routes": [
+        "/how-it-works",
+        "/infinit-control"
+      ],
+      "placement": "Transformer walkthrough, chapter 4 (Temperatures chart with Validation Checks); Infinit-Control work status versus operating result",
+      "alt": "After fan bank B returns to full output, T2’s hot-spot and top-oil temperatures fall below their warning levels.",
+      "caption": null,
+      "crops": [
+        {
+          "basename": "transformer-verified-repair",
+          "box": [
+            502,
+            398,
+            2022,
+            998
+          ],
+          "size": "1520x600",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1520
+          ],
+          "use": "Temperatures panel"
+        },
+        {
+          "basename": "transformer-validation-checks",
+          "box": [
+            502,
+            1312,
+            2022,
+            1776
+          ],
+          "size": "1520x464",
+          "widths": [
+            480,
+            640,
+            960,
+            1280,
+            1520
+          ],
+          "use": "Validation Checks panel (walkthrough only)"
+        }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/transformer-verified-repair.jpg",
+        "public/images/product-views/transformer-validation-checks.jpg"
+      ],
+      "notes": "Transformer T2 incident capture with example operating data. 127.7 °C is the observed hot-spot peak; 128.5 °C is the projection if the fault had continued. The ticket closed at 5:09 PM and the capture was taken at 5:16 PM. The crops exclude the header and the activity list, which name a third-party ticket system. The amber Compromised strip in the capture is not published; the remaining T2 status is stated in HTML as Amber."
     }
   ],
   "reservedAssets": [
@@ -803,6 +1337,123 @@
       "originalSha256": "50578610ee0289be",
       "displayedOn": [],
       "notes": "Superseded on 2026-11-22 on /infinit-control by the product screenshot operations-overview-map (shared oversight section). Delivery files under public/images/platform/mission-control-v2* are no longer referenced by any route."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "semantic-operating-record-v3.png",
+      "preservedOriginalPath": "assets/originals/2026-10-approved/semantic-operating-record-v3.png",
+      "originalDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "originalBytes": 2044473,
+      "originalSha256": "e6191b18615d17f7",
+      "displayedOn": [],
+      "notes": "Concept illustration. Replaced on /singularity on 2026-12-01 by the Trend Chart image. Delivery files under public/images/platform/semantic-operating-record-v3* are no longer referenced by any route."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "Industrial Data Flow Network.png",
+      "preservedOriginalPath": "assets/originals/2026-10-approved/Industrial Data Flow Network.png",
+      "originalDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "originalBytes": 1887567,
+      "originalSha256": "d5510cbe6e0a5079",
+      "displayedOn": [],
+      "notes": "Concept illustration (orchestration-routing-web-v4). Replaced on /infinit-flow on 2026-12-01 by the LC2 workflow canvas crop. Delivery files under public/images/platform/orchestration-routing-web-v4* are no longer referenced by any route."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "Futuristic Factory-to-AI Data Pipeline.png",
+      "preservedOriginalPath": "assets/originals/2026-10-approved/Futuristic Factory-to-AI Data Pipeline.png",
+      "originalDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "originalBytes": 2031717,
+      "originalSha256": "4aeaa09d6c823339",
+      "displayedOn": [],
+      "notes": "Concept illustration (signal-handoff-web-v3). Replaced on /infinit-signal on 2026-12-01 by the Signal Overview product capture. Delivery files under public/images/platform/signal-handoff-web-v3* are no longer referenced by any route."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "Ops.png",
+      "preservedOriginalPath": "assets/originals/2026-11-product-screenshots/Ops.png",
+      "originalDimensions": {
+        "width": 2880,
+        "height": 1800
+      },
+      "originalBytes": 1237460,
+      "originalSha256": "946b268c342b1da2",
+      "displayedOn": [],
+      "notes": "Operations overview, globe view. Removed from the Platform tour on 2026-12-01 when the Platform hero took the LC1 operations overview and the tour was reduced to Asset Detail and Asset Trend. Unpublished in src/app/content/productViews.ts and scripts/prepare-product-screenshots.py, so its delivery files (operations-overview*, operations-overview-globe*) are no longer in public/. To restore it, set published to true in both places and run the script."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "last-mile-platform-overview-placemat.jpg",
+      "preservedOriginalPath": "assets/originals/2026-10-approved/last-mile-platform-overview-placemat.jpg",
+      "originalDimensions": {
+        "width": 1024,
+        "height": 625
+      },
+      "originalBytes": 393706,
+      "originalSha256": "32d1c0e750c637a1",
+      "displayedOn": [],
+      "notes": "Platform overview illustration and its four mobile detail crops. The collapsed Platform section `How the four products work together` that held them was removed on 2026-12-01. Delivery files under public/images/platform/platform-overview-illustration* and platform-overview-crop-* are no longer referenced by any route; they were left in place because scripts/optimize-approved-imagery.py still lists them."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "hud.png",
+      "preservedOriginalPath": "assets/originals/2026-11-product-screenshots/hud.png",
+      "originalDimensions": {
+        "width": 2880,
+        "height": 1800
+      },
+      "originalBytes": 989498,
+      "originalSha256": "9062bea5cf54ddf9",
+      "displayedOn": [],
+      "notes": "Operations overview, map view. Removed from /infinit-control on 2026-12-01 with its section, because it repeated the operations overview. Unpublished in src/app/content/productViews.ts and scripts/prepare-product-screenshots.py, so its delivery files (operations-overview-map*) are no longer in public/. To restore it, set published to true in both places and run the script."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "manufacturing-compressed-air.webp",
+      "preservedOriginalPath": "assets/originals/2026-10-approved/manufacturing-compressed-air.webp",
+      "originalDimensions": {
+        "width": 1024,
+        "height": 640
+      },
+      "originalBytes": 78356,
+      "originalSha256": "b16593fa3b28885d",
+      "displayedOn": [],
+      "notes": "Introduction photograph of the standalone use-case page, retired on 2026-12-02 when the use cases moved onto the Industries tabs. Delivery files under public/images/use-cases/manufacturing-compressed-air* are no longer referenced by any route."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "cold-storage-refrigeration-v2.webp",
+      "preservedOriginalPath": "assets/originals/2026-10-approved/cold-storage-refrigeration-v2.webp",
+      "originalDimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "originalBytes": 90322,
+      "originalSha256": "c93d6e5c0bd00ef8",
+      "displayedOn": [],
+      "notes": "Introduction photograph of the standalone use-case page, retired on 2026-12-02 when the use cases moved onto the Industries tabs. Delivery files under public/images/use-cases/cold-storage-refrigeration-v2* are no longer referenced by any route."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "municipal-wastewater.webp",
+      "preservedOriginalPath": "assets/originals/2026-10-approved/municipal-wastewater.webp",
+      "originalDimensions": {
+        "width": 1024,
+        "height": 640
+      },
+      "originalBytes": 91254,
+      "originalSha256": "8d5b04be1945f643",
+      "displayedOn": [],
+      "notes": "Introduction photograph of the standalone use-case page, retired on 2026-12-02 when the use cases moved onto the Industries tabs. Delivery files under public/images/use-cases/municipal-wastewater* are no longer referenced by any route."
     }
   ]
 }

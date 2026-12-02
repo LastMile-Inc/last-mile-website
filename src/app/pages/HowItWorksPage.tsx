@@ -1,9 +1,12 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { SEO } from "@/app/components/SEO";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { PageIntro, ClosingCTA } from "@/app/components/makeover/SiteShell";
+import { ProductViewExplorer, ProductViewFigure } from "@/app/components/makeover/ProductViews";
+import { PageIntro } from "@/app/components/makeover/SiteShell";
+import { incidentChapters, incidentViews } from "@/app/content/transformerIncident";
 import "@/styles/how-it-works-ring.css";
 import "@/styles/supporting-pages.css";
+import "@/styles/transformer-incident.css";
 
 type RingStage = {
   number: string;
@@ -127,68 +130,17 @@ const ringStages: RingStage[] = [
   },
 ];
 
-const steps = [
-  {
-    id: "01",
-    stages: "EVIDENCE + UNDERSTAND",
-    title: "Start with the whole story.",
-    text: "A reading has changed. What does it mean for the equipment, the people, and the work depending on it? Bring the current conditions and useful history together before choosing the next step.",
-    example: "A required cooling pump has not started, even though room temperature remains within range. Your team connects the pump readings, cooling dependencies, and recent service history to understand the loss of protection.",
-    proof: "The question: What needs our attention, and why?",
-    card: {
-      bar: "OPERATING RECORD · COOLING LOOP B",
-      badge: "1. Evidence · 2. Understand",
-      heading: "Connect the warning to the equipment and history",
-      rows: [
-        ["Signal source", "BMS and historian pump readings checked by Infinit-Signal"],
-        ["Equipment context", "Cooling Loop B secondary chilled-water pump (CHWP-02) and protected room"],
-        ["Operating history", "Recent valve and pump activity linked in Singularity"],
-      ],
-      footerLabel: "Products in play:",
-      footerValue: "Infinit-Signal + Singularity",
-    },
-  },
-  {
-    id: "02",
-    stages: "DECIDE + COORDINATE + ACT",
-    title: "Make the next move clear.",
-    text: "Agree on the response. Give it an owner. Carry it out within your operating rules, with the right approvals and a shared view of progress.",
-    example: "The responsible person reviews the proposed cooling response. The team knows who is taking action, what has been approved, and what happens next.",
-    proof: "The question: Who is doing what, with whose approval?",
-    card: {
-      bar: "COORDINATED RESPONSE · OWNER & APPROVALS",
-      badge: "3. Decide · 4. Coordinate · 5. Act",
-      heading: "Route the work while keeping responsibility and approvals clear",
-      rows: [
-        ["Responsible owner", "Shift facilities lead assigned to the active response"],
-        ["Required approval", "Physical equipment work held for facility authorization"],
-        ["Connected systems", "Work order and service dispatch updates synchronized with the maintenance record"],
-      ],
-      footerLabel: "Products in play:",
-      footerValue: "Infinit-Flow + Infinit-Control",
-    },
-  },
-  {
-    id: "03",
-    stages: "VERIFY",
-    title: "Let the operation prove the result.",
-    text: "After the action, check the operating evidence. The result should be visible in the equipment’s performance, with a clear record of the response that led there.",
-    example: "After the work, the team checks pump operation, pressure, temperature, and the required stability period to establish whether cooling protection has been restored.",
-    proof: "The question: What tells us the response worked?",
-    card: {
-      bar: "OUTCOME VERIFICATION · EQUIPMENT READINGS",
-      badge: "6. Verify",
-      heading: "Separate work completion from confirmed recovery",
-      rows: [
-        ["Work milestone", "Pump inspection and service work recorded as complete"],
-        ["Readings after work", "Pump operation, flow, differential pressure, and supply temperature checked over the stability period"],
-        ["Recorded outcome", "Cooling protection confirmed only when current valid readings stay in range"],
-      ],
-      footerLabel: "Reference scenario:",
-      footerValue: "Data Center Cooling Redundancy",
-    },
-  },
-];
+const chapterSizes = "(max-width: 800px) calc(100vw - 40px), (max-width: 1020px) calc(100vw - 74px), 972px";
+const repairChartSizes = "(max-width: 640px) calc(100vw - 40px), (max-width: 1150px) calc(100vw - 138px), 1100px";
+const repairChecksSizes = "(max-width: 1020px) calc(100vw - 138px), 560px";
+
+/** What the ticket record shows after the repair, in the order it happened. */
+const repairRecord = [
+  ["3:14 PM", "Fan bank B restored to 100% output."],
+  ["5:04 PM", "The 30-minute stability check passed."],
+  ["5:07 PM", "Owen Pike confirmed the repair."],
+  ["5:09 PM", "Ticket INC0012107 closed, 2 hours 58 minutes after opening."],
+] as const;
 
 export function HowItWorksPage() {
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -233,7 +185,7 @@ export function HowItWorksPage() {
             <a className="button" href="/demo">
               Request a demo <ArrowUpRight size={18} />
             </a>
-            <a className="text-link" href="#follow-the-response">
+            <a className="text-link" href="#transformer-incident">
               Follow one issue <ArrowRight size={18} />
             </a>
           </div>
@@ -401,60 +353,107 @@ export function HowItWorksPage() {
           </div>
         </section>
 
-        <section id="follow-the-response" className="walkthrough wrap section-space">
-          <div className="section-top">
-            <div>
-              <p className="eyebrow">WATCH THE AOL IN ACTION</p>
-              <h2>Use Case: Follow this cooling issue.</h2>
-            </div>
-          </div>
-          {steps.map((step) => (
-            <article className="walkthrough-row" key={step.id}>
-              <div>
-                <p className="eyebrow">
-                  {step.id} / {step.stages}
-                </p>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-                <div className="scenario-note">
-                  <span>IN THIS EXAMPLE</span>
-                  <p>{step.example}</p>
-                </div>
-                <strong>{step.proof}</strong>
+        <section
+          id="transformer-incident"
+          className="lm-incident wrap section-space"
+          aria-labelledby="transformer-incident-title"
+        >
+          {/* Earlier links to this position on the page used this name. */}
+          <span id="follow-the-response" className="lm-incident-alias" />
+          <header className="lm-incident-intro">
+            <p className="eyebrow">INSIDE THE PLATFORM</p>
+            <h2 id="transformer-incident-title">
+              Follow a transformer incident from warning to verified repair.
+            </h2>
+            <p className="lm-incident-lead">
+              Transformer T1 is out for planned maintenance. T2 is carrying
+              nearly its full rated load when one of its cooling fan banks
+              fails. Follow the readings, the crew decision, and the checks
+              that let the operator close the ticket.
+            </p>
+          </header>
+
+          {incidentChapters.map((chapter, index) => (
+            <article
+              className="lm-incident-chapter"
+              key={chapter.id}
+              aria-labelledby={`incident-chapter-${chapter.id}`}
+            >
+              <div className="lm-incident-chapter-head">
+                <p className="eyebrow">CHAPTER {index + 1}</p>
+                <h3 id={`incident-chapter-${chapter.id}`}>{chapter.title}</h3>
               </div>
-              <div className="lm-supporting-card" aria-label={step.card.heading}>
-                <div className="lm-supporting-card__bar">
-                  <span>{step.card.bar}</span>
-                  <span className="lm-supporting-card__badge">{step.card.badge}</span>
-                </div>
-                <div className="lm-supporting-card__body">
-                  <h4 className="lm-supporting-card__title">{step.card.heading}</h4>
-                  <ul className="lm-supporting-card__rows">
-                    {step.card.rows.map(([label, value]) => (
-                      <li key={label}>
-                        <span>{label}</span>
-                        <strong>{value}</strong>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="lm-supporting-card__footer">
-                  <span>
-                    <strong>{step.card.footerLabel}</strong> {step.card.footerValue}
-                  </span>
-                  <a className="text-link" href="/use-cases/data-center-cooling">
-                    Explore cooling reference <ArrowRight size={15} />
-                  </a>
-                </div>
-              </div>
+              <ProductViewExplorer
+                views={chapter.views}
+                label={`Views for chapter ${index + 1}: ${chapter.title}`}
+                sizes={chapterSizes}
+              />
             </article>
           ))}
-        </section>
 
-        <ClosingCTA
-          title="Bring your team’s next question."
-          text="Let’s walk through how a response could work in your operation."
-        />
+          <article
+            className="lm-incident-chapter lm-incident-chapter--verify"
+            aria-labelledby="incident-chapter-verify"
+          >
+            <div className="lm-incident-chapter-head">
+              <p className="eyebrow">CHAPTER 4</p>
+              <h3 id="incident-chapter-verify">
+                Verify the repair before closing the ticket
+              </h3>
+            </div>
+
+            {/* The one wide image on the page: both curves have to be followed across time. */}
+            <ProductViewFigure
+              view={incidentViews.verifiedRepair}
+              className="lm-incident-chart"
+              sizes={repairChartSizes}
+            />
+
+            <div className="lm-incident-outcome">
+              <p className="lm-incident-outcome-copy">
+                Crew 2 replaced the failed run contactor on fan motor 2B. Fan
+                bank B returned to full output at 3:14 PM. T2’s hot-spot peaked
+                at 127.7 °C. The earlier projection if the fault continued was
+                128.5 °C. After the repair, both temperatures fell below their
+                warning levels and stayed there for 30 minutes.
+              </p>
+              <ol className="lm-incident-record" aria-label="Outcome record">
+                {repairRecord.map(([time, event]) => (
+                  <li key={time}>
+                    <span className="lm-incident-record-time">{time}</span>
+                    <span>{event}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="lm-incident-close">
+              {/* Left out on phones, where the table is too wide to read; the record above states the same checks. */}
+              <ProductViewFigure
+                view={incidentViews.validationChecks}
+                className="lm-incident-checks"
+                sizes={repairChecksSizes}
+              />
+              <div className="lm-incident-status">
+                <dl aria-label="Where things stood when the ticket closed">
+                  <div>
+                    <dt>Ticket INC0012107</dt>
+                    <dd>Closed</dd>
+                  </div>
+                  <div>
+                    <dt>Transformer T2</dt>
+                    <dd>Amber</dd>
+                  </div>
+                </dl>
+                <p>
+                  The cooling fault was resolved. T2 remained amber because T1
+                  was still out for maintenance and T2 was still carrying nearly
+                  its full load.
+                </p>
+              </div>
+            </div>
+          </article>
+        </section>
       </main>
     </>
   );

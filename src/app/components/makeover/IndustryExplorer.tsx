@@ -1,13 +1,66 @@
-import { Factory, Server, Snowflake, ArrowUpRight, ArrowRight } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Droplets, Factory, Server, Snowflake } from "lucide-react";
+import { OperatingUseCaseBody } from "@/app/components/OperatingUseCaseBody";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/app/components/ui/tabs";
+import { operatingScenarios, type OperatingScenarioKey } from "@/app/pages/platformReferenceData";
 import "@/styles/supporting-pages.css";
 
-const industries = [
-  {id: "manufacturing", name: "Manufacturing", icon: Factory, title: "Keep the line moving.", role: "For plant leaders, maintenance teams, and the people responsible for production continuity.", text: "A developing equipment issue can involve maintenance, production, and the next shift. Last Mile is designed to connect the warning with the people and work needed to respond.", priorities: ["Equipment reliability", "Production continuity", "Clear responsibility"], warning: "A machine starts operating outside its expected range. The team needs context before deciding what to do.", response: "Bring the operating history and proposed next step together. Put the right person in charge and coordinate the approved work.", evidence: "Check the machine’s operating readings after the response to determine whether it has returned to the expected condition.", question: "Which recurring equipment issue sends your team chasing answers?", useCaseHref: "/use-cases/manufacturing-compressed-air", useCaseLabel: "Explore compressed-air use case"},
-  {id: "data-centers", name: "Data centers", icon: Server, title: "Keep critical facilities ready.", role: "For facilities leaders and the teams responsible for cooling, equipment readiness, and continuity.", text: "When facility conditions change, the response needs clear ownership and careful follow-through. Bring the people and operating evidence together around the issue.", priorities: ["Cooling performance", "Facility readiness", "Coordinated response"], warning: "A cooling unit’s temperature begins to rise. The team needs to understand the issue and its place in the facility.", response: "Review the proposed response, apply the facility’s approval rules, and make responsibility and progress visible.", evidence: "Use the cooling unit’s readings to check whether the response restored the expected conditions.", question: "Where does a facility warning become a difficult handoff?", useCaseHref: "/use-cases/data-center-cooling", useCaseLabel: "Explore cooling redundancy use case"},
-  {id: "cold-storage", name: "Cold storage", icon: Snowflake, title: "Protect what depends on you.", role: "For cold storage leaders and the teams responsible for temperature conditions and equipment performance.", text: "When storage conditions drift, context and coordination matter. Give the team a connected view of what changed, who is responding, and what the equipment shows afterward.", priorities: ["Temperature conditions", "Equipment health", "Timely follow-through"], warning: "A storage area’s temperature moves away from its expected range. The team needs to assess the equipment and conditions.", response: "Connect the issue to the responsible people and the agreed next action, following the operation’s own rules.", evidence: "Review the readings after the response to determine whether conditions have returned to the expected range.", question: "How does your team know a temperature issue is truly resolved?", useCaseHref: "/use-cases/cold-storage-refrigeration", useCaseLabel: "Explore refrigeration use case"},
+type Industry = {
+  id: string;
+  name: string;
+  icon: typeof Factory;
+  title: string;
+  role: string;
+  text: string;
+  priorities: string[];
+  /** The use case shown on this page under the industry introduction. */
+  scenario: OperatingScenarioKey;
+};
+
+const industries: Industry[] = [
+  {id: "manufacturing", name: "Manufacturing", icon: Factory, title: "Keep the line moving.", role: "For plant leaders, maintenance teams, and the people responsible for production continuity.", text: "A developing equipment issue can involve maintenance, production, and the next shift. Last Mile is designed to connect the warning with the people and work needed to respond.", priorities: ["Equipment reliability", "Production continuity", "Clear responsibility"], scenario: "air"},
+  {id: "data-centers", name: "Data centers", icon: Server, title: "Keep critical facilities ready.", role: "For facilities leaders and the teams responsible for cooling, equipment readiness, and continuity.", text: "When facility conditions change, the response needs clear ownership and careful follow-through. Bring the people and operating evidence together around the issue.", priorities: ["Cooling performance", "Facility readiness", "Coordinated response"], scenario: "cooling"},
+  {id: "cold-storage", name: "Cold storage", icon: Snowflake, title: "Protect what depends on you.", role: "For cold storage leaders and the teams responsible for temperature conditions and equipment performance.", text: "When storage conditions drift, context and coordination matter. Give the team a connected view of what changed, who is responding, and what the equipment shows afterward.", priorities: ["Temperature conditions", "Equipment health", "Timely follow-through"], scenario: "refrigeration"},
+  {id: "municipal-wastewater", name: "Municipal wastewater", icon: Droplets, title: "Keep lift-station response coordinated.", role: "For utility leaders and the teams responsible for lift stations and pumping capacity.", text: "Connect station conditions, equipment context, and response work so teams can understand what needs attention and track the result.", priorities: ["Pumping capacity", "Wet-well level", "Clear responsibility"], scenario: "wastewater"},
 ];
 
+/** Opens on the industry named in the address (for example /industries#cold-storage), otherwise on the first. */
+function initialIndustry() {
+  const fromAddress = typeof window === "undefined" ? "" : window.location.hash.slice(1);
+  return industries.some((item) => item.id === fromAddress) ? fromAddress : industries[0].id;
+}
+
 export function IndustryExplorer() {
-  return <Tabs defaultValue="manufacturing" className="industry-explorer"><TabsList aria-label="Choose your industry" className="sector-list">{industries.map(item => <TabsTrigger value={item.id} key={item.id} className="sector-trigger"><item.icon size={22}/>{item.name}</TabsTrigger>)}</TabsList>{industries.map(item => <TabsContent value={item.id} key={item.id} className="sector-panel"><div className="sector-overview"><div><p className="eyebrow">{item.name.toUpperCase()}</p><h2>{item.title}</h2><p className="sector-role">{item.role}</p><p>{item.text}</p></div><div className="sector-priorities"><item.icon size={48} strokeWidth={1}/><span className="item-number">WHAT’S AT STAKE</span>{item.priorities.map(priority => <strong key={priority}>{priority}</strong>)}</div></div><div className="sector-question"><div><h3>{item.question}</h3><p><a className="text-link" href={item.useCaseHref}>{item.useCaseLabel} <ArrowRight size={17}/></a></p></div><div className="sector-actions"><a className="button" href="/demo">Request a demo <ArrowUpRight size={18}/></a></div></div></TabsContent>)}</Tabs>;
+  const explorer = useRef<HTMLDivElement>(null);
+  // Arriving at a named industry (including from a retired use-case address) brings its tab into view.
+  useEffect(() => {
+    if (industries.some((item) => item.id === window.location.hash.slice(1))) explorer.current?.scrollIntoView({ block: "start" });
+  }, []);
+
+  return (
+    <Tabs ref={explorer} defaultValue={initialIndustry()} className="industry-explorer">
+      <TabsList aria-label="Choose your industry" className="sector-list">
+        {industries.map((item) => <TabsTrigger value={item.id} key={item.id} className="sector-trigger"><item.icon size={22} />{item.name}</TabsTrigger>)}
+      </TabsList>
+      {industries.map((item) => (
+        <TabsContent value={item.id} key={item.id} className="sector-panel">
+          <div className="sector-overview">
+            <div>
+              <p className="eyebrow">{item.name.toUpperCase()}</p>
+              <h2>{item.title}</h2>
+              <p className="sector-role">{item.role}</p>
+              <p>{item.text}</p>
+            </div>
+            <div className="sector-priorities">
+              <span className="item-number sector-priorities-label"><item.icon size={22} strokeWidth={1.4} aria-hidden="true" />WHAT’S AT STAKE</span>
+              {item.priorities.map((priority) => <strong key={priority}>{priority}</strong>)}
+            </div>
+          </div>
+          <div className="sector-use-case">
+            <OperatingUseCaseBody scenario={operatingScenarios[item.scenario]} />
+          </div>
+        </TabsContent>
+      ))}
+    </Tabs>
+  );
 }

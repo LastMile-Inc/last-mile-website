@@ -19,8 +19,12 @@ const routeConsumers = new Map([
   ["/infinit-control", "src/app/pages/InfinitControlPage.tsx"],
 ]);
 
-function expectedConsumer(route) {
-  if (route.startsWith("/use-cases/")) return "src/app/pages/platformReferenceData.ts";
+// The operating scenarios are published on /industries (2026-12-02) and their wording lives in the
+// scenario data file, so a claim use on that route may trace to either the page or the data.
+const scenarioData = "src/app/pages/platformReferenceData.ts";
+
+function expectedConsumer(route, sourceFile) {
+  if (route === "/industries" && sourceFile === scenarioData) return scenarioData;
   if (route.startsWith("/resources/industrial-concepts/")) return "src/app/content/industrialConcepts.generated.ts";
   return routeConsumers.get(route);
 }
@@ -40,7 +44,7 @@ export function validateClaimUseTraceability({ root, claimId, use }) {
   const label = `${claimId} on ${use.route}`;
   const sourceFile = use.sourceFile?.trim();
   const wording = use.wording?.trim();
-  const expected = expectedConsumer(use.route);
+  const expected = expectedConsumer(use.route, sourceFile);
 
   if (!sourceFile) return [`${label} does not identify a rendered source consumer`];
   if (!expected) errors.push(`${label} has no registered rendered source consumer`);

@@ -2,7 +2,7 @@
 content_id: PAGE-CONTROL-001
 status: approved
 owner: Infinit-Control Product Marketing
-last_reviewed: 2026-11-22
+last_reviewed: 2026-12-01
 claim_maturity: [designed, demonstrated]
 depends_on: [PROD-CONTROL-001, CLAIMS-REGISTRY-001]
 used_by: [/infinit-control]
@@ -22,11 +22,15 @@ Show how Infinit-Control gives each role a clear, governed view of operating con
 
 **Body:** Give each role a clear view of operating conditions, responsibilities, work, and outcomes—with the context and authority needed to respond.
 
-**Hero visual (2026-11-22):** `Asset_detail.png` (customer asset detail view) delivered as `/images/product-views/asset-detail-{640,960,1280,1920,2880}.{avif,webp}` with `.jpg` fallback, placed across the content width directly below the introductory text and buttons so the interface stays legible. It supersedes the `field-command-v2.png` concept illustration.
+**Hero visual (directed later on 2026-12-01; supersedes the next paragraph):** the whole Control Overview from `website-lc5-control-summary.png` (LC5), cropped to its content area without the navigation rail and application header (`transformer-control-overview`), beside the opening copy and drawn no wider than 640 pixels so it does not dominate. At 900 pixels and below it shows the decision list through the Priority column (`transformer-decision-priority`). No caption.
 
-**Hero image caption:** Current readings, equipment details, active conditions and replacement history—together in the asset view.
+**Earlier hero visual (2026-12-01):** the decision list cropped from `website-lc5-control-summary.png` (LC5; the Open Issues, Decision Needed panel through the Ticket column, with Transformer T2 first), delivered as `/images/product-views/transformer-decision-queue-{480,640,960,1342}.{avif,webp}` with `.jpg` fallback, beside the opening copy on desktop and beneath it on narrower screens. It replaces the full-width `Asset_detail.png` figure of 2026-11-22, which stays in the `/platform` product explorer. It answers one question: what needs a decision?
 
-**Audience line:** Product screenshot · Example operating data.
+At 900 pixels and below the crop stops after the Priority column (`transformer-decision-priority`) so the issue names and priorities stay readable on a phone.
+
+**Hero image caption:** none.
+
+**Disclosure line:** none (removed sitewide on 2026-12-01).
 
 ## Role-based explanation
 
@@ -36,25 +40,27 @@ Explain the questions each role needs answered using documented capabilities (`C
 - **Shift leads:** `Who owns the response, and where is progress blocked?`
 - **Leaders:** `Where is risk accumulating, and what results have been established?`
 
-## Shared oversight image (operations overview, map view)
+## Shared oversight section (removed 2026-12-01)
 
-After the role-based explanation, render `hud.png` (customer Operations Overview, flat-map presentation) delivered as `/images/product-views/operations-overview-map-{640,960,1280,1920,2880}.{avif,webp}` with `.jpg` fallback. It supersedes the `mission-control-v2.png` control-room concept illustration, and the former caption about an illustrative control room and physical hardware is removed because it no longer describes the image.
-
-**Heading:** Keep the wider operation in view.
-
-**Body:** See site status across your operation, then bring the selected site’s information and contacts into view. Give your team a shared starting point for understanding where attention is needed.
-
-**Image caption:** Operations overview · Map view with selected-site context.
-
-**Audience line:** Product screenshot · Example operating data.
-
-`hud.png` and `Ops.png` are two presentations of the same operations overview, not separate products.
+The section `Keep the wider operation in view.`, with its paragraph and the full-width `hud.png` map view, is removed because it repeated the operations overview. `hud.png` is unpublished and its delivery files are no longer in `public/`; the original is preserved.
 
 ## Work status versus operating result
 
 **Heading:** `The work is complete but, is the operation recovered?`
 
-Keep the worked example and its interactive states. The product screenshots on this page show visibility, asset context, and conditions; they do not independently demonstrate completed work, approvals, or verified recovery.
+**Recovery chart (2026-12-01):** between the section introduction and the worked example, show the Temperatures panel cropped from `website-lc7-validated-fix.png` (LC7), delivered as `/images/product-views/transformer-verified-repair-{480,640,960,1280,1520}.{avif,webp}` with `.jpg` fallback. It answers the second question: what happened after the work?
+
+**Text beside the chart:** Transformer T2 after the fan bank B repair. Both temperatures fell below their warning levels and stayed there for 30 minutes before the ticket was closed.
+
+**Link beside the chart:** Follow the transformer incident — /how-it-works#transformer-incident
+
+**Disclosure line:** none (removed sitewide on 2026-12-01).
+
+Neither image has an enlarge control (2026-12-01). On a phone the chart’s own labels are too small to read; the sentence beside it states the result.
+
+The two product views on this page come from the Transformer T2 example (`CLM-CTRL-005`): an example operating scenario with example data, not a customer result. The full incident is told only on `/how-it-works#transformer-incident`.
+
+Keep the worked example and its interactive states. It remains the illustrative Cooling Loop B reference scenario and is separate from the transformer chart above it.
 
 The technical-details disclosure is not shown on this page.
 

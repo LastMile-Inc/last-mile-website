@@ -30,7 +30,8 @@ Answer the buyer question: **"How does Last Mile make operational data dependabl
 - **Eyebrow:** `FROM SOURCE TO SHARED CONTEXT`
 - **Section headline:** `From incoming signals to meaningful context.`
 - **Supporting copy:** `You depend on a variety of technologies and vendors to run your operations. Infinit-Signal ingests that signal and prepares it for coordinated work and oversight.`
-- **Explanatory illustration:** `Futuristic Factory-to-AI Data Pipeline.png` (`1672x941`, delivered as `signal-handoff-web-v3`, cleaned replacement for `ai-ready-handoff-v2.png`).
+- **Product view (directed 2026-12-01; supersedes the illustration, caption, live region headings, and qualification labels listed below):** the Signal Overview capture (`assets/originals/2026-12-product-screenshots/signal-overview.png`), cropped to its content area without the navigation rail and application header and delivered as `/images/product-views/signal-overview-{480,640,960,1280,1920,2400}.{avif,webp}` with a `.jpg` fallback. At 900 pixels and below it shows the Signal Overview panel alone (`signal-overview-flow`). No caption. The three editorial columns (`Qualify incoming information`, `Connect operational context`, `Coordinate work and oversight`) stay beneath it unchanged. The five qualification labels that were positioned over the old illustration are no longer shown as labels; the first column still names the same checks. Open point: the capture's Pipeline Custody panel reads `Infinite Signal`.
+- **Former explanatory illustration (no longer displayed):** `Futuristic Factory-to-AI Data Pipeline.png` (`1672x941`, delivered as `signal-handoff-web-v3`, cleaned replacement for `ai-ready-handoff-v2.png`).
   - **Caption:** `Concept illustration`
 - **Three live region headings aligned to the corresponding regions:**
   - **Left/qualification region:** `Infinit-Signal — Ingest and qualify.`

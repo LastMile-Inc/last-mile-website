@@ -49,7 +49,45 @@ body.lm-makeover .lm-form__warning, body.lm-makeover .lm-form__review { font-siz
 body.lm-makeover .lm-form__review { padding: 12px; background: var(--lm-wash); border-left: 2px solid var(--lm-blue); color: var(--lm-ink); }
 body.lm-makeover .product-family h3 { font-size: clamp(22px,2.2vw,30px); overflow-wrap: anywhere; }
 /* Homepage (2026-10 recovery): scoped to main.lm-home so shared headings, sections, cards, and buttons are unchanged on every other route. */
-body.lm-makeover .lm-home .hero h1>span{white-space:nowrap}
+body.lm-makeover .lm-home .hero h1>span{display:block;white-space:nowrap}
+/* The first line stays on one line in ink; the second follows on its own line in blue. */
+body.lm-makeover .lm-home .hero h1>.hero-title-line{color:var(--lm-ink)}
+/* Sized so each line always fits the copy column (three fifths of the row; a line is about 8.9em wide at this tracking). */
+body.lm-makeover .lm-home .hero h1{font-size:min(78px,calc((100vw - 130px)/14.8));letter-spacing:-.05em;line-height:1.02}
+@media(max-width:580px){body.lm-makeover .lm-home .hero h1{font-size:calc((100vw - 40px)/8.9)}}
+/* Every page (2026-12-02): the supporting text under a hero title is one size and colour.
+   The id outranks each page's own rule. */
+body.lm-makeover #main :is(.hero-description,.pf-lead,.page-lead,.singularity-hero-lead,.signal-hero-lead,.flow-hero-lead,.control-hero-lead){font-size:18px;line-height:1.6;letter-spacing:0;color:var(--lm-copy)}
+@media(max-width:580px){body.lm-makeover #main :is(.hero-description,.pf-lead,.page-lead,.singularity-hero-lead,.signal-hero-lead,.flow-hero-lead,.control-hero-lead){font-size:17px}}
+/* "Good Service Remembers..." in grey, "Great Service Anticipates." in blue, wherever the line is a heading. */
+body.lm-makeover .service-teaser h2,body.lm-makeover .service-hero h1{color:var(--lm-copy)}
+/* A page heading set exactly like the Home hero (PageIntro homeTitle): same size, tracking and two-line treatment. */
+body.lm-makeover .page-intro--home-title h1{font-size:min(78px,calc((100vw - 130px)/14.8));letter-spacing:-.05em;line-height:1.02;margin-top:28px;white-space:nowrap;color:var(--lm-ink)}
+body.lm-makeover .page-intro--home-title h1>span{display:block}
+body.lm-makeover .page-intro--home-title h1>br{display:none}
+@media(max-width:580px){body.lm-makeover .page-intro--home-title h1{font-size:calc((100vw - 40px)/8.9)}}
+/* Every page (2026-12-02): one horizontal rule between each pair of sections, and no other
+   top or bottom rule on a section, so two never meet. The id outranks the page stylesheets. */
+body.lm-makeover #main>section{border-top:0;border-bottom:0}
+body.lm-makeover #main>section+section{border-top:1px solid var(--lm-steel)}
+/* Section content slides up into place as it scrolls into view (useSectionReveal in ReviewRoot). */
+body.lm-makeover #main .lm-reveal:not(.is-visible){transform:translateY(44px)}
+/* "Your end-to-end view" (2026-12-02): three product views at one size on a shared card (ProductViewGallery). */
+body.lm-makeover .lm-home .home-views{padding-block:64px 72px}
+body.lm-makeover .lm-home .home-views-header{margin-bottom:28px}
+body.lm-makeover .lm-home .home-views-header h2{margin-top:16px}
+body.lm-makeover .lm-home .home-views-card{padding:24px 24px 20px;background:var(--lm-canvas);border:1px solid var(--lm-steel);border-radius:12px}
+@media(max-width:900px){
+body.lm-makeover .lm-home .home-views{padding-block:44px 52px}
+body.lm-makeover .lm-home .home-views-card{padding:18px}
+}
+/* Service items on Home: closer together. */
+body.lm-makeover .lm-home .service-teaser-details>div{padding-bottom:16px;margin-bottom:16px}
+body.lm-makeover .lm-home .service-teaser-details>div:last-child{padding-bottom:0;margin-bottom:0}
+body.lm-makeover .lm-home .service-teaser-details h3{margin-bottom:5px}
+body.lm-makeover .lm-home .service-teaser-details p{line-height:1.5}
+/* Four industry tabs: each takes the room its name needs, so the longest stays on one line. */
+@media(min-width:1281px){body.lm-makeover .lm-home .industry-trigger[data-slot=tabs-trigger]{flex:1 1 auto;white-space:nowrap}}
 body.lm-makeover .lm-home .hero>*{min-width:0}
 body.lm-makeover .lm-home h1,body.lm-makeover .lm-home h2{text-wrap:balance}
 body.lm-makeover .lm-home .hero-description{max-width:500px}
@@ -57,7 +95,19 @@ body.lm-makeover .lm-home .hero-visual{padding:24px;justify-content:center;align
 body.lm-makeover .lm-home .home-hero-image{width:100%;max-width:448px;height:auto;min-height:0;aspect-ratio:3/4;align-self:center;padding:12px;background:var(--lm-surface);border:1px solid var(--lm-steel);border-radius:10px;box-shadow:0 22px 44px -26px color-mix(in srgb,var(--lm-ink) 28%,transparent)}
 body.lm-makeover .lm-home .home-hero-image picture{display:block;width:100%;height:auto;aspect-ratio:3/4;border-radius:6px;overflow:hidden}
 body.lm-makeover .lm-home .home-hero-image img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:center}
-@media(max-width:580px){body.lm-makeover .lm-home .hero-visual{padding:14px}body.lm-makeover .lm-home .home-hero-image{max-width:100%;padding:10px}}
+@media(max-width:580px){body.lm-makeover .lm-home .home-hero-image{max-width:100%;padding:10px}body.lm-makeover .lm-home .hero-description{max-width:none}}
+/* Hero photograph (2026-12-02): no pale frame behind the card. Beside the copy, the card is exactly as tall
+   as the copy column, from the eyebrow to the bottom of the buttons. The copy column is only as wide as the
+   headline (never more than three fifths of the row), and the card is centred in the space between the headline and the right edge (at least 28px clear of each). */
+body.lm-makeover .lm-home .hero-visual{padding:0;background:none;border:0;border-radius:0}
+@media(min-width:581px){
+body.lm-makeover .lm-home .hero{grid-template-columns:fit-content(60%) minmax(0,1fr);gap:0}
+body.lm-makeover .lm-home .hero-visual{position:relative;min-height:0}
+/* The paragraph fills the copy column without widening it, so it is exactly as wide as the headline. */
+body.lm-makeover .lm-home .hero-description{width:0;min-width:100%;max-width:none}
+body.lm-makeover .lm-home .home-hero-image{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:calc(100% - 56px);padding:8px}
+body.lm-makeover .lm-home .home-hero-image picture,body.lm-makeover .lm-home .home-hero-image img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+}
 body.lm-makeover .lm-home .home-response{padding-block:68px 84px;border-top:1px solid var(--lm-wash)}
 body.lm-makeover .lm-home .home-response-header{max-width:780px;margin-bottom:32px}
 body.lm-makeover .lm-home .home-response-header h2{margin-top:16px}
@@ -71,3 +121,10 @@ body.lm-makeover .lm-home .hero-actions .button,body.lm-makeover .lm-home .home-
 @media(max-width:800px){body.lm-makeover .lm-home .hero-actions .button,body.lm-makeover .lm-home .home-response-links .button,body.lm-makeover .lm-home .closing-button{font-size:14px;padding:12px 15px;gap:12px}body.lm-makeover .lm-home .home-response{padding-block:56px 64px}body.lm-makeover .lm-home .home-response-lead{font-size:17px}body.lm-makeover .lm-home .closing{padding-top:56px}}
 @media(max-width:580px){body.lm-makeover .lm-home .hero-actions .button,body.lm-makeover .lm-home .home-response-links .button,body.lm-makeover .lm-home .closing-button{font-size:12px;padding:11px 12px;gap:8px}body.lm-makeover .lm-home .hero-actions .button svg,body.lm-makeover .lm-home .home-response-links .button svg,body.lm-makeover .lm-home .closing-button svg{width:14px}body.lm-makeover .lm-home .home-response{padding-block:48px 56px}body.lm-makeover .lm-home .closing{padding-top:44px}}
 @media(max-width:360px){body.lm-makeover .lm-home .hero-actions .button,body.lm-makeover .lm-home .home-response-links .button,body.lm-makeover .lm-home .closing-button{font-size:11px;padding:10px}}
+
+/* Homepage "Inside Last Mile": one decision. Copy on the left, the recommendation crop on the right. */
+body.lm-makeover .lm-home .home-decision{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:64px;align-items:center}
+body.lm-makeover .lm-home .home-decision .home-response-header{max-width:600px;margin-bottom:0}
+body.lm-makeover .lm-home .home-decision h2{text-wrap:balance}
+body.lm-makeover .lm-home .home-decision .text-link{margin-top:26px;font-size:14px}
+@media(max-width:1020px){body.lm-makeover .lm-home .home-decision{grid-template-columns:minmax(0,1fr);gap:30px}body.lm-makeover .lm-home .home-decision .lm-shot{max-width:620px}}

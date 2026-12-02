@@ -131,6 +131,40 @@ body.lm-makeover .lm-singularity .singularity-record-figure {
   box-shadow: 0 24px 50px -36px color-mix(in srgb, var(--lm-ink) 38%, transparent);
 }
 
+/* The product explorer sits in the panel above its caption and the three cards. */
+body.lm-makeover .lm-singularity .singularity-tour {
+  padding: 16px 12px 4px;
+}
+
+body.lm-makeover .lm-singularity .singularity-tour-header {
+  margin-bottom: 24px;
+}
+
+body.lm-makeover .lm-singularity .singularity-tour-header h3 {
+  margin-top: 14px;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -1px;
+  font-weight: 500;
+}
+
+body.lm-makeover .lm-singularity .singularity-tour-header p:not(.eyebrow) {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--lm-copy);
+}
+
+@media (max-width: 640px) {
+  body.lm-makeover .lm-singularity .singularity-tour {
+    padding: 8px 2px 0;
+  }
+
+  body.lm-makeover .lm-singularity .singularity-tour-header p:not(.eyebrow) {
+    font-size: 17px;
+  }
+}
+
 body.lm-makeover .lm-singularity .singularity-record-canvas {
   position: relative;
   width: 100%;

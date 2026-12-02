@@ -1,63 +1,13 @@
 /* /platform page only. Every rule is scoped to main.lm-platform; this file is imported solely by PlatformPage.tsx. */
 body.lm-makeover .lm-platform #products,body.lm-makeover .lm-platform #built-for-your-operation{scroll-margin-top:110px}
 
-/* Hero (stacked introduction) */
-body.lm-makeover .lm-platform .pf-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-block:36px 40px}
+/* Hero: introduction on the left, the operations overview on the right */
+body.lm-makeover .lm-platform .pf-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;padding-block:48px 56px}
 body.lm-makeover .lm-platform .pf-hero>*{min-width:0}
-body.lm-makeover .lm-platform .pf-hero-copy{max-width:860px}
+body.lm-makeover .lm-platform .pf-hero-copy{max-width:600px}
 body.lm-makeover .lm-platform .pf-hero h1{font-size:clamp(38px,4vw,58px);line-height:1.05;letter-spacing:-2.2px;margin-top:16px;text-wrap:balance}
 body.lm-makeover .lm-platform .pf-lead{font-size:18px;line-height:1.58;color:var(--lm-copy);margin-top:16px;max-width:720px}
 body.lm-makeover .lm-platform .pf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:22px}
-
-/* Product explorer (#product-tour) */
-body.lm-makeover .lm-platform .pf-tour{padding-block:40px 64px;border-top:1px solid var(--lm-wash)}
-body.lm-makeover .lm-platform .pf-tour-header{max-width:780px;margin-bottom:26px}
-body.lm-makeover .lm-platform .pf-tour-header h2{margin-top:16px;text-wrap:balance}
-body.lm-makeover .lm-platform .pf-tour-lead{font-size:18px;line-height:1.6;color:var(--lm-copy);margin-top:16px;max-width:700px}
-
-/* Collapsed platform explanation: how the four products work together */
-body.lm-makeover .lm-platform .pf-together{background:var(--lm-canvas);padding-block:28px 0;border-top:1px solid var(--lm-wash)}
-body.lm-makeover .lm-platform .pf-together-details{background:var(--lm-surface);border:1px solid var(--lm-steel);border-radius:12px;overflow:hidden}
-body.lm-makeover .lm-platform .pf-together-summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.2px;color:var(--lm-ink);transition:background-color .15s}
-body.lm-makeover .lm-platform .pf-together-summary::-webkit-details-marker{display:none}
-body.lm-makeover .lm-platform .pf-together-summary:hover{background:var(--lm-wash)}
-body.lm-makeover .lm-platform .pf-together-summary:focus-visible{outline:2px solid var(--lm-blue-dark);outline-offset:-3px}
-body.lm-makeover .lm-platform .pf-together-summary svg{flex-shrink:0;color:var(--lm-blue-dark);transition:transform .2s}
-body.lm-makeover .lm-platform .pf-together-details[open] .pf-together-summary svg{transform:rotate(180deg)}
-body.lm-makeover .lm-platform .pf-together-details[open] .pf-together-summary{border-bottom:1px solid var(--lm-wash)}
-body.lm-makeover .lm-platform .pf-together-body{padding:20px}
-
-/* Full-width platform overview illustration & aligned caption strip */
-body.lm-makeover .lm-platform .pf-hero-showcase{width:100%}
-body.lm-makeover .lm-platform .pf-hero-figure{margin:0;background:var(--lm-surface);border:1px solid var(--lm-steel);border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -36px color-mix(in srgb,var(--lm-ink) 38%,transparent)}
-body.lm-makeover .lm-platform .pf-hero-canvas{width:100%;background:var(--lm-canvas);border-bottom:1px solid var(--lm-wash)}
-body.lm-makeover .lm-platform .pf-hero-canvas picture{display:block;width:100%;aspect-ratio:1024/470}
-body.lm-makeover .lm-platform .pf-hero-canvas img{width:100%;height:100%;object-fit:contain;display:block}
-
-body.lm-makeover .lm-platform .pf-hero-caption-strip{display:grid;grid-template-columns:17.63fr 20.12fr 21.68fr 18.75fr 21.82fr;align-items:stretch;background:var(--lm-surface)}
-body.lm-makeover .lm-platform .pf-hero-caption-cell{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:16px 18px;border-left:1px solid var(--lm-wash)}
-body.lm-makeover .lm-platform .pf-hero-caption-cell:first-child{border-left:0}
-body.lm-makeover .lm-platform .pf-hero-caption-origin{justify-content:center;background:color-mix(in srgb,var(--lm-canvas) 65%,var(--lm-surface))}
-body.lm-makeover .lm-platform .pf-hero-origin-label{font-size:13px;font-weight:600;line-height:1.4;letter-spacing:.1px;color:var(--lm-copy)}
-body.lm-makeover .lm-platform .pf-hero-caption-heading{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
-body.lm-makeover .lm-platform .pf-hero-caption-title{font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.2px;color:var(--lm-ink);transition:color .15s}
-body.lm-makeover .lm-platform .pf-hero-caption-title:hover{color:var(--lm-blue-dark)}
-body.lm-makeover .lm-platform .pf-hero-caption-cell p{font-size:14px;line-height:1.5;color:var(--lm-copy);margin-top:6px}
-body.lm-makeover .lm-platform .pf-hero-caption-link{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px;font-size:12px;font-weight:600;line-height:1.4;color:var(--lm-blue-dark);transition:color .15s}
-body.lm-makeover .lm-platform .pf-hero-caption-link:hover{color:var(--lm-blue)}
-
-/* Narrow-screen intentional detail crops */
-body.lm-makeover .lm-platform .pf-hero-mobile-crops{display:none}
-body.lm-makeover .lm-platform .pf-hero-crop-card{display:grid;grid-template-columns:minmax(0,1fr);background:var(--lm-surface);border:1px solid var(--lm-steel);border-radius:12px;overflow:hidden;box-shadow:0 16px 34px -28px color-mix(in srgb,var(--lm-ink) 32%,transparent)}
-body.lm-makeover .lm-platform .pf-hero-crop-media{width:100%;background:var(--lm-canvas);border-bottom:1px solid var(--lm-wash);padding:12px;display:flex; justify-content:center; align-items:center}
-body.lm-makeover .lm-platform .pf-hero-crop-media picture{display:flex;justify-content:center;width:100%}
-body.lm-makeover .lm-platform .pf-hero-crop-media img{width:auto;max-width:100%;max-height:240px;height:auto;border-radius:6px;object-fit:contain;display:block}
-body.lm-makeover .lm-platform .pf-hero-crop-body{padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start}
-body.lm-makeover .lm-platform .pf-hero-crop-lead{display:inline-block;margin-bottom:6px;font-size:12px;font-weight:600;color:var(--lm-copy);letter-spacing:.2px}
-body.lm-makeover .lm-platform .pf-hero-crop-body p{font-size:15px;line-height:1.55;color:var(--lm-copy);margin-top:6px}
-
-/* Restrained product-information optionality label */
-body.lm-makeover .lm-platform .pf-optional-label{display:inline-flex;align-items:center;padding:2px 8px;font-size:11px;font-weight:600;line-height:1.4;letter-spacing:.4px;text-transform:none;color:var(--lm-copy);background:var(--lm-surface);border:1px solid var(--lm-steel);border-radius:3px}
 
 /* Products */
 body.lm-makeover .lm-platform .pf-products{background:var(--lm-canvas);padding-block:72px 40px}
@@ -84,7 +34,9 @@ body.lm-makeover .lm-platform .pf-caption{margin-top:10px;padding-inline:4px;fon
 /* Built to fit your operation (#built-for-your-operation) */
 body.lm-makeover .lm-platform .pf-operation{padding-block:72px 64px;border-top:1px solid var(--lm-steel);background:radial-gradient(960px 440px at 50% 0%,color-mix(in srgb,var(--lm-blue) 10%,transparent),transparent 72%),linear-gradient(180deg,var(--lm-wash) 0%,var(--lm-canvas) 100%)}
 body.lm-makeover .lm-platform .pf-operation-header{max-width:760px;margin-bottom:28px}
-body.lm-makeover .lm-platform .pf-operation-header h2{margin-top:18px;text-wrap:balance}
+body.lm-makeover .lm-platform .pf-operation-header h2{margin-top:18px}
+/* "Your systems. Your standards." stays on one line wherever it fits. */
+body.lm-makeover .lm-platform .pf-keep-together{display:inline-block}
 body.lm-makeover .lm-platform .pf-operation-intro{font-size:18px;line-height:1.6;color:var(--lm-copy);margin-top:18px;max-width:680px}
 
 body.lm-makeover .lm-platform .pf-operation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
@@ -119,8 +71,6 @@ body.lm-makeover .lm-platform .pf-protocol-chip-static{color:var(--lm-ink)}
 body.lm-makeover .lm-platform .pf-protocol-chip-link{color:var(--lm-blue-dark);text-decoration:underline;text-decoration-color:var(--lm-steel);text-underline-offset:2px;transition:color .15s,border-color .15s,background .15s}
 body.lm-makeover .lm-platform .pf-protocol-chip-link:hover{color:var(--lm-blue);border-color:var(--lm-steel);background:var(--lm-wash)}
 
-body.lm-makeover .lm-platform .pf-operation-link{margin-top:auto;padding-top:18px}
-
 /* Closing */
 body.lm-makeover .lm-platform .pf-closing{padding-top:80px;border-top:1px solid var(--lm-steel)}
 body.lm-makeover .lm-platform .pf-closing h2{max-width:14em;text-wrap:balance}
@@ -135,28 +85,16 @@ body.lm-makeover .lm-platform .pf-actions .button,body.lm-makeover .lm-platform 
 @media(max-width:1199px){
   body.lm-makeover .lm-platform .pf-operation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:1080px){
-  body.lm-makeover .lm-platform .pf-hero-caption-cell{padding:14px 12px}
-  body.lm-makeover .lm-platform .pf-hero-caption-title{font-size:15px}
-  body.lm-makeover .lm-platform .pf-hero-caption-cell p{font-size:13px}
-}
 @media(max-width:1020px){
-  body.lm-makeover .lm-platform .pf-hero{gap:24px}
+  body.lm-makeover .lm-platform .pf-hero{grid-template-columns:minmax(0,1fr);gap:28px}
+  body.lm-makeover .lm-platform .pf-hero-copy{max-width:860px}
   body.lm-makeover .lm-platform .pf-lead{max-width:680px}
   body.lm-makeover .lm-platform .pf-product{grid-template-columns:minmax(0,1fr);gap:36px}
   body.lm-makeover .lm-platform .pf-product:nth-of-type(even) .pf-product-copy{order:0}
   body.lm-makeover .lm-platform .pf-product-copy>p:not(.pf-product-name){max-width:640px}
 }
-@media(max-width:860px){
-  body.lm-makeover .lm-platform .pf-hero-figure{display:none}
-  body.lm-makeover .lm-platform .pf-hero-mobile-crops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-}
 @media(max-width:800px){
   body.lm-makeover .lm-platform .pf-hero{padding-block:36px 32px}
-  body.lm-makeover .lm-platform .pf-tour{padding-block:32px 48px}
-  body.lm-makeover .lm-platform .pf-tour-lead{font-size:17px}
-  body.lm-makeover .lm-platform .pf-together-summary{padding:16px;font-size:17px}
-  body.lm-makeover .lm-platform .pf-together-body{padding:14px}
   body.lm-makeover .lm-platform .pf-products{padding-block:52px 24px}
   body.lm-makeover .lm-platform .pf-product{padding-block:48px}
   body.lm-makeover .lm-platform .pf-operation{padding-block:56px 48px}
@@ -166,9 +104,6 @@ body.lm-makeover .lm-platform .pf-actions .button,body.lm-makeover .lm-platform 
 }
 @media(max-width:767px){
   body.lm-makeover .lm-platform .pf-operation-grid{grid-template-columns:minmax(0,1fr);gap:16px}
-}
-@media(max-width:640px){
-  body.lm-makeover .lm-platform .pf-hero-mobile-crops{grid-template-columns:minmax(0,1fr);gap:16px}
 }
 @media(max-width:580px){
   body.lm-makeover .lm-platform .pf-hero h1{font-size:38px;letter-spacing:-1.5px}

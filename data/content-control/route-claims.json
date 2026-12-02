@@ -48,11 +48,7 @@
         "/platform",
         "/infinit-flow",
         "/infinit-control",
-        "/use-cases",
-        "/use-cases/data-center-cooling",
-        "/use-cases/municipal-wastewater",
-        "/use-cases/manufacturing-compressed-air",
-        "/use-cases/cold-storage-refrigeration",
+        "/industries",
         "/how-it-works"
       ],
       "uses": [
@@ -82,11 +78,7 @@
         "/singularity",
         "/infinit-flow",
         "/infinit-control",
-        "/use-cases",
-        "/use-cases/data-center-cooling",
-        "/use-cases/municipal-wastewater",
-        "/use-cases/manufacturing-compressed-air",
-        "/use-cases/cold-storage-refrigeration",
+        "/industries",
         "/how-it-works"
       ],
       "uses": [
@@ -96,29 +88,29 @@
           "wording": "See who is responding, what has changed, and whether the equipment is performing as expected."
         },
         {
-          "route": "/use-cases/data-center-cooling",
+          "route": "/industries",
           "sourceFile": "src/app/pages/platformReferenceData.ts",
           "wording": "Recovery requires Running status, 17.5\u201320.5 A motor current, 9.0\u201315.0 psid pressure, temperature in range, and a complete 15-minute stability window."
         },
         {
-          "route": "/use-cases/municipal-wastewater",
+          "route": "/industries",
           "sourceFile": "src/app/pages/platformReferenceData.ts",
           "wording": "Pumping capacity restored over three complete wet-well cycles with zero overflow."
         },
         {
-          "route": "/use-cases/manufacturing-compressed-air",
+          "route": "/industries",
           "sourceFile": "src/app/pages/platformReferenceData.ts",
           "wording": "Infinit-Signal qualifies return evidence; Singularity establishes the canonical Outcome from flow, pressure, power, specific power, and stability; Infinit-Control presents the live state."
         },
         {
-          "route": "/use-cases/cold-storage-refrigeration",
+          "route": "/industries",
           "sourceFile": "src/app/pages/platformReferenceData.ts",
           "wording": "Refrigeration and product-protection criteria recover across pull-down, defrost, and the 45-minute stability window."
         },
         {
           "route": "/how-it-works",
           "sourceFile": "src/app/pages/HowItWorksPage.tsx",
-          "wording": "After the action, check the operating evidence. The result should be visible in the equipment\u2019s performance, with a clear record of the response that led there."
+          "wording": "After the repair, both temperatures fell below their warning levels and stayed there for 30 minutes."
         }
       ]
     },
@@ -300,10 +292,7 @@
       "allowedRoutes": [
         "/platform",
         "/infinit-control",
-        "/use-cases/data-center-cooling",
-        "/use-cases/municipal-wastewater",
-        "/use-cases/manufacturing-compressed-air",
-        "/use-cases/cold-storage-refrigeration"
+        "/industries"
       ],
       "uses": []
     },
@@ -313,10 +302,7 @@
       "allowedRoutes": [
         "/platform",
         "/infinit-control",
-        "/use-cases/data-center-cooling",
-        "/use-cases/municipal-wastewater",
-        "/use-cases/manufacturing-compressed-air",
-        "/use-cases/cold-storage-refrigeration"
+        "/industries"
       ],
       "uses": []
     },
@@ -486,23 +472,46 @@
       "allowedRoutes": [
         "/",
         "/platform",
+        "/singularity",
+        "/infinit-control"
+      ],
+      "uses": [
+        {
+          "route": "/singularity",
+          "sourceFile": "src/app/pages/SSOMPage.tsx",
+          "wording": "See where attention is needed, bring the equipment into context, and examine how its operating conditions have changed."
+        }
+      ]
+    },
+    {
+      "claimId": "CLM-CTRL-005",
+      "approvedMaturity": "demonstrated",
+      "allowedRoutes": [
+        "/",
+        "/how-it-works",
+        "/infinit-flow",
         "/infinit-control"
       ],
       "uses": [
         {
           "route": "/",
           "sourceFile": "src/app/pages/HomePage.tsx",
-          "wording": "Bring site status, equipment information and the right contacts into one connected view."
+          "wording": "Last Mile recommends Crew 2."
         },
         {
-          "route": "/platform",
-          "sourceFile": "src/app/pages/PlatformPage.tsx",
-          "wording": "See where attention is needed, bring the equipment into context, and examine how its operating conditions have changed."
+          "route": "/how-it-works",
+          "sourceFile": "src/app/pages/HowItWorksPage.tsx",
+          "wording": "Follow the readings, the crew decision, and the checks that let the operator close the ticket."
+        },
+        {
+          "route": "/infinit-flow",
+          "sourceFile": "src/app/pages/InfinitFlowPage.tsx",
+          "wording": "The power distribution workflow connects T2\u2019s readings to the rules that open a ticket and notify the on-call operator."
         },
         {
           "route": "/infinit-control",
           "sourceFile": "src/app/pages/InfinitControlPage.tsx",
-          "wording": "See site status across your operation, then bring the selected site\u2019s information and contacts into view."
+          "wording": "Both temperatures fell below their warning levels and stayed there for 30 minutes before the ticket was closed."
         }
       ]
     },

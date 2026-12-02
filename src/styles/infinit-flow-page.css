@@ -102,6 +102,12 @@ body.lm-makeover .lm-infinit-flow .flow-section-lead {
   color: var(--lm-copy);
 }
 
+/* Section B: the workflow product view and its caption sit centred in the panel above the four columns. */
+body.lm-makeover .lm-infinit-flow .flow-routing-figure .lm-shot-frame,
+body.lm-makeover .lm-infinit-flow .flow-routing-figure .lm-shot-captions {
+  margin-inline: auto;
+}
+
 /* Section B: Main Explanatory Image (Industrial Data Flow Network.png -> orchestration-routing-web-v4) */
 body.lm-makeover .lm-infinit-flow .flow-routing-figure {
   margin: 0;

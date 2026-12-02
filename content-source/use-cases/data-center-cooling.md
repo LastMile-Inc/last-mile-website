@@ -5,7 +5,7 @@ owner: Use-Case Product and Domain Review
 last_reviewed: 2026-08-06
 claim_maturity: [demonstrated]
 depends_on: [PROD-SIGNAL-001, PROD-SINGULARITY-001, PROD-FLOW-001, PROD-CONTROL-001]
-used_by: [/platform, /use-cases/data-center-cooling, demos]
+used_by: [/platform, /industries, demos]
 ---
 
 # Data Center Cooling Redundancy - Reference Scenario

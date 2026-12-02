@@ -1,6 +1,129 @@
 # Latest handoff
 
-Updated: 2026-11-22
+Updated: 2026-12-02
+
+## Industries layout trial (2026-12-02, eleventh change on the same branch)
+
+`/industries` has a fourth tab, `Municipal wastewater`. Under Manufacturing, the compressed-air use case is now shown on the page beneath the introduction instead of being linked; the other three tabs still link out, pending approval of the layout. The four use-case sections moved into `src/app/components/OperatingUseCaseBody.tsx`, used by both the use-case page and `IndustryExplorer.tsx` (set `inlineScenario` on an industry to show its use case on the page). Three unused fields (`warning`, `response`, `evidence`) were dropped from the industry data. Checked in a browser at 1440 and 390; the use-case page itself was not re-checked visually. On a phone the inline use case is about 6,400 pixels tall and its evidence table scrolls sideways inside its own frame.
+
+## Industries layout trial, second pass (2026-12-02, twelfth change on the same branch)
+
+Compact `What’s at stake` panel on all four tabs; Accountable Operations Loop image in part 3 of the inline use case; stage number and title on one line; section text at full width; the concept-article link and reference source hidden on this page; the Manufacturing question block and the page's closing section removed. `OperatingUseCaseBody` takes an `embedded` flag for the Industries presentation, so the standalone use-case pages are unchanged. `scripts/prepare-loop-image.py` writes the two smaller loop images. Checked in a browser at 1440 only.
+
+## Type and chrome consistency (2026-12-02, twenty-second change on the same branch)
+
+`website-review.css`: one `#main :is(...)` rule sets every hero lead class to 18px/1.6 in `--lm-copy`; `.page-intro--home-title` (PageIntro `homeTitle` prop, used on `/why-last-mile`) copies the Home heading size and two-line treatment; `.service-teaser h2` and `.service-hero h1` are grey with their blue span. `shared-chrome.css` (both shells): wordmark colour and tracking via `.brand.brand > span`, the footer's `.footer-brand` / `.brand-stacked` logo block, tighter footer links, and `.service-motto`. `PlatformPage.tsx` lost the three card links. Checked `/why-last-mile` at 1440 and 390 pixels wide; other pages were not re-checked individually after the hero-text rule.
+
+## Platform hero image (2026-12-02, twenty-first change on the same branch)
+
+`PlatformPage.tsx` hero now uses `productViews.platformHud` (`platform-hud-overview`, 838×586 from a 1024×640 attachment saved at `assets/originals/2026-12-product-screenshots/operations-overview-hud.jpg`). `incidentViews.platformOverview` remains in use on Home. A full-resolution capture is still wanted for this and for `cooling-validated-recovery`.
+
+## Section rules and scroll reveal (2026-12-02, twentieth change on the same branch)
+
+`website-review.css`: `body.lm-makeover #main>section` removes every section's top and bottom border and `#main>section+section` adds one steel rule; the id is there to outrank page stylesheets, whose own section borders are now inert. `src/app/hooks/useSectionReveal.ts` (called in `ReviewRoot` with the pathname) adds the shared `.lm-reveal` class to the direct children of every section after the first that start below the window, and shows each when its top reaches the window; it waits for lazily loaded pages with a MutationObserver. Checked on eleven of the thirteen pages at 1440 pixels wide (Demo and Private beta had not finished loading when sampled).
+
+## Home end-to-end view: gallery and modal (2026-12-02, nineteenth change on the same branch)
+
+The three images now render through `ProductViewGallery` (`src/app/components/makeover/ProductViewGallery.tsx`, styles in `src/styles/product-view-gallery.css`): equal-size buttons that open a native `<dialog>` with the full-resolution image over a blurred backdrop; Escape, the close button, or any click closes it. The second image is `incidentViews.workflowDesigner` (whole LC2 content area), which by direction shows the third-party ticket system's name inside the image. This supersedes the `endToEndViews` description in the entry below.
+
+## Home end-to-end view section (2026-12-02, eighteenth change on the same branch)
+
+`HomePage.tsx` has a new `.home-views` section after the hero (`endToEndViews`: `incidentViews.platformOverview`, `incidentViews.workflowCanvas`, `productViews.coolingRecovery`), and the industries section now precedes Inside Last Mile. Styles are in `website-review.css` under `.lm-home`: each figure's flex share is its image proportion, so the three are the same height; they stack at 900 pixels and below. New asset `cooling-validated-recovery` comes from a 1024×640 attachment saved at `assets/originals/2026-12-product-screenshots/cooling-loop-b-validated-recovery.jpg` (its crop box is in that file's pixels). `ServiceTeaser` copy changed and its items are tighter on Home. Open points: a full-resolution cooling capture, SAP named in that view, and the unregistered vendor comparison in the service copy.
+
+## Home hero headline and portrait (2026-12-02, seventeenth change on the same branch)
+
+Headline is now `The platform industry` / `has been waiting for.`. In `website-review.css` (scoped to `.lm-home`): the heading size is derived from the viewport so each line fits; from 581 pixels up the copy column is `fit-content(60%)` and the portrait card is absolutely positioned and centred in the second column at 100% of the row height, so the copy sets the height. The pale frame on `.hero-visual` is removed.
+
+## Explorer moved to Singularity (2026-12-02, sixteenth change on the same branch)
+
+`/platform`: explorer section and the Infinit-Flow `Optional` label removed; the four products follow the hero. `/singularity`: hero uses `productViews.trendChart`; the explorer (`productViewSets.platformTour`) renders inside `.singularity-record-figure` with styles `.singularity-tour*` in `singularity-page.css`. `CLM-CTRL-004` use and allowed routes, image inventory placements, and tests updated. The page now shows two similar trend charts (hero, and the explorer's Asset Trend tab). Unused `.singularity-hero-figure`/`-media` rules remain in the stylesheet.
+
+## Home hero and Industries polish (2026-12-02, fifteenth change on the same branch)
+
+Home: eyebrow now `PLATFORM FOR INDUSTRIAL OPERATIONS`; heading on two lines (ink, then blue) with a fluid size scoped to `.lm-home` in `website-review.css`; `Municipal wastewater` added as the fourth industry tab. Industries: loop labels are positioned as percentages of the artwork in `supporting-pages.css` (no numbers), stage-card numbers are 18px like the titles, and the fit band is compact. Checked in a browser at 1440, 1210, 1040, and 390 pixels wide.
+
+## Use-case pages retired (2026-12-02, fourteenth change on the same branch)
+
+The standalone use-case pages and the `/use-cases` index are gone; every earlier address redirects permanently to `/industries` or the matching tab, and the sitemap lists none of them. Links across the site point at the tabs. `OperatingUseCaseBody` is now a single presentation with no `embedded` flag. The validator, claim traceability, claims and concept maps, use-case contracts, tests, and image inventory were updated to the new model (see the decision log). The inventory file was rewritten by a JSON tool, so its diff is large but only three entries moved. The page contract `content-source/pages/supporting-review.md` still describes the earlier `/industries` (three industries linking to use cases); the decision log is current. Checked in a browser: the four old addresses redirect to the right tab.
+
+## Industries consolidation (2026-12-02, thirteenth change on the same branch)
+
+All four Industries tabs show their use case on the page; question blocks and links to the use-case pages are gone. The loop image has its six stage names around it and no box (on-light copies from `scripts/prepare-loop-image.py`, blended with `mix-blend-mode: multiply`). Each evidence table has a footnote naming its reference. The standalone `/use-cases/*` pages still exist and are now redundant; retiring them is an open decision (see the decision log for what it touches). Checked in a browser at 1440 only.
+
+## Footer and legal pages (2026-12-02, tenth change on the same branch)
+
+The footer's `TAKE THE NEXT STEP` column is removed. `/privacy` and `/terms` are removed (routes, page file, sitemap entries), and the inquiry form no longer says `By submitting, you agree to our Privacy Policy and Terms.` Open point for the founder: the site collects contact details and now publishes no privacy policy or terms (see the decision log). `public/sitemap.xml` is committed with this change; it also carries regenerated dates.
+
+## Closing sections removed (2026-12-02, ninth change on the same branch)
+
+- The four product pages no longer have the `CONNECTED PLATFORM` cards or the closing call-to-action panel. `/platform` no longer has its closing call to action.
+- `/infinit-flow` no longer shows the note about configured connections and completed work not establishing recovery.
+- `/how-it-works` no longer has the `Explore cooling reference` link or the closing `LET’S GO THE LAST MILE` section.
+- Statements in the sections below that these were kept are superseded. The styles for the removed sections remain in the page stylesheets unused. The page contracts under `content-source/pages/` still describe the removed sections in places; the decision log entry for 2026-12-02 is the current record.
+- `npm run validate` passes. Each of the six pages was loaded in a browser to confirm it renders and the removed sections are absent; layout was not reviewed visually.
+
+## Infinit-Flow and Singularity images (2026-12-01, eighth change on the same branch)
+
+- **`/infinit-flow`**: the LC2 flow designer canvas (inputs, assets, rules, legend) replaces the routing concept illustration; caption, note, and the four columns stay beneath it. It is a crop, not the whole capture, because the `Act And Tell` column and the execution trace name a third-party ticket system. The earlier side-by-side crop is gone.
+- **`/singularity`**: the supplied Trend Chart image replaces the concept illustration; the caption and three cards stay beneath it. **Open point:** the source is marked `MOCKUP`; the crop stops just above that label. The founder should confirm before public release.
+- The old illustrations' overlay styles remain in the page stylesheets unused, and their image files remain in `public/images/platform/` unreferenced.
+- Checked in a browser at 1440 and 390.
+
+## Infinit-Control hero (2026-12-01, seventh change on the same branch)
+
+The `/infinit-control` hero image is now the whole LC5 Control Overview (content area only), up to 640 pixels wide beside the opening copy; on phones it is the decision list through the Priority column. This supersedes the hero description in the sections below. Checked in a browser at 1440 and 390.
+
+## Infinit-Signal product view (2026-12-01, sixth change on the same branch)
+
+On `/infinit-signal`, the Signal Overview product capture replaces the concept illustration under `From incoming signals to meaningful context.`; the three columns of text stay beneath it. The labels that sat over the old illustration are gone. The capture's Pipeline Custody panel reads `Infinite Signal` (open point). The overlay styles for the old illustration remain in `infinit-signal-page.css` unused, and its image files remain in `public/images/platform/` unreferenced. Checked in a browser at 1440 and 390.
+
+## Platform page changes (2026-12-01, fifth change on the same branch)
+
+On `/platform`: the hero is two columns with the LC1 operations overview on the right (content area only, no navigation rail or application header; the globe with the T2 callout at 900 pixels and below). The tour has two selectors, `Asset Detail` and `Asset Trend`; the `Operations overview` tab is gone and `Ops.png` is unpublished. The collapsed `How the four products work together` section and its illustration are removed. `Your systems. Your standards.` stays on one line in its heading. Statements about the Platform tour and the illustration in the sections below are superseded. Checked in a browser at 1440 and 390.
+
+## Walkthrough text width (2026-12-01, fourth change on the same branch)
+
+On `/how-it-works`, text under each transformer image now runs the full width of that image. Captions match their image's width, including the two narrower crops. In chapter 4 the repair paragraph and the outcome record span the chart instead of sitting in two half-width columns, and the closing sentence fills its column beside the Validation Checks crop. Checked at 1440 only.
+
+## Example-data lines removed (2026-12-01, third change on the same branch)
+
+Every "example operating data" line is removed from the site: under product images on `/`, `/platform`, `/infinit-flow`, and `/infinit-control`; the team-view line on `/our-service` (the group label above the views stays); and the walkthrough's source line on `/how-it-works`. Statements about a disclosure line in the two sections below are superseded. Open point for the founder before public release: the pages no longer say the screens show example data (see the decision log).
+
+## Product screenshot polish (2026-12-01, second change on the same branch)
+
+Same branch, `cursor/transformer-incident-walkthrough`. Not merged. Nothing was deployed. Review at `preview.lastmileinc.ai`. Where this section and the walkthrough section below disagree about screenshot presentation, this section is current.
+
+- **Removed everywhere**: the `Enlarge screenshot` control and its dialog; the `Product screenshot ·` prefix; the two Cloud Operations captions.
+- **Disclosure**: `Example operating data.` once per example or tour (`/`, `/platform` tour, `/infinit-flow`, the two `/infinit-control` images); the walkthrough’s introductory line only on `/how-it-works`; the team-view line once on `/our-service`.
+- **`/platform#product-tour`**: three tabs unchanged. Each image is the capture’s content area without the application header, up to 1120 pixels wide, all at one proportion, so nothing moves when the tab changes. At 900 pixels and below: the selected site on the globe, the Active Conditions panel, the chart panel.
+- **`/how-it-works`**: chapter 4 shows the recovery chart across the chapter width, then the paragraph and outcome record, then the Validation Checks crop beside `Closed` / `Amber` and the closing sentence. On a phone the chart has the full content row with the result directly beneath; the Validation Checks crop is not shown there. Chapters 1 to 3 keep one height when the view changes.
+- **`/infinit-control`**: hero crop stops after the Priority column at 900 pixels and below. **`/infinit-flow`** and **`/`**: placement unchanged; control and label removed.
+- **`/our-service`**: the two team views are cropped below the application header and have phone crops (Site Footprint panel, top of the Open Issues list).
+- **Shared implementation**: `ProductViews.tsx` is now a plain figure plus the selector group; `product-views.css` has no dialog, shadow, or pointer styles; `scripts/prepare-product-screenshots.py` holds every crop rectangle in one list and takes an optional basename prefix (`python3 scripts/prepare-product-screenshots.py transformer-`).
+- **Checks**: `npm run validate` passes (18 tests). In a browser at 390, 768, and 1440 pixels on `/`, `/platform`, `/how-it-works`, `/infinit-flow`, and `/infinit-control`: no enlarge controls or dialogs, no horizontal overflow, every selected image loaded, and the explorer height identical across tabs. Tabs were operated by keyboard on `/platform` (arrow keys, Enter) and by click events elsewhere. `/our-service` was checked at 1440 only.
+- **Below the phone legibility target (about 9 CSS pixels for interface text)**: Platform Equipment trends chart (about 5.5), LC7 recovery chart and LC4 trend chart (about 7), LC3 Selected Ticket (about 7), LC5 decision list in the walkthrough (about 8). The supplied captures have no narrower crop that keeps their time axis or columns.
+- **Left behind**: a temporary checkout of the previous commit at `/tmp/lm-before`, used for before captures. Remove it with `git worktree remove /tmp/lm-before`.
+
+## Transformer incident walkthrough (2026-12-01)
+
+Branch `cursor/transformer-incident-walkthrough`, based on `main` after PR #22. Not merged. Nothing was deployed by this work. Review at `preview.lastmileinc.ai` (the existing tunnel to Vite on port 5173, serving this checkout).
+
+- **`/`**: `Inside Last Mile` is now two columns: `See why Crew 2 is the right call.`, the supplied paragraph, and the single link `Follow the transformer incident` -> `/how-it-works#transformer-incident` on the left; the LC6 Recommended Action panel at 600 CSS pixels on the right, with a tighter crop on phones. The operations overview figure, its caption, its Enlarge control, and the two earlier links are gone from Home. Hero, industries, service, and closing sections are unchanged.
+- **`/how-it-works`**: the cooling-pump walkthrough is replaced at the same position by `#transformer-incident` (`INSIDE THE PLATFORM` / `Follow a transformer incident from warning to verified repair.`): four chapters. Chapters 1 to 3 each show one image with two labeled selectors (LC1/LC2, LC4/LC3, LC6/LC5). Chapter 4 shows the LC7 Temperatures chart with the LC7 Validation Checks panel, the repair paragraph, a four-line outcome record, `Ticket INC0012107: Closed` and `Transformer T2: Amber`, and the closing sentence, all without opening anything. One `Explore cooling reference` link to `/use-cases/data-center-cooling` remains after the walkthrough. The page introduction, the Accountable Operations ring, and the closing demo call to action are unchanged. `Follow one issue` in the introduction now points to `#transformer-incident`; `#follow-the-response` still resolves.
+- **`/infinit-flow`**: the LC2 workflow crop sits beside the `You got workflows?  We do workflows.` introduction with the supplied caption. The routing illustration and its four columns are unchanged below it.
+- **`/infinit-control`**: the hero is two columns with the LC5 decision list (through the Ticket column) beside the opening copy, replacing the full-width asset detail figure. The `Keep the wider operation in view.` section and its map are removed. At `#work-completion-vs-recovery`, the LC7 chart sits between the introduction and the Cooling Loop B worked example, with one sentence and the link `Follow the transformer incident`.
+- **Unchanged**: `/platform` (product tour), `/industries`, `/singularity`, `/infinit-signal`, `/use-cases/data-center-cooling` and its other incoming links.
+- **Shared implementation**: `src/app/content/transformerIncident.ts` (crops, alt text, captions, chapter order), `src/styles/transformer-incident.css`, and three additions to `ProductViews.tsx` / `productViews.ts`: an optional phone crop per view (`mobileImage`, 640 pixels and below), an optional display-width cap (`maxDisplayWidth`), and `showAudience` / `enlarge` switches. Selectors now also choose on Enter and Space in their own key handler.
+- **Assets**: originals in `assets/originals/2026-12-transformer-incident/` (seven `2880×1800` PNGs; the request named `.webp`, but PNGs with the same base names were what was supplied). `python3 scripts/prepare-product-screenshots.py --incident` writes twelve crops to `public/images/product-views/transformer-*` in AVIF and WebP at several widths plus a JPEG fallback. Crop rectangles are listed in that script and in `content-source/image-inventory.json`. The full captures are not in `public/`.
+- **Removed from `public/`**: `operations-overview-map*` (`hud.png` is unpublished; the original is kept).
+- **Governance**: claim `CLM-CTRL-005` and release-gate entry `LM-WEB-INCIDENT-001` added; `route-claims.json` updated for `/`, `/how-it-works`, `/infinit-flow`, and `/infinit-control`; a new test checks the seven sources, the crops, the anchor, the closed-versus-amber text, and the editorial rules.
+- **Checks**: `npm run validate` passes (18 tests). In a browser at 1440×900 and 390×844: no horizontal overflow on `/` or `/how-it-works`; the Home link lands with the walkthrough heading in view below the header; each of the three selectors was operated by keyboard (arrow keys, Enter) or by tap and changed image, caption, and alt text together; all seven sources loaded in their assigned views; the chapter 4 chart, outcome record, and amber sentence are visible without interaction.
+- **Open points for review**:
+  1. The LC3 `Selected Ticket` panel itself reads `Infinite Flow · Power Distribution`. It is shown as captured. A recapture with the public name, or dropping that second view, would remove it.
+  2. On a phone the two chapter 4 panels are about 325 CSS pixels wide, so their small labels are hard to read without `Enlarge screenshot`. The shape of the curves and all the facts in the HTML beside them are readable.
+  3. The LC2 crop is a region of the workflow canvas, so neighbouring paths and the top edge of the next asset step are cut at its edges.
+  4. One sentence was written for this change and was not in the request: the text beside the chart on `/infinit-control`.
+  5. `public/sitemap.xml` was already modified in the working tree before this work (regenerated dates) and is left uncommitted.
 
 ## Product screenshot update (2026-11-22)
 

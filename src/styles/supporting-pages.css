@@ -188,6 +188,251 @@ body.lm-makeover .sector-actions {
   flex-wrap: wrap;
 }
 
+/* Industry explorer: four industries */
+body.lm-makeover .sector-list[data-slot=tabs-list] {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1020px) {
+  body.lm-makeover .sector-list[data-slot=tabs-list] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Industry explorer: a use case shown on the page, under the industry introduction */
+body.lm-makeover .sector-use-case {
+  margin-top: 48px;
+  border: 1px solid var(--lm-steel);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* The use-case sections were built as full-page bands; inside a tab they are tighter and their titles sit below the industry title. */
+body.lm-makeover .sector-use-case .lm-v2-section {
+  padding-block: 52px;
+}
+
+body.lm-makeover .sector-use-case .lm-v2-section + .lm-v2-section {
+  border-top: 1px solid var(--lm-wash);
+}
+
+body.lm-makeover .sector-use-case .lm-v2-container {
+  width: auto;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 40px;
+}
+
+body.lm-makeover .sector-use-case .lm-v2-section__head h2 {
+  margin-top: 14px;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -1px;
+}
+
+body.lm-makeover .sector-use-case .lm-v2-section__head > p:not(.lm-eyebrow) {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Industry introduction: text takes the width; "What's at stake" is a compact panel as tall as the text. */
+body.lm-makeover .sector-overview {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+  align-items: stretch;
+}
+
+body.lm-makeover .sector-overview p:not(.eyebrow) {
+  max-width: none;
+}
+
+body.lm-makeover .sector-priorities {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  padding: 16px 20px;
+}
+
+body.lm-makeover .sector-priorities > * {
+  margin: 0;
+}
+
+body.lm-makeover .sector-priorities-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  white-space: nowrap;
+}
+
+body.lm-makeover .sector-priorities-label svg {
+  color: var(--lm-blue-dark);
+}
+
+body.lm-makeover .sector-priorities strong {
+  display: block;
+  padding: 9px 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  border-top: 1px solid var(--lm-steel);
+}
+
+@media (max-width: 800px) {
+  body.lm-makeover .sector-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+/* Section text runs the width of its section instead of stopping at a fixed measure. */
+body.lm-makeover .sector-use-case .lm-v2-section__head,
+body.lm-makeover .sector-use-case .lm-v2-section__head > p {
+  max-width: none;
+}
+
+body.lm-makeover .sector-use-case .lm-v2-section__head {
+  margin-bottom: 28px;
+}
+
+/* Part 3: the section label and its sentence on the left, the Accountable Operations Loop on the right. */
+body.lm-makeover .sector-use-case .lm-use-case-loop-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  align-items: center;
+}
+
+/* The ring with its stage names. The figure is exactly the image box, so each name is placed
+   as a percentage of the artwork, right against the outer edge of the segment it names. */
+body.lm-makeover .lm-use-case-loop {
+  position: relative;
+  width: 320px;
+  margin: 18px 34px;
+}
+
+/* No box: the backdrop is white in this copy of the artwork, so multiplying it onto the band
+   leaves only the ring, and the mask fades what remains of the rectangle's edge. */
+body.lm-makeover .lm-use-case-loop img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at center, #000 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at center, #000 78%, transparent 100%);
+}
+
+body.lm-makeover .lm-use-case-loop ol {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.lm-makeover .lm-use-case-loop li {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--lm-ink);
+}
+
+/* Clockwise from the top: Evidence, Understand, Decide, Coordinate, Act, Verify. */
+body.lm-makeover .lm-use-case-loop li:nth-child(1) { left: 38%; bottom: 93%; transform: translateX(-50%); }
+body.lm-makeover .lm-use-case-loop li:nth-child(2) { left: 69%; bottom: 87%; }
+body.lm-makeover .lm-use-case-loop li:nth-child(3) { left: 84.5%; top: 47%; transform: translateY(-50%); }
+body.lm-makeover .lm-use-case-loop li:nth-child(4) { left: 72%; top: 82%; }
+body.lm-makeover .lm-use-case-loop li:nth-child(5) { right: 73%; top: 82%; }
+body.lm-makeover .lm-use-case-loop li:nth-child(6) { right: 85%; top: 40%; transform: translateY(-50%); }
+
+/* Footnote for the asterisks in the evidence table. */
+body.lm-makeover .sector-use-case .lm-use-case-footnote {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--lm-copy);
+}
+
+body.lm-makeover .sector-use-case .lm-use-case-loop-head p:not(.lm-eyebrow) {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Stage panels: number and title on one line. */
+body.lm-makeover .sector-use-case .lm-response-stages > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: baseline;
+  align-content: start;
+}
+
+body.lm-makeover .sector-use-case .lm-response-stages > li > div {
+  display: contents;
+}
+
+/* The number is set at the title's size so the two read as one line. */
+body.lm-makeover .sector-use-case .lm-response-stages h3,
+body.lm-makeover .sector-use-case .lm-response-stages > li > span {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* "Let's establish the fit": a compact closing band. */
+body.lm-makeover .fit-section.section-space {
+  padding-block: 44px;
+}
+
+body.lm-makeover .fit-section .fit-questions li {
+  padding-block: 11px;
+  align-items: baseline;
+}
+
+body.lm-makeover .fit-section .fit-questions li > span {
+  padding-top: 0;
+}
+
+body.lm-makeover .sector-use-case .lm-response-stages strong,
+body.lm-makeover .sector-use-case .lm-response-stages p {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 800px) {
+  body.lm-makeover .sector-use-case .lm-use-case-loop-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  body.lm-makeover .lm-use-case-loop {
+    width: 220px;
+    margin: 16px 40px;
+  }
+
+  body.lm-makeover .lm-use-case-loop li {
+    font-size: 12px;
+  }
+}
+
+body.lm-makeover .sector-use-case .lm-v2-columns-2 + * {
+  margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+  body.lm-makeover .sector-use-case .lm-v2-section {
+    padding-block: 36px;
+  }
+
+  body.lm-makeover .sector-use-case .lm-v2-container {
+    padding-inline: 16px;
+  }
+}
+
 /* Form next-step helper inside ReviewRoot */
 body.lm-makeover .lm-form__next-step {
   margin-top: 10px;

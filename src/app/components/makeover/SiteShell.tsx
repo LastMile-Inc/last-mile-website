@@ -28,13 +28,6 @@ const routesWithoutReviewChrome = new Set([
   "/signal-to-action",
   "/company/newsroom",
   "/contact",
-  "/privacy",
-  "/terms",
-  "/use-cases",
-  "/use-cases/manufacturing-compressed-air",
-  "/use-cases/data-center-cooling",
-  "/use-cases/municipal-wastewater",
-  "/use-cases/cold-storage-refrigeration",
 ]);
 
 function useShowReviewChrome() {
@@ -356,8 +349,12 @@ export function SiteFooter() {
     <>
       <footer className="site-footer wrap">
         <div className="footer-top">
-          <div>
-            <Brand />
+          <div className="footer-brand">
+            {/* The logo, large and centred in the open space, with the header's wordmark beneath it. */}
+            <a className="brand brand-stacked" href="/" aria-label="Last Mile home">
+              <img src="/last-mile-logo-hd.png" alt="" width="710" height="426" loading="lazy" />
+              <span>LAST MILE</span>
+            </a>
           </div>
           <div className="footer-links">
             <div>
@@ -382,22 +379,11 @@ export function SiteFooter() {
               <a href="/private-beta">Private beta</a>
               <a href="/contact">Contact</a>
             </div>
-            <div>
-              <span>TAKE THE NEXT STEP</span>
-              <a href="/demo">
-                Request a demo <ArrowUpRight size={15} />
-              </a>
-              <a href="/private-beta">
-                Explore the beta <ArrowUpRight size={15} />
-              </a>
-              <a href="/privacy">Privacy</a>
-              <a href="/terms">Terms</a>
-            </div>
           </div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Last Mile, Inc.</span>
-          <p>Good Service Remembers...Great Service Anticipates.</p>
+          <p className="service-motto"><span>Good Service Remembers...</span>Great Service Anticipates.</p>
         </div>
       </footer>
       {showReviewChrome && (
@@ -428,8 +414,9 @@ export function ServiceTeaser() {
           <span>Great Service Anticipates.</span>
         </h2>
         <p>
-          You should feel known, supported, and one step ahead. That’s the
-          relationship we’re building into Last Mile from day one.
+          We are re-defining what it means to serve enterprise platform
+          customers. You should feel known, supported, and one step ahead.
+          That’s the relationship we’re building into Last Mile from day one.
         </p>
         <a className="text-link" href="/our-service">
           Explore our service approach <ArrowRight size={18} />
@@ -453,8 +440,9 @@ export function ServiceTeaser() {
           <Phone />
           <h3>We make the first call.</h3>
           <p>
-            When Last Mile platform health checks flag an issue, we reach out
-            directly.
+            When our internal Last Mile platform health checks flag an issue,
+            WE REACH OUT DIRECTLY to your designated teams. What software
+            vendor or supplier does that? Last Mile does!
           </p>
         </div>
       </div>
@@ -501,15 +489,18 @@ export function PageIntro({
   accent,
   description,
   children,
+  homeTitle = false,
 }: {
   label: string;
   title: string;
   accent?: string;
   description: string;
   children?: React.ReactNode;
+  /** Sets the heading exactly like the Home hero: two lines at the same size, the second in blue. */
+  homeTitle?: boolean;
 }) {
   return (
-    <section className="page-intro wrap">
+    <section className={homeTitle ? "page-intro page-intro--home-title wrap" : "page-intro wrap"}>
       <p className="eyebrow">{label}</p>
       <h1>
         {title}
