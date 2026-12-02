@@ -215,9 +215,9 @@ export function InfinitControlPage() {
         </div>
 
         <ProductViewFigure
-          view={incidentViews.decisionQueue}
+          view={incidentViews.controlOverview}
           className="control-hero-shot"
-          sizes="(max-width: 640px) calc(100vw - 34px), (max-width: 1080px) calc(100vw - 74px), 680px"
+          sizes="(max-width: 1080px) min(calc(100vw - 74px), 640px), 640px"
           priority
         />
       </section>

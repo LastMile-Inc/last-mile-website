@@ -70,6 +70,22 @@ export const incidentViews = {
     maxDisplayWidth: 560,
   },
 
+  /**
+   * Infinit-Flow page: the designer canvas from its inputs through its rules. It stops before the
+   * Act And Tell column, which names a third-party ticket system. On phones, the asset and rule steps alone.
+   */
+  workflowCanvas: {
+    id: "transformer-workflow-canvas",
+    source: "LC2",
+    label: "Power distribution workflow",
+    alt: "The power distribution workflow in the flow designer: two live inputs feed four asset steps, and Transformer T2’s readings trigger the hot-spot and top-oil rules.",
+    audience: "customer",
+    published: true,
+    image: crop("transformer-workflow-canvas", 1284, 1118, [480, 640, 960]),
+    mobileImage: crop("transformer-workflow-rules", 803, 586, [480, 640]),
+    maxDisplayWidth: 760,
+  },
+
   temperatureTrend: {
     id: "transformer-temperature-trend",
     source: "LC4",
@@ -134,16 +150,21 @@ export const incidentViews = {
     maxDisplayWidth: 620,
   },
 
-  /** Infinit-Control opening: the decision list cut after the Ticket column so it stays legible beside copy. */
-  decisionQueue: {
-    id: "transformer-decision-queue",
+  /**
+   * Infinit-Control hero: the whole Control Overview, without the navigation rail and application header.
+   * On phones, the decision list alone, cut after the Priority column so it stays readable.
+   */
+  controlOverview: {
+    id: "transformer-control-overview",
     source: "LC5",
-    label: "Decision list",
-    alt: "The T2 thermal breach is first among the open issues that need a decision, marked P1 Critical.",
+    label: "Control overview",
+    alt: "The Control Overview: open issues that need a decision with the T2 thermal breach first, the recommended action for it, and the crews available to respond.",
     audience: "customer",
     published: true,
-    image: crop("transformer-decision-queue", 1342, 620, [480, 640, 960]),
+    image: crop("transformer-control-overview", 2354, 1646, [480, 640, 960, 1280, 1920]),
     mobileImage: crop("transformer-decision-priority", 1084, 620, [480, 640, 960]),
+    // A whole dashboard beside the opening copy: large enough to recognise, not so large it dominates.
+    maxDisplayWidth: 640,
   },
 } as const satisfies Record<string, IncidentView>;
 

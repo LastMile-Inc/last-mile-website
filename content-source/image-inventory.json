@@ -132,35 +132,32 @@
     },
     {
       "status": "active",
-      "deliveryBasename": "semantic-operating-record-v3",
-      "sourceFilename": "semantic-operating-record-v3.png",
-      "canonicalSpecName": "semantic-operating-record-v3.png",
-      "preservedOriginalPath": "assets/originals/2026-10-approved/semantic-operating-record-v3.png",
+      "deliveryBasename": "trend-chart",
+      "sourceFilename": "trend chart.png",
+      "canonicalSpecName": "trend-chart.png",
+      "preservedOriginalPath": "assets/originals/2026-12-product-screenshots/trend-chart.png",
       "originalDimensions": {
-        "width": 1672,
-        "height": 941
+        "width": 2880,
+        "height": 1800
       },
-      "originalBytes": 2044473,
-      "originalSha256": "e6191b18615d17f7",
+      "originalBytes": 768746,
+      "originalSha256": "a458ec7ae6e0d725",
       "route": "/singularity",
       "routes": [
         "/singularity"
       ],
-      "placement": "/singularity main explanatory illustration",
-      "alt": "Conceptual illustration showing six disparate operational sources passing through a connected context layer into one shared operating record.",
-      "caption": "Concept illustration",
-      "deliveryFiles": [
-        "public/images/platform/semantic-operating-record-v3-640.avif",
-        "public/images/platform/semantic-operating-record-v3-640.webp",
-        "public/images/platform/semantic-operating-record-v3-960.avif",
-        "public/images/platform/semantic-operating-record-v3-960.webp",
-        "public/images/platform/semantic-operating-record-v3-1280.avif",
-        "public/images/platform/semantic-operating-record-v3-1280.webp",
-        "public/images/platform/semantic-operating-record-v3-1672.avif",
-        "public/images/platform/semantic-operating-record-v3-1672.webp",
-        "public/images/platform/semantic-operating-record-v3.png"
+      "placement": "/singularity section `Different sources. One connected understanding.`, above its caption and three cards",
+      "alt": "Trend chart for Transformer T2 showing load and top-oil temperature over 24 hours against their warning and breach limits, with the conditions raised in that period.",
+      "caption": null,
+      "crops": [
+        { "basename": "trend-chart", "box": [505, 180, 2848, 1766], "size": "2343x1586", "widths": [480, 640, 960, 1280, 1920, 2343], "use": "The Trend Chart panels beside the navigation rail and below the breadcrumb" },
+        { "basename": "trend-chart-conditions", "box": [2318, 492, 2848, 1040], "size": "530x548", "widths": [530], "use": "900px and below: the Conditions In Range panel" }
       ],
-      "notes": "16:9 aspect ratio (1672x941 native). Displayed with live HTML labels for Source information, Connected context, and Shared operating record."
+      "deliveryFiles": [
+        "public/images/product-views/trend-chart.jpg",
+        "public/images/product-views/trend-chart-conditions.jpg"
+      ],
+      "notes": "Supplied 2026-12-01 (saved without spaces in its name); it replaces the AI-generated concept illustration semantic-operating-record-v3 and the three live labels positioned over it. OPEN POINT FOR THE FOUNDER: the source is a design mockup, not a capture of the running product. It carries a small MOCKUP label over its bottom-right corner (rows 1767 to 1785), and its interface differs from the other captures. The published crop stops at row 1766, just above that label, so the label is not shown and the bottom border of the two lowest panels is cut. Confirm before public release that a mockup may be shown here without that label."
     },
     {
       "status": "active",
@@ -257,38 +254,6 @@
         "public/images/platform/infinit-flow-control-room.png"
       ],
       "notes": "16:9 aspect ratio (1672x941 native). Treated as a conceptual product illustration."
-    },
-    {
-      "status": "active",
-      "deliveryBasename": "orchestration-routing-web-v4",
-      "sourceFilename": "Industrial Data Flow Network.png",
-      "canonicalSpecName": "Industrial Data Flow Network.png",
-      "preservedOriginalPath": "assets/originals/2026-10-approved/Industrial Data Flow Network.png",
-      "originalDimensions": {
-        "width": 1672,
-        "height": 941
-      },
-      "originalBytes": 1887567,
-      "originalSha256": "d5510cbe6e0a5079",
-      "route": "/infinit-flow",
-      "routes": [
-        "/infinit-flow"
-      ],
-      "placement": "/infinit-flow main explanatory illustration",
-      "alt": "Conceptual illustration showing operating context routing through response rules and approvals to people and connected systems, with progress and return evidence converging at a right-hand return junction.",
-      "caption": "Concept illustration",
-      "deliveryFiles": [
-        "public/images/platform/orchestration-routing-web-v4-640.avif",
-        "public/images/platform/orchestration-routing-web-v4-640.webp",
-        "public/images/platform/orchestration-routing-web-v4-960.avif",
-        "public/images/platform/orchestration-routing-web-v4-960.webp",
-        "public/images/platform/orchestration-routing-web-v4-1280.avif",
-        "public/images/platform/orchestration-routing-web-v4-1280.webp",
-        "public/images/platform/orchestration-routing-web-v4-1672.avif",
-        "public/images/platform/orchestration-routing-web-v4-1672.webp",
-        "public/images/platform/orchestration-routing-web-v4.png"
-      ],
-      "notes": "16:9 aspect ratio (1672x941 native). Simplified replacement for orchestration-routing-v3.png with live HTML/SVG labels."
     },
     {
       "status": "active",
@@ -539,9 +504,11 @@
       "alt": "In the power distribution workflow, Transformer T2’s readings trigger the hot-spot rule and then the top-oil rule while Transformer T1 is paused.",
       "caption": "The power distribution workflow shows T1 paused, T2 under load, and both temperature rules firing. The hot-spot rule triggers first at 2:10 PM. The top-oil rule follows at 2:12 PM.",
       "crops": [
-        { "basename": "transformer-workflow-rules", "box": [985, 212, 1788, 798], "size": "803x586", "widths": [480, 640, 803], "use": "T1 and T2 asset steps with the hot-spot and top-oil rule steps" }
+        { "basename": "transformer-workflow-rules", "box": [985, 212, 1788, 798], "size": "803x586", "widths": [480, 640, 803], "use": "T1 and T2 asset steps with the hot-spot and top-oil rule steps (walkthrough; Infinit-Flow at 900px and below)" },
+        { "basename": "transformer-workflow-canvas", "box": [502, 204, 1786, 1322], "size": "1284x1118", "widths": [480, 640, 960, 1284], "use": "Infinit-Flow main image from 2026-12-01: the designer canvas from its inputs through its rules, with the legend. It stops before the Act And Tell column and above the execution trace, which name a third-party ticket system." }
       ],
       "deliveryFiles": [
+        "public/images/product-views/transformer-workflow-canvas.jpg",
         "public/images/product-views/transformer-workflow-rules.jpg"
       ],
       "notes": "Transformer T2 incident capture with example operating data. The filename's `infinite` spelling is the supplied name and is kept. The crop is a region of the workflow canvas, which has no panel edge there: neighbouring paths and the top of the next asset step are cut at the edges. It excludes the navigation, the properties pane, the execution trace, and the step that names a third-party ticket system. On /infinit-flow the caption is `The power distribution workflow connects T2’s readings to the rules that open a ticket and notify the on-call operator.`"
@@ -607,9 +574,11 @@
       "crops": [
         { "basename": "transformer-decision-list", "box": [502, 314, 2384, 934], "size": "1882x620", "widths": [480, 640, 960, 1280, 1882], "use": "Open Issues, Decision Needed panel through the Impact column (walkthrough)" },
         { "basename": "transformer-decision-queue", "box": [502, 314, 1844, 934], "size": "1342x620", "widths": [480, 640, 960, 1342], "use": "The same panel through the Ticket column (Infinit-Control hero; 900px and below in the walkthrough, where its text is slightly under the legibility target at phone width)" },
-        { "basename": "transformer-decision-priority", "box": [502, 314, 1586, 934], "size": "1084x620", "widths": [480, 640, 960, 1084], "use": "The same panel through the Priority column (Infinit-Control hero at 900px and below)" }
+        { "basename": "transformer-decision-priority", "box": [502, 314, 1586, 934], "size": "1084x620", "widths": [480, 640, 960, 1084], "use": "The same panel through the Priority column (Infinit-Control hero at 900px and below)" },
+        { "basename": "transformer-control-overview", "box": [502, 130, 2856, 1776], "size": "2354x1646", "widths": [480, 640, 960, 1280, 1920, 2354], "use": "Infinit-Control hero from 2026-12-01: the whole content area, without the navigation rail and application header, drawn up to 640px wide. Unlike the walkthrough crops it includes the summary cards, including Average Confidence." }
       ],
       "deliveryFiles": [
+        "public/images/product-views/transformer-control-overview.jpg",
         "public/images/product-views/transformer-decision-list.jpg",
         "public/images/product-views/transformer-decision-queue.jpg",
         "public/images/product-views/transformer-decision-priority.jpg"
@@ -838,6 +807,32 @@
       "originalSha256": "50578610ee0289be",
       "displayedOn": [],
       "notes": "Superseded on 2026-11-22 on /infinit-control by the product screenshot operations-overview-map (shared oversight section). Delivery files under public/images/platform/mission-control-v2* are no longer referenced by any route."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "semantic-operating-record-v3.png",
+      "preservedOriginalPath": "assets/originals/2026-10-approved/semantic-operating-record-v3.png",
+      "originalDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "originalBytes": 2044473,
+      "originalSha256": "e6191b18615d17f7",
+      "displayedOn": [],
+      "notes": "Concept illustration. Replaced on /singularity on 2026-12-01 by the Trend Chart image. Delivery files under public/images/platform/semantic-operating-record-v3* are no longer referenced by any route."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "Industrial Data Flow Network.png",
+      "preservedOriginalPath": "assets/originals/2026-10-approved/Industrial Data Flow Network.png",
+      "originalDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "originalBytes": 1887567,
+      "originalSha256": "d5510cbe6e0a5079",
+      "displayedOn": [],
+      "notes": "Concept illustration (orchestration-routing-web-v4). Replaced on /infinit-flow on 2026-12-01 by the LC2 workflow canvas crop. Delivery files under public/images/platform/orchestration-routing-web-v4* are no longer referenced by any route."
     },
     {
       "status": "superseded_not_displayed",

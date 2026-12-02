@@ -1,5 +1,20 @@
 # Decision log
 
+## 2026-12-01 — Infinit-Flow and Singularity: supplied screens replace the concept illustrations
+
+Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only):
+- **`/infinit-flow`.** Under `You got workflows?  We do workflows.`, the LC2 flow designer canvas replaces the AI-generated routing illustration and the labels positioned over it. The existing caption, note, and four columns stay beneath it. The image is not the whole capture: it stops before the `Act And Tell` column and above the execution trace, because both name a third-party ticket system and the 2026-12-01 walkthrough decision keeps that name out of public images. The smaller LC2 crop that sat beside the introduction is no longer shown separately.
+- **`/singularity`.** Under `Different sources. One connected understanding.`, the supplied Trend Chart image replaces the AI-generated illustration and its three labels. The caption and three cards stay beneath it.
+- **Open point for the founder.** The Trend Chart source is a design mockup, not a capture of the running product: it is marked `MOCKUP` in its bottom-right corner. The published crop stops just above that label. Confirm before public release that it may be shown this way. No claim was registered against it.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
+## 2026-12-01 — Infinit-Control hero shows the whole Control Overview
+
+Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only): the `/infinit-control` hero image is the whole LC5 Control Overview (content area without the navigation rail and application header) instead of the decision-list panel alone, drawn no wider than 640 pixels beside the opening copy. On phones it remains the decision list through the Priority column. The image includes the dashboard's summary cards, which the walkthrough crop of LC5 leaves out.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
 ## 2026-12-01 — Infinit-Signal: product capture replaces the concept illustration
 
 Decision (requested by Rodney, 2026-12-01; review branch `cursor/transformer-incident-walkthrough` only): on `/infinit-signal`, under `From incoming signals to meaningful context.`, the supplied Signal Overview capture replaces the AI-generated concept illustration (`signal-handoff-web-v3`). The live region headings and five qualification labels that were positioned over the illustration are removed with it, because they pointed at parts of that picture. The three editorial columns stay beneath the new image. The image is the capture's content area without the navigation rail and application header, with the Signal Overview panel alone at 900 pixels and below. Open point: inside the capture, the Pipeline Custody panel reads `Infinite Signal` rather than Infinit-Signal; it is shown as captured. The product-views claim scope (`CLM-CTRL-004`) was not extended to this page; no new claim wording was added.

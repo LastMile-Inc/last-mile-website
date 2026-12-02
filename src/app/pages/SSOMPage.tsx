@@ -7,7 +7,9 @@ import {
   GitBranch,
   Users,
 } from "lucide-react";
+import { ProductViewFigure } from "@/app/components/makeover/ProductViews";
 import { SEO } from "@/app/components/SEO";
+import { productViews } from "@/app/content/productViews";
 import { trackEvent } from "@/app/lib/analytics";
 import { createBreadcrumbSchema, createProductSchema } from "@/app/lib/structuredData";
 import "@/styles/singularity-page.css";
@@ -223,87 +225,18 @@ export function SSOMPage() {
             </p>
           </div>
 
-          <figure
-            className="singularity-record-figure"
-            aria-label="Diagram showing source information, connected context, and a shared operating record"
-          >
-            <div className="singularity-record-canvas">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcSet="/images/platform/semantic-operating-record-v3-640.avif 640w, /images/platform/semantic-operating-record-v3-960.avif 960w, /images/platform/semantic-operating-record-v3-1280.avif 1280w, /images/platform/semantic-operating-record-v3-1672.avif 1672w"
-                  sizes="(max-width: 1320px) calc(100vw - 48px), 1260px"
-                />
-                <source
-                  type="image/webp"
-                  srcSet="/images/platform/semantic-operating-record-v3-640.webp 640w, /images/platform/semantic-operating-record-v3-960.webp 960w, /images/platform/semantic-operating-record-v3-1280.webp 1280w, /images/platform/semantic-operating-record-v3-1672.webp 1672w"
-                  sizes="(max-width: 1320px) calc(100vw - 48px), 1260px"
-                />
-                <img
-                  className="singularity-record-img"
-                  src="/images/platform/semantic-operating-record-v3.png"
-                  alt="Diagram showing six disparate operational sources passing through a connected context layer into one shared operating record."
-                  width={1672}
-                  height={941}
-                  loading="eager"
-                  decoding="async"
-                />
-              </picture>
+          <div className="singularity-record-figure">
+            <ProductViewFigure
+              view={productViews.trendChart}
+              sizes="(max-width: 1160px) calc(100vw - 120px), 1040px"
+            />
 
-              {/* Subtle SVG leader lines connecting the three live labels to the composition on desktop/tablet */}
-              <svg
-                className="singularity-record-leaders"
-                viewBox="0 0 1672 941"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <line x1="388" y1="88" x2="388" y2="136" />
-                <circle cx="388" cy="136" r="4" />
-                <line x1="844" y1="88" x2="844" y2="118" />
-                <circle cx="844" cy="118" r="4" />
-                <line x1="1338" y1="88" x2="1338" y2="164" />
-                <circle cx="1338" cy="164" r="4" />
-              </svg>
-
-              {/* Three live labels aligned to the composition */}
-              <div className="singularity-record-labels">
-                <div className="singularity-record-pill singularity-record-pill--left">
-                  <span className="singularity-record-pill-num">1.</span>
-                  <strong>Source information</strong>
-                </div>
-                <div className="singularity-record-pill singularity-record-pill--center">
-                  <span className="singularity-record-pill-num">2.</span>
-                  <strong>Connected context</strong>
-                </div>
-                <div className="singularity-record-pill singularity-record-pill--right">
-                  <span className="singularity-record-pill-num">3.</span>
-                  <strong>Shared operating record</strong>
-                </div>
-              </div>
-
-              {/* Compact numbered markers on narrow mobile where full labels appear immediately below */}
-              <div
-                className="singularity-record-mobile-markers"
-                aria-hidden="true"
-              >
-                <span className="singularity-mobile-marker singularity-mobile-marker--left">
-                  1
-                </span>
-                <span className="singularity-mobile-marker singularity-mobile-marker--center">
-                  2
-                </span>
-                <span className="singularity-mobile-marker singularity-mobile-marker--right">
-                  3
-                </span>
-              </div>
-            </div>
-
-            <figcaption className="singularity-record-caption">
+            <p className="singularity-record-caption">
               <span>
                 Original source identities and timestamps remain attached when
                 records are connected in Singularity.
               </span>
-            </figcaption>
+            </p>
 
             <div
               className="singularity-composition-grid"
@@ -319,7 +252,7 @@ export function SSOMPage() {
                 </div>
               ))}
             </div>
-          </figure>
+          </div>
         </div>
       </section>
 

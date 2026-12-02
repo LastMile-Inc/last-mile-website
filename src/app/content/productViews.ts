@@ -121,6 +121,16 @@ export const productViews = {
     // Nearly as tall as it is wide, so it is drawn narrower than the tour views to stay within one screen.
     maxDisplayWidth: 1040,
   },
+  trendChart: {
+    id: "trend-chart",
+    label: "Trend chart",
+    alt: "Trend chart for Transformer T2 showing load and top-oil temperature over 24 hours against their warning and breach limits, with the conditions raised in that period.",
+    audience: "customer",
+    published: true,
+    image: crop("trend-chart", 2343, 1586, fullWidths),
+    mobileImage: crop("trend-chart-conditions", 530, 548, []),
+    maxDisplayWidth: 1040,
+  },
   cloudOperationsSiteContext: {
     id: "cloud-operations-site-context",
     label: "Site context",

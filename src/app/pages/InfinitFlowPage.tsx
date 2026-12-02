@@ -199,7 +199,7 @@ export function InfinitFlowPage() {
         </figure>
       </section>
 
-      {/* B. Main Explanatory Image (Industrial Data Flow Network.png -> orchestration-routing-web-v4) */}
+      {/* B. Main product view: the power distribution workflow, with the four stages beneath it */}
       <section
         className="flow-section flow-section--canvas"
         aria-labelledby="flow-routing-title"
@@ -220,90 +220,23 @@ export function InfinitFlowPage() {
                 the owner, approvals, work, and next step connected.
               </p>
             </div>
-
-            <ProductViewFigure
-              view={incidentViews.workflowRules}
-              caption="The power distribution workflow connects T2’s readings to the rules that open a ticket and notify the on-call operator."
-              sizes="(max-width: 640px) calc(100vw - 34px), 520px"
-            />
           </div>
 
-          <figure
-            className="flow-routing-figure"
-            aria-label="Diagram of Infinit-Flow connecting operating context, rules and approvals, people and systems, and progress and evidence"
-          >
-            <div className="flow-routing-canvas">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcSet="/images/platform/orchestration-routing-web-v4-640.avif 640w, /images/platform/orchestration-routing-web-v4-960.avif 960w, /images/platform/orchestration-routing-web-v4-1280.avif 1280w, /images/platform/orchestration-routing-web-v4-1672.avif 1672w"
-                  sizes="(max-width: 1320px) calc(100vw - 48px), 1260px"
-                />
-                <source
-                  type="image/webp"
-                  srcSet="/images/platform/orchestration-routing-web-v4-640.webp 640w, /images/platform/orchestration-routing-web-v4-960.webp 960w, /images/platform/orchestration-routing-web-v4-1280.webp 1280w, /images/platform/orchestration-routing-web-v4-1672.webp 1672w"
-                  sizes="(max-width: 1320px) calc(100vw - 48px), 1260px"
-                />
-                <img
-                  className="flow-routing-img"
-                  src="/images/platform/orchestration-routing-web-v4.png"
-                  alt="Diagram showing operating context routing through rules and approvals to people and systems, with progress and evidence connected across the response."
-                  width={1672}
-                  height={941}
-                  loading="eager"
-                  decoding="async"
-                />
-              </picture>
+          <div className="flow-routing-figure">
+            <ProductViewFigure
+              view={incidentViews.workflowCanvas}
+              caption="The power distribution workflow connects T2’s readings to the rules that open a ticket and notify the on-call operator."
+              sizes="(max-width: 900px) calc(100vw - 96px), 760px"
+            />
 
-              {/* Desktop SVG leader lines connecting the four live labels to their exact regions */}
-              <svg
-                className="flow-routing-leaders"
-                viewBox="0 0 1672 941"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                {/* 1. Operating context */}
-                <line x1="154" y1="226" x2="154" y2="380" />
-                <circle cx="154" cy="380" r="4.5" />
-
-                {/* 2. Rules and approvals */}
-                <line x1="646" y1="154" x2="646" y2="286" />
-                <circle cx="646" cy="286" r="4.5" />
-
-                {/* 3. People and systems */}
-                <polyline points="962,154 962,226 1066,226" fill="none" />
-                <circle cx="1066" cy="226" r="4.5" />
-
-                {/* 4. Progress and evidence */}
-                <line x1="1485" y1="290" x2="1485" y2="478" />
-                <circle cx="1485" cy="478" r="4.5" />
-              </svg>
-
-              {/* Desktop live HTML labels aligned to the four regions */}
-              <div className="flow-routing-overlay">
-                <div className="flow-routing-tag flow-routing-tag--left">
-                  <strong>Operating context</strong>
-                </div>
-                <div className="flow-routing-tag flow-routing-tag--center">
-                  <strong>Rules and approvals</strong>
-                </div>
-                <div className="flow-routing-tag flow-routing-tag--destinations">
-                  <strong>People and systems</strong>
-                </div>
-                <div className="flow-routing-tag flow-routing-tag--return">
-                  <strong>Progress and evidence</strong>
-                </div>
-              </div>
-            </div>
-
-            <figcaption className="flow-routing-caption">
+            <p className="flow-routing-caption">
               <span className="flow-routing-caption-note">
                 Configured connections to your existing operational, work, and
                 notification systems are scoped during implementation. Returned
                 updates and completed work provide evidence for the next check; they
                 do not automatically establish physical recovery.
               </span>
-            </figcaption>
+            </p>
 
             {/* Simple editorial columns below the image */}
             <div
@@ -317,7 +250,7 @@ export function InfinitFlowPage() {
                 </div>
               ))}
             </div>
-          </figure>
+          </div>
         </div>
       </section>
 

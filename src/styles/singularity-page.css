@@ -131,6 +131,11 @@ body.lm-makeover .lm-singularity .singularity-record-figure {
   box-shadow: 0 24px 50px -36px color-mix(in srgb, var(--lm-ink) 38%, transparent);
 }
 
+/* The Trend Chart view sits centred in the panel above its caption and the three cards. */
+body.lm-makeover .lm-singularity .singularity-record-figure .lm-shot-frame {
+  margin-inline: auto;
+}
+
 body.lm-makeover .lm-singularity .singularity-record-canvas {
   position: relative;
   width: 100%;

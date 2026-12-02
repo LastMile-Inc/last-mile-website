@@ -22,7 +22,9 @@ Show how Infinit-Control gives each role a clear, governed view of operating con
 
 **Body:** Give each role a clear view of operating conditions, responsibilities, work, and outcomes—with the context and authority needed to respond.
 
-**Hero visual (2026-12-01):** the decision list cropped from `website-lc5-control-summary.png` (LC5; the Open Issues, Decision Needed panel through the Ticket column, with Transformer T2 first), delivered as `/images/product-views/transformer-decision-queue-{480,640,960,1342}.{avif,webp}` with `.jpg` fallback, beside the opening copy on desktop and beneath it on narrower screens. It replaces the full-width `Asset_detail.png` figure of 2026-11-22, which stays in the `/platform` product explorer. It answers one question: what needs a decision?
+**Hero visual (directed later on 2026-12-01; supersedes the next paragraph):** the whole Control Overview from `website-lc5-control-summary.png` (LC5), cropped to its content area without the navigation rail and application header (`transformer-control-overview`), beside the opening copy and drawn no wider than 640 pixels so it does not dominate. At 900 pixels and below it shows the decision list through the Priority column (`transformer-decision-priority`). No caption.
+
+**Earlier hero visual (2026-12-01):** the decision list cropped from `website-lc5-control-summary.png` (LC5; the Open Issues, Decision Needed panel through the Ticket column, with Transformer T2 first), delivered as `/images/product-views/transformer-decision-queue-{480,640,960,1342}.{avif,webp}` with `.jpg` fallback, beside the opening copy on desktop and beneath it on narrower screens. It replaces the full-width `Asset_detail.png` figure of 2026-11-22, which stays in the `/platform` product explorer. It answers one question: what needs a decision?
 
 At 900 pixels and below the crop stops after the Priority column (`transformer-decision-priority`) so the issue names and priorities stay readable on a phone.
 

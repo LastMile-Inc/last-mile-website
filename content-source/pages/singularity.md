@@ -30,7 +30,8 @@ Explain how Singularity connects equipment, conditions, dependencies, history, w
 - **Eyebrow:** `SHARED OPERATIONAL CONTEXT`
 - **Section headline:** `Different sources. One connected understanding.`
 - **Supporting copy:** `Bring equipment information, readings, relationships, time, and records into a connected view without losing where the information came from.`
-- **Explanatory illustration:** `semantic-operating-record-v3.png` (`1672x941`, delivered as `semantic-operating-record-v3`).
+- **Product view (directed 2026-12-01; supersedes the illustration and its three live labels):** the supplied Trend Chart image (`assets/originals/2026-12-product-screenshots/trend-chart.png`), cropped to its panels without the navigation rail, application header, and breadcrumb (`trend-chart`), centred at up to 1040 pixels wide; at 900 pixels and below, the Conditions In Range panel alone (`trend-chart-conditions`). The caption about source identities and the three cards stay beneath it unchanged. **Open point for the founder:** the source is a design mockup, marked `MOCKUP` in its bottom-right corner; the crop stops just above that label. Confirm before public release.
+- **Former explanatory illustration (no longer displayed):** `semantic-operating-record-v3.png` (`1672x941`, delivered as `semantic-operating-record-v3`).
   - **Caption:** `Concept illustration`
 - **Three live labels aligned to the composition:**
   - `Source information`

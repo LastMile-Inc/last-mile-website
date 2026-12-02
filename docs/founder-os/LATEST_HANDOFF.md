@@ -2,6 +2,17 @@
 
 Updated: 2026-12-01
 
+## Infinit-Flow and Singularity images (2026-12-01, eighth change on the same branch)
+
+- **`/infinit-flow`**: the LC2 flow designer canvas (inputs, assets, rules, legend) replaces the routing concept illustration; caption, note, and the four columns stay beneath it. It is a crop, not the whole capture, because the `Act And Tell` column and the execution trace name a third-party ticket system. The earlier side-by-side crop is gone.
+- **`/singularity`**: the supplied Trend Chart image replaces the concept illustration; the caption and three cards stay beneath it. **Open point:** the source is marked `MOCKUP`; the crop stops just above that label. The founder should confirm before public release.
+- The old illustrations' overlay styles remain in the page stylesheets unused, and their image files remain in `public/images/platform/` unreferenced.
+- Checked in a browser at 1440 and 390.
+
+## Infinit-Control hero (2026-12-01, seventh change on the same branch)
+
+The `/infinit-control` hero image is now the whole LC5 Control Overview (content area only), up to 640 pixels wide beside the opening copy; on phones it is the decision list through the Priority column. This supersedes the hero description in the sections below. Checked in a browser at 1440 and 390.
+
 ## Infinit-Signal product view (2026-12-01, sixth change on the same branch)
 
 On `/infinit-signal`, the Signal Overview product capture replaces the concept illustration under `From incoming signals to meaningful context.`; the three columns of text stay beneath it. The labels that sat over the old illustration are gone. The capture's Pipeline Custody panel reads `Infinite Signal` (open point). The overlay styles for the old illustration remain in `infinit-signal-page.css` unused, and its image files remain in `public/images/platform/` unreferenced. Checked in a browser at 1440 and 390.

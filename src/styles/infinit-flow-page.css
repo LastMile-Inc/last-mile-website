@@ -102,17 +102,10 @@ body.lm-makeover .lm-infinit-flow .flow-section-lead {
   color: var(--lm-copy);
 }
 
-/* Section B introduction: the explanation beside the power distribution workflow crop */
-body.lm-makeover .lm-infinit-flow .flow-routing-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
-  gap: 56px;
-  align-items: center;
-  margin-bottom: 44px;
-}
-
-body.lm-makeover .lm-infinit-flow .flow-routing-intro .flow-section-header {
-  margin-bottom: 0;
+/* Section B: the workflow product view and its caption sit centred in the panel above the four columns. */
+body.lm-makeover .lm-infinit-flow .flow-routing-figure .lm-shot-frame,
+body.lm-makeover .lm-infinit-flow .flow-routing-figure .lm-shot-captions {
+  margin-inline: auto;
 }
 
 /* Section B: Main Explanatory Image (Industrial Data Flow Network.png -> orchestration-routing-web-v4) */
@@ -539,12 +532,6 @@ body.lm-makeover .lm-infinit-flow .flow-closing-actions {
 
   body.lm-makeover .lm-infinit-flow .flow-hero-copy {
     max-width: 100%;
-  }
-
-  body.lm-makeover .lm-infinit-flow .flow-routing-intro {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-    margin-bottom: 32px;
   }
 
   body.lm-makeover .lm-infinit-flow .flow-routing-overlay,

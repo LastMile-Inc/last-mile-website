@@ -79,6 +79,13 @@ VIEWS = [
     {"dir": DEC_VIEWS, "source": "signal-overview.png", "basename": "signal-overview", "box": (480, 108, 2880, 1800)},
     {"dir": DEC_VIEWS, "source": "signal-overview.png", "basename": "signal-overview-flow", "box": (1080, 108, 2218, 1004)},
 
+    # Singularity page: the Trend Chart panels beside the navigation rail and below the breadcrumb;
+    # for phones, the Conditions In Range panel.
+    # The source carries a small MOCKUP label over its bottom-right corner (rows 1767-1785). The crop
+    # stops at row 1766, just above it, so the bottom border of the two lowest panels is not shown.
+    {"dir": DEC_VIEWS, "source": "trend-chart.png", "basename": "trend-chart", "box": (505, 180, 2848, 1766)},
+    {"dir": DEC_VIEWS, "source": "trend-chart.png", "basename": "trend-chart-conditions", "box": (2318, 492, 2848, 1040)},
+
     # Transformer T2 incident (LC1 to LC7).
     # LC1: top of the Open Issues list beside the Global Overview panel; the issue alone for phones.
     {"dir": DEC, "source": LC1, "basename": "transformer-operations-overview", "box": (502, 130, 2856, 1010)},
@@ -89,6 +96,9 @@ VIEWS = [
     {"dir": DEC, "source": LC1, "basename": "transformer-operations-globe", "box": (1480, 130, 2480, 1010)},
     # LC2: Transformer T1 and T2 asset nodes with the hot-spot and top-oil rule nodes.
     {"dir": DEC, "source": LC2, "basename": "transformer-workflow-rules", "box": (985, 212, 1788, 798)},
+    # LC2 for the Infinit-Flow page: the designer canvas from its inputs through its rules. It stops
+    # before the Act And Tell column and above the execution trace, which name a third-party ticket system.
+    {"dir": DEC, "source": LC2, "basename": "transformer-workflow-canvas", "box": (502, 204, 1786, 1322)},
     # LC3: Selected Ticket panel.
     {"dir": DEC, "source": LC3, "basename": "transformer-selected-ticket", "box": (502, 1122, 2022, 1776)},
     # LC4: Temperatures, Last 3 Hours panel.
@@ -98,6 +108,9 @@ VIEWS = [
     {"dir": DEC, "source": LC5, "basename": "transformer-decision-list", "box": (502, 314, 2384, 934)},
     {"dir": DEC, "source": LC5, "basename": "transformer-decision-queue", "box": (502, 314, 1844, 934)},
     {"dir": DEC, "source": LC5, "basename": "transformer-decision-priority", "box": (502, 314, 1586, 934)},
+    # LC5 for the Infinit-Control hero: the whole content area beside the navigation rail and below
+    # the application header.
+    {"dir": DEC, "source": LC5, "basename": "transformer-control-overview", "box": (502, 130, 2856, 1776)},
     # LC6: Recommended Action panel; the same panel below its title bar for phones;
     # the panel with the first crew card.
     {"dir": DEC, "source": LC6, "basename": "transformer-recommended-action", "box": (1670, 234, 2856, 706)},

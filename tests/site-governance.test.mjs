@@ -107,20 +107,21 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.match(infinitSignal, /alt="Packaging-line cameras and sensors with graphics showing organized operating information\."/);
   assert.doesNotMatch(infinitSignal, /Step 1 of 4|COR-DC-04182|NBIRTH|DBIRTH|NDEATH|DDEATH|NodeId|SSOM-conformant CORs|Kubernetes|OpenShift/);
   assert.match(singularity, /platform-singularity/);
-  assert.match(singularity, /semantic-operating-record-v3/);
+  assert.match(singularity, /view=\{productViews\.trendChart\}/);
+  assert.doesNotMatch(singularity, /semantic-operating-record-v3/);
   assert.match(singularity, /Give your team the context they need\./);
   assert.match(singularity, /Different sources\. One connected understanding\./);
   assert.match(infinitFlow, /infinit-flow-control-room/);
-  assert.match(infinitFlow, /orchestration-routing-web-v4/);
-  assert.doesNotMatch(infinitFlow, /orchestration-routing-v3|Verified recovery/i);
+  assert.match(infinitFlow, /view=\{incidentViews\.workflowCanvas\}/);
+  assert.doesNotMatch(infinitFlow, /orchestration-routing|Verified recovery/i);
   assert.match(infinitFlow, /Keep work moving across people and systems\./);
   assert.match(infinitFlow, /You got workflows\?\s+We do workflows\./);
   assert.match(infinitFlow, /Automate within the rules of your operation\./);
   for (const label of ["Operating context", "Rules and approvals", "People and systems", "Progress and evidence"]) {
     assert.ok(infinitFlow.includes(label), `InfinitFlowPage missing ${label}`);
   }
-  assert.match(infinitFlow, /view=\{incidentViews\.workflowRules\}/);
-  assert.match(infinitControl, /view=\{incidentViews\.decisionQueue\}/);
+  assert.match(infinitControl, /view=\{incidentViews\.controlOverview\}/);
+  assert.ok(incidentViews.controlOverview.maxDisplayWidth <= 640, "the Infinit-Control hero image stays modest");
   assert.match(infinitControl, /view=\{incidentViews\.verifiedRepair\}/);
   assert.match(infinitControl, /href=\{incidentWalkthroughPath\}/);
   assert.doesNotMatch(infinitControl, /productViews\.(?:assetDetail|operationsOverviewMap)/);
@@ -135,7 +136,7 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.match(useCasePage, /Keep compressed-air issues connected to the response\./);
   assert.match(useCasePage, /Carry refrigeration issues through to verified recovery\./);
   assert.match(useCasePage, /Keep lift-station response coordinated\./);
-  assert.equal(inventory.activeAssets.length, 23);
+  assert.equal(inventory.activeAssets.length, 22);
   assert.equal(inventory.reservedAssets.length, 6);
   assert.match(howItWorks, /accountable-operations-loop-v3\.png/);
   assert.match(howItWorks, /Keep evidence, decisions, coordinated work, and verification\s+connected throughout the response\./);
