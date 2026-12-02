@@ -10,6 +10,10 @@ Updated: 2026-12-02
 
 Compact `What’s at stake` panel on all four tabs; Accountable Operations Loop image in part 3 of the inline use case; stage number and title on one line; section text at full width; the concept-article link and reference source hidden on this page; the Manufacturing question block and the page's closing section removed. `OperatingUseCaseBody` takes an `embedded` flag for the Industries presentation, so the standalone use-case pages are unchanged. `scripts/prepare-loop-image.py` writes the two smaller loop images. Checked in a browser at 1440 only.
 
+## Platform hero image (2026-12-02, twenty-first change on the same branch)
+
+`PlatformPage.tsx` hero now uses `productViews.platformHud` (`platform-hud-overview`, 838×586 from a 1024×640 attachment saved at `assets/originals/2026-12-product-screenshots/operations-overview-hud.jpg`). `incidentViews.platformOverview` remains in use on Home. A full-resolution capture is still wanted for this and for `cooling-validated-recovery`.
+
 ## Section rules and scroll reveal (2026-12-02, twentieth change on the same branch)
 
 `website-review.css`: `body.lm-makeover #main>section` removes every section's top and bottom border and `#main>section+section` adds one steel rule; the id is there to outrank page stylesheets, whose own section borders are now inert. `src/app/hooks/useSectionReveal.ts` (called in `ReviewRoot` with the pathname) adds the shared `.lm-reveal` class to the direct children of every section after the first that start below the window, and shows each when its top reaches the window; it waits for lazily loaded pages with a MutationObserver. Checked on eleven of the thirteen pages at 1440 pixels wide (Demo and Private beta had not finished loading when sampled).

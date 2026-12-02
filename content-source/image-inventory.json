@@ -225,6 +225,48 @@
     },
     {
       "status": "active",
+      "deliveryBasename": "platform-hud-overview",
+      "sourceFilename": "website-operations-overview-hud.png",
+      "canonicalSpecName": "operations-overview-hud.jpg",
+      "preservedOriginalPath": "assets/originals/2026-12-product-screenshots/operations-overview-hud.jpg",
+      "originalDimensions": {
+        "width": 1024,
+        "height": 640
+      },
+      "originalBytes": 161648,
+      "originalSha256": "8bf8cc31ed941d12",
+      "route": "/platform",
+      "routes": [
+        "/platform"
+      ],
+      "placement": "Platform hero, right of the opening copy",
+      "alt": "The Last Mile operations overview: open issues listed beside a map of connected sites, with site telemetry below and Transformer T2 flagged at the Wichita substation.",
+      "caption": null,
+      "crops": [
+        {
+          "basename": "platform-hud-overview",
+          "box": [
+            178,
+            46,
+            1016,
+            632
+          ],
+          "size": "838x586",
+          "widths": [
+            480,
+            640,
+            838
+          ],
+          "use": "The operations overview content area beside the navigation rail and below the application header"
+        }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/platform-hud-overview.jpg"
+      ],
+      "notes": "Supplied 2026-12-02 as a chat attachment; it replaces the globe presentation of the same overview (`transformer-operations-dashboard`, LC1) in the Platform hero. The only copy received is a 1024x640 JPEG (named .png), so the crop box is in pixels of that file and the crop is 838 pixels wide, less than twice the 690 pixels it is drawn at on a desktop. A full-resolution capture would replace it without other changes. It has no separate phone crop."
+    },
+    {
+      "status": "active",
       "deliveryBasename": "cooling-validated-recovery",
       "sourceFilename": "website-cooling-loop-b-validated-recovery.png",
       "canonicalSpecName": "cooling-loop-b-validated-recovery.jpg",
@@ -622,13 +664,12 @@
       },
       "originalBytes": 1136470,
       "originalSha256": "7ae4faf6aaaf43ba",
-      "route": "/how-it-works, /platform, /",
+      "route": "/how-it-works, /",
       "routes": [
         "/how-it-works",
-        "/platform",
         "/"
       ],
-      "placement": "Transformer walkthrough, chapter 1, default view (Operations overview); Platform hero and Home `Your end-to-end view` section, first image (`transformer-operations-dashboard`)",
+      "placement": "Transformer walkthrough, chapter 1, default view (Operations overview); Home `Your end-to-end view` section, first image (`transformer-operations-dashboard`, which was also the Platform hero until 2026-12-02)",
       "alt": "Transformer T2’s thermal breach is the first open issue in the operations overview, opened at 2:11 PM for the Wichita substation.",
       "caption": "With T1 out for maintenance, T2 is carrying nearly its full load. Fan bank B loses output at 1:07 PM. At 2:10 PM, the hot-spot rule flags T2 as critical.",
       "crops": [

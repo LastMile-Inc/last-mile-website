@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-02 — Platform hero: flat-map operations overview
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only): the `/platform` hero image is the operations overview in its flat-map (H.U.D.) presentation (`platform-hud-overview`), replacing the globe presentation of the same view, which stays on Home. Cropped to the content area like the other dashboards. Open point: only a 1024×640 copy was supplied, so the image is softer than the other product views on high-density screens. Source of truth updated first: `content-source/pages/platform.md`. Not authorized: merge, publication, or deployment.
+
 ## 2026-12-02 — Section rules and scroll reveal on every redesigned page
 
 Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only), for the thirteen pages in the redesigned shell (Home, Platform, the four product pages, How it works, Industries, Why Last Mile, Our service, About, Demo, Private beta):

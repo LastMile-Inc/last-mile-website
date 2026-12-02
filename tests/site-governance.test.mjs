@@ -104,7 +104,8 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.doesNotMatch(home, /productViews\.operationsOverview|productTourUrl/);
   assert.doesNotMatch(home, /platform-overview-illustration/);
   assert.doesNotMatch(platform, /platform-overview-illustration|How the four products work together/);
-  assert.match(platform, /view=\{incidentViews\.platformOverview\}/);
+  // Directed 2026-12-02: the Platform hero is the operations overview in its flat-map presentation.
+  assert.match(platform, /view=\{productViews\.platformHud\}/);
   for (const basename of ["platform-infinit-signal", "platform-singularity", "platform-infinit-flow", "platform-infinit-control"]) {
     assert.ok(platform.includes(basename), `PlatformPage missing ${basename}`);
   }
@@ -145,8 +146,8 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.match(infinitControl, /The work is complete but, is the operation recovered\?/);
   assert.match(infinitControl, /Completed work is one milestone\. Operating evidence determines\s+whether recovery is established or further response is needed\./);
   // The three use-case introduction photographs went with the standalone pages (2026-12-02).
-  // Plus the Cooling Loop B recovery view on Home (2026-12-02).
-  assert.equal(inventory.activeAssets.length, 20);
+  // Plus the Cooling Loop B recovery view on Home and the flat-map operations overview on Platform (2026-12-02).
+  assert.equal(inventory.activeAssets.length, 21);
   assert.equal(inventory.reservedAssets.length, 6);
   assert.match(howItWorks, /accountable-operations-loop-v3\.png/);
   assert.match(howItWorks, /Keep evidence, decisions, coordinated work, and verification\s+connected throughout the response\./);

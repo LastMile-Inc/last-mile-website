@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import { ArrowRight, ArrowUpRight, Check, LayoutDashboard, Network, RadioTower, Workflow } from "lucide-react";
 import { ProductViewFigure } from "@/app/components/makeover/ProductViews";
 import { SEO } from "@/app/components/SEO";
-import { incidentViews } from "@/app/content/transformerIncident";
+import { productViews } from "@/app/content/productViews";
 import { trackEvent } from "@/app/lib/analytics";
 import { createBreadcrumbSchema, createProductSchema } from "@/app/lib/structuredData";
 import "@/styles/platform-page.css";
@@ -159,7 +159,7 @@ export function PlatformPage() {
             </div>
           </div>
           <ProductViewFigure
-            view={incidentViews.platformOverview}
+            view={productViews.platformHud}
             className="pf-hero-shot"
             sizes="(max-width: 1020px) calc(100vw - 74px), 690px"
             priority

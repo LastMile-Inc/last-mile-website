@@ -132,6 +132,19 @@ export const productViews = {
     maxDisplayWidth: 1040,
   },
   /**
+   * Platform hero from 2026-12-02: the operations overview in its flat-map (H.U.D.) presentation.
+   * The only copy supplied is 1024x640, so this crop is 838 pixels wide.
+   */
+  platformHud: {
+    id: "platform-hud-overview",
+    label: "Operations overview",
+    alt: "The Last Mile operations overview: open issues listed beside a map of connected sites, with site telemetry below and Transformer T2 flagged at the Wichita substation.",
+    audience: "customer",
+    published: true,
+    image: crop("platform-hud-overview", 838, 586, [480, 640]),
+    maxDisplayWidth: 838,
+  },
+  /**
    * Home, "Your end-to-end view": the recovery view for the Cooling Loop B example. The only copy
    * supplied is 1024x640, so this crop is 838 pixels wide and is shown small.
    */

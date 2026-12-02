@@ -91,6 +91,11 @@ VIEWS = [
     # 1024x640, so this box is in pixels of that file, not of a 2880x1800 capture.
     {"dir": DEC_VIEWS, "source": "cooling-loop-b-validated-recovery.jpg", "basename": "cooling-validated-recovery", "box": (178, 46, 1016, 632)},
 
+    # Platform hero from 2026-12-02: the operations overview in its H.U.D. (flat map) presentation,
+    # content area beside the navigation rail and below the application header. As above, the only
+    # copy supplied is 1024x640 and the box is in pixels of that file.
+    {"dir": DEC_VIEWS, "source": "operations-overview-hud.jpg", "basename": "platform-hud-overview", "box": (178, 46, 1016, 632)},
+
     # Transformer T2 incident (LC1 to LC7).
     # LC1: top of the Open Issues list beside the Global Overview panel; the issue alone for phones.
     {"dir": DEC, "source": LC1, "basename": "transformer-operations-overview", "box": (502, 130, 2856, 1010)},

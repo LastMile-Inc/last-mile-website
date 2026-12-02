@@ -32,6 +32,8 @@ The hero is the stacked introduction only. The product explorer follows it direc
 
 ## 1a. Product explorer (`#product-tour`) — moved to `/singularity` on 2026-12-02
 
+**Hero image, directed later on 2026-12-02:** the hero shows the operations overview in its flat-map (H.U.D.) presentation, `platform-hud-overview`, cropped to its content area from the supplied `website-operations-overview-hud.png`. It replaces the globe presentation (`transformer-operations-dashboard`) and has no separate phone crop. Only a 1024×640 copy was supplied.
+
 **Directed on 2026-12-02 (supersedes everything else in this section and the `Optional` label instructions in section 2):** the product explorer is no longer on `/platform`. Its eyebrow, heading, body, two selectors, and images are shown on `/singularity` inside the `SHARED OPERATIONAL CONTEXT` section (see `content-source/pages/singularity.md`). On `/platform` the four-product section (`#products`) follows the hero directly. The `Optional` label beside the `Infinit-Flow` identifier is removed; the sentence `Infinit-Flow is an optional addition to the Last Mile platform.` in `#built-for-your-operation` is unchanged. The remainder of this section is kept as the record of the explorer's content.
 
 Directed on 2026-11-22: the large platform illustration below the introduction is replaced by a screenshot explorer so the page leads with the actual interface.
