@@ -145,7 +145,8 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.match(infinitControl, /The work is complete but, is the operation recovered\?/);
   assert.match(infinitControl, /Completed work is one milestone\. Operating evidence determines\s+whether recovery is established or further response is needed\./);
   // The three use-case introduction photographs went with the standalone pages (2026-12-02).
-  assert.equal(inventory.activeAssets.length, 19);
+  // Plus the Cooling Loop B recovery view on Home (2026-12-02).
+  assert.equal(inventory.activeAssets.length, 20);
   assert.equal(inventory.reservedAssets.length, 6);
   assert.match(howItWorks, /accountable-operations-loop-v3\.png/);
   assert.match(howItWorks, /Keep evidence, decisions, coordinated work, and verification\s+connected throughout the response\./);

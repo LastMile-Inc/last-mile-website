@@ -4,11 +4,20 @@ import { ArrowUpRight, ArrowRight, Droplets, Factory, Server, Snowflake } from "
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/app/components/ui/tabs";
 import { ProductViewFigure } from "@/app/components/makeover/ProductViews";
 import { ServiceTeaser } from "@/app/components/makeover/SiteShell";
+import { productViews } from "@/app/content/productViews";
 import { incidentViews, incidentWalkthroughPath } from "@/app/content/transformerIncident";
 import { trackEvent } from "@/app/lib/analytics";
 
 const demoUrl = "/demo";
 const decisionSizes = "(max-width: 1020px) min(calc(100vw - 74px), 620px), 600px";
+// "Your end-to-end view": three product views side by side, each a published crop of its capture.
+// The workflow view stops before the designer's Act And Tell column, which names a third-party ticket system.
+const endToEndSizes = "(max-width: 900px) calc(100vw - 90px), 420px";
+const endToEndViews = [
+  { view: incidentViews.platformOverview, caption: "Overview of your entire operational status" },
+  { view: incidentViews.workflowCanvas, caption: "...the workflows in action" },
+  { view: productViews.coolingRecovery, caption: "...validated recovery when something goes wrong." },
+];
 const industries = [
   { name: "Manufacturing", icon: Factory, title: "Keep the line moving.", text: "When a machine shows signs of trouble, help production and maintenance see the same information, agree on the next step, and keep each other informed.", challenge: "Equipment condition · Production uptime · Clear responsibilities" },
   { name: "Data centers", icon: Server, title: "Keep cooling problems from escalating.", text: "When temperatures rise or cooling equipment needs attention, help the team see what changed, organize the response, and check that temperatures return to the expected range.", challenge: "Cooling performance · Temperature checks · Clear responsibilities" },
@@ -58,21 +67,16 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="home-response home-decision wrap" aria-labelledby="product-title">
-        <div className="home-response-header">
-          <p className="eyebrow"><span className="little-line" /> INSIDE LAST MILE</p>
-          <h2 id="product-title">See why Crew&nbsp;2 is the right call.</h2>
-          <p className="home-response-lead">A transformer is overheating while its backup is out for maintenance. Last Mile recommends Crew 2. They’re 18 minutes away, know the cooling equipment, and have fan-motor parts on the truck.</p>
-          <a
-            href={incidentWalkthroughPath}
-            className="text-link"
-            onClick={() => trackEvent("cta_explore_platform_click", { placement: "home_product", destination: incidentWalkthroughPath })}
-          >
-            Follow the transformer incident <ArrowRight size={17} aria-hidden="true" />
-          </a>
+      <section className="home-views wrap" aria-labelledby="home-views-title">
+        <header className="home-views-header">
+          <p className="eyebrow"><span className="little-line" /> OBSERVABILITY TO ALL LEVELS OF YOUR OPERATION</p>
+          <h2 id="home-views-title">Your end-to-end view as you need to see it</h2>
+        </header>
+        <div className="home-views-card">
+          {endToEndViews.map(({ view, caption }) => (
+            <ProductViewFigure key={view.id} className="home-view" view={view} caption={caption} sizes={endToEndSizes} />
+          ))}
         </div>
-
-        <ProductViewFigure view={incidentViews.recommendedAction} sizes={decisionSizes} />
       </section>
 
       <section className="industries-section" id="your-industry" aria-labelledby="industries-title">
@@ -88,6 +92,23 @@ export function HomePage() {
             {industries.map((item) => <TabsContent value={item.name} key={item.name} className="industry-panel"><span className="industry-icon" aria-hidden="true"><item.icon size={35} strokeWidth={1.1} /></span><h3>{item.title}</h3><p>{item.text}</p><div className="industry-challenges">{item.challenge}</div></TabsContent>)}
           </Tabs>
         </div>
+      </section>
+
+      <section className="home-response home-decision wrap" aria-labelledby="product-title">
+        <div className="home-response-header">
+          <p className="eyebrow"><span className="little-line" /> INSIDE LAST MILE</p>
+          <h2 id="product-title">See why Crew&nbsp;2 is the right call.</h2>
+          <p className="home-response-lead">A transformer is overheating while its backup is out for maintenance. Last Mile recommends Crew 2. They’re 18 minutes away, know the cooling equipment, and have fan-motor parts on the truck.</p>
+          <a
+            href={incidentWalkthroughPath}
+            className="text-link"
+            onClick={() => trackEvent("cta_explore_platform_click", { placement: "home_product", destination: incidentWalkthroughPath })}
+          >
+            Follow the transformer incident <ArrowRight size={17} aria-hidden="true" />
+          </a>
+        </div>
+
+        <ProductViewFigure view={incidentViews.recommendedAction} sizes={decisionSizes} />
       </section>
 
       <ServiceTeaser />

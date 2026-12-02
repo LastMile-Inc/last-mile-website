@@ -86,6 +86,11 @@ VIEWS = [
     {"dir": DEC_VIEWS, "source": "trend-chart.png", "basename": "trend-chart", "box": (505, 180, 2848, 1766)},
     {"dir": DEC_VIEWS, "source": "trend-chart.png", "basename": "trend-chart-conditions", "box": (2318, 492, 2848, 1040)},
 
+    # Home, "Your end-to-end view": the Ticket Watch recovery view for Cooling Loop B, content area
+    # beside the navigation rail and below the application header. The only copy supplied is
+    # 1024x640, so this box is in pixels of that file, not of a 2880x1800 capture.
+    {"dir": DEC_VIEWS, "source": "cooling-loop-b-validated-recovery.jpg", "basename": "cooling-validated-recovery", "box": (178, 46, 1016, 632)},
+
     # Transformer T2 incident (LC1 to LC7).
     # LC1: top of the Open Issues list beside the Global Overview panel; the issue alone for phones.
     {"dir": DEC, "source": LC1, "basename": "transformer-operations-overview", "box": (502, 130, 2856, 1010)},

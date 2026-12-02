@@ -410,8 +410,9 @@ export function ServiceTeaser() {
           <span>Great Service Anticipates.</span>
         </h2>
         <p>
-          You should feel known, supported, and one step ahead. That’s the
-          relationship we’re building into Last Mile from day one.
+          We are re-defining what it means to serve enterprise platform
+          customers. You should feel known, supported, and one step ahead.
+          That’s the relationship we’re building into Last Mile from day one.
         </p>
         <a className="text-link" href="/our-service">
           Explore our service approach <ArrowRight size={18} />
@@ -435,8 +436,9 @@ export function ServiceTeaser() {
           <Phone />
           <h3>We make the first call.</h3>
           <p>
-            When Last Mile platform health checks flag an issue, we reach out
-            directly.
+            When our internal Last Mile platform health checks flag an issue,
+            WE REACH OUT DIRECTLY to your designated teams. What software
+            vendor or supplier does that? Last Mile does!
           </p>
         </div>
       </div>

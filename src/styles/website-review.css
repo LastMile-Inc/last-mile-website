@@ -55,6 +55,25 @@ body.lm-makeover .lm-home .hero h1>.hero-title-line{color:var(--lm-ink)}
 /* Sized so each line always fits the copy column (three fifths of the row; a line is about 8.9em wide at this tracking). */
 body.lm-makeover .lm-home .hero h1{font-size:min(78px,calc((100vw - 130px)/14.8));letter-spacing:-.05em;line-height:1.02}
 @media(max-width:580px){body.lm-makeover .lm-home .hero h1{font-size:calc((100vw - 40px)/8.9)}}
+/* "Your end-to-end view" (2026-12-02): three product views side by side on one card. Each figure's
+   share of the row follows its image's proportion, so all three images are the same height. */
+body.lm-makeover .lm-home .home-views{padding-block:8px 72px}
+body.lm-makeover .lm-home .home-views-header{margin-bottom:28px}
+body.lm-makeover .lm-home .home-views-header h2{margin-top:16px}
+body.lm-makeover .lm-home .home-views-card{display:flex;align-items:flex-start;gap:24px;padding:24px;background:var(--lm-canvas);border:1px solid var(--lm-steel);border-radius:12px}
+body.lm-makeover .lm-home .home-view{flex:calc(var(--lm-shot-aspect)) 1 0;min-width:0}
+body.lm-makeover .lm-home .home-view .lm-shot-frame{max-width:none}
+body.lm-makeover .lm-home .home-view .lm-shot-captions{max-width:none;text-align:center}
+@media(max-width:900px){
+body.lm-makeover .lm-home .home-views{padding-block:0 52px}
+body.lm-makeover .lm-home .home-views-card{flex-direction:column;align-items:center;gap:28px;padding:18px}
+body.lm-makeover .lm-home .home-view{flex:none;width:100%;max-width:var(--lm-shot-max-phone,var(--lm-shot-max,none))}
+}
+/* Service items on Home: closer together. */
+body.lm-makeover .lm-home .service-teaser-details>div{padding-bottom:16px;margin-bottom:16px}
+body.lm-makeover .lm-home .service-teaser-details>div:last-child{padding-bottom:0;margin-bottom:0}
+body.lm-makeover .lm-home .service-teaser-details h3{margin-bottom:5px}
+body.lm-makeover .lm-home .service-teaser-details p{line-height:1.5}
 /* Four industry tabs: each takes the room its name needs, so the longest stays on one line. */
 @media(min-width:1281px){body.lm-makeover .lm-home .industry-trigger[data-slot=tabs-trigger]{flex:1 1 auto;white-space:nowrap}}
 body.lm-makeover .lm-home .hero>*{min-width:0}

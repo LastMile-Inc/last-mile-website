@@ -131,6 +131,19 @@ export const productViews = {
     mobileImage: crop("trend-chart-conditions", 530, 548, []),
     maxDisplayWidth: 1040,
   },
+  /**
+   * Home, "Your end-to-end view": the recovery view for the Cooling Loop B example. The only copy
+   * supplied is 1024x640, so this crop is 838 pixels wide and is shown small.
+   */
+  coolingRecovery: {
+    id: "cooling-validated-recovery",
+    label: "Validated recovery",
+    alt: "Ticket Watch for Cooling Loop B after the repair: loop differential pressure back in its approved band, the work marked complete, and all six validation checks passed.",
+    audience: "customer",
+    published: true,
+    image: crop("cooling-validated-recovery", 838, 586, [480, 640]),
+    maxDisplayWidth: 838,
+  },
   cloudOperationsSiteContext: {
     id: "cloud-operations-site-context",
     label: "Site context",

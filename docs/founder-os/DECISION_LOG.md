@@ -1,5 +1,15 @@
 # Decision log
 
+## 2026-12-02 — Home: end-to-end view section, section order, service wording
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only):
+- **New section under the hero.** Eyebrow `OBSERVABILITY TO ALL LEVELS OF YOUR OPERATION`, heading `Your end-to-end view as you need to see it`, and three product views side by side on one card with centred captions: the operations overview (`Overview of your entire operational status`), the flow designer (`...the workflows in action`), and the Cooling Loop B recovery view (`...validated recovery when something goes wrong.`).
+- **Images.** The first two reuse published crops of LC1 and LC2. The flow designer is the existing crop that stops before the Act And Tell column, because the full capture names a third-party ticket system; the full capture is not published. The third is a new asset, `cooling-validated-recovery`, cropped to its content area. Only a 1024×640 copy was supplied, and the view names SAP; both are recorded as open points in the image inventory.
+- **Order.** `Your World. Your Last Mile.` now comes before `Inside Last Mile`.
+- **Service wording (founder-supplied).** Introduction begins `We are re-defining what it means to serve enterprise platform customers.`; `We make the first call` now reads `When our internal Last Mile platform health checks flag an issue, WE REACH OUT DIRECTLY to your designated teams. What software vendor or supplier does that? Last Mile does!` The comparison with other vendors is not a registered claim. The items beside it sit closer together.
+
+Source of truth updated first: `content-source/pages/home.md`; `public/index.md` follows. Not authorized: merge, publication, or deployment.
+
 ## 2026-12-02 — Home hero headline and portrait
 
 Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only): the home headline is `The platform industry has been waiting for.` (superseding `Run your operation as one.`), on two lines: `The platform industry` in ink, `has been waiting for.` in blue. The portrait loses its pale frame, is the same height as the copy from the eyebrow to the bottom of the buttons, and sits directly beside the headline. Source of truth updated first: `content-source/pages/home.md`; `public/index.md` follows. The page title and description for search are unchanged. Not authorized: merge, publication, or deployment.

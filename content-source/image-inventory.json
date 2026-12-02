@@ -225,6 +225,48 @@
     },
     {
       "status": "active",
+      "deliveryBasename": "cooling-validated-recovery",
+      "sourceFilename": "website-cooling-loop-b-validated-recovery.png",
+      "canonicalSpecName": "cooling-loop-b-validated-recovery.jpg",
+      "preservedOriginalPath": "assets/originals/2026-12-product-screenshots/cooling-loop-b-validated-recovery.jpg",
+      "originalDimensions": {
+        "width": 1024,
+        "height": 640
+      },
+      "originalBytes": 178043,
+      "originalSha256": "550d860a1f564716",
+      "route": "/",
+      "routes": [
+        "/"
+      ],
+      "placement": "Home section `Your end-to-end view as you need to see it`, third of three images",
+      "alt": "Ticket Watch for Cooling Loop B after the repair: loop differential pressure back in its approved band, the work marked complete, and all six validation checks passed.",
+      "caption": "...validated recovery when something goes wrong.",
+      "crops": [
+        {
+          "basename": "cooling-validated-recovery",
+          "box": [
+            178,
+            46,
+            1016,
+            632
+          ],
+          "size": "838x586",
+          "widths": [
+            480,
+            640,
+            838
+          ],
+          "use": "The Ticket Watch content area beside the navigation rail and below the application header"
+        }
+      ],
+      "deliveryFiles": [
+        "public/images/product-views/cooling-validated-recovery.jpg"
+      ],
+      "notes": "Supplied 2026-12-02 as a chat attachment. The only copy received is a 1024x640 JPEG (named .png), so the crop box is in pixels of that file and the crop is 838 pixels wide; it is shown small. A full-resolution capture would replace it without other changes. OPEN POINT: the view names SAP (an `Open In SAP` button and three Activity entries) and a provider dispatch number; they are shown as captured."
+    },
+    {
+      "status": "active",
       "deliveryBasename": "platform-infinit-flow",
       "sourceFilename": "Precision Agriculture Teamwork at Golden Hour.png",
       "canonicalSpecName": "Precision Agriculture Teamwork at Golden Hour(1).png",
@@ -580,11 +622,13 @@
       },
       "originalBytes": 1136470,
       "originalSha256": "7ae4faf6aaaf43ba",
-      "route": "/how-it-works",
+      "route": "/how-it-works, /platform, /",
       "routes": [
-        "/how-it-works"
+        "/how-it-works",
+        "/platform",
+        "/"
       ],
-      "placement": "Transformer walkthrough, chapter 1, default view (Operations overview)",
+      "placement": "Transformer walkthrough, chapter 1, default view (Operations overview); Platform hero and Home `Your end-to-end view` section, first image (`transformer-operations-dashboard`)",
       "alt": "Transformer T2’s thermal breach is the first open issue in the operations overview, opened at 2:11 PM for the Wichita substation.",
       "caption": "With T1 out for maintenance, T2 is carrying nearly its full load. Fan bank B loses output at 1:07 PM. At 2:10 PM, the hot-spot rule flags T2 as critical.",
       "crops": [
@@ -678,12 +722,13 @@
       },
       "originalBytes": 659497,
       "originalSha256": "216bdca0c1b97723",
-      "route": "/how-it-works, /infinit-flow",
+      "route": "/how-it-works, /infinit-flow, /",
       "routes": [
         "/how-it-works",
-        "/infinit-flow"
+        "/infinit-flow",
+        "/"
       ],
-      "placement": "Transformer walkthrough, chapter 1, second view (Power distribution workflow); Infinit-Flow coordinated response routing introduction",
+      "placement": "Transformer walkthrough, chapter 1, second view (Power distribution workflow); Infinit-Flow coordinated response routing introduction; Home `Your end-to-end view` section, second image (`transformer-workflow-canvas`)",
       "alt": "In the power distribution workflow, Transformer T2’s readings trigger the hot-spot rule and then the top-oil rule while Transformer T1 is paused.",
       "caption": "The power distribution workflow shows T1 paused, T2 under load, and both temperature rules firing. The hot-spot rule triggers first at 2:10 PM. The top-oil rule follows at 2:12 PM.",
       "crops": [

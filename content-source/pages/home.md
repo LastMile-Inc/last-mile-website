@@ -32,6 +32,22 @@ Later on 2026-10-15 the founder accepted the recovered structure and design and 
 
 **Visual:** the approved industrial worker portrait card (`chuck.png` -> `/images/home/home-chuck-hero-{400,600,800,1086}.{avif,webp}` and `/images/home/home-chuck-hero.jpg`, native 1086×1448 portrait at 3:4 aspect ratio, superseding `Picture10(1).jpg`, without a caption strip over the portrait, alt `"Chuck wearing a blue hard hat and safety glasses on a factory floor."`). No screenshot placeholders, simulated dashboards, or process tables in the hero.
 
+## 1a. Your end-to-end view (added 2026-12-02)
+
+Directly under the hero. **Section order from 2026-12-02:** hero, this section, industry relevance (section 3 below), Inside Last Mile (section 2 below), service, final CTA. The section numbers in this contract are kept for reference and no longer give the page order.
+
+**Eyebrow:** OBSERVABILITY TO ALL LEVELS OF YOUR OPERATION
+
+**Heading:** Your end-to-end view as you need to see it
+
+**Visual:** three product views side by side on one shared card, the same height, each with a centred caption; stacked on screens 900 pixels wide and narrower, where the first two use their phone crops.
+
+1. `transformer-operations-dashboard` (LC1, the operations overview content area) — `Overview of your entire operational status`
+2. `transformer-workflow-canvas` (LC2, the flow designer from its inputs through its rules; it stops before the Act And Tell column, which names a third-party ticket system) — `...the workflows in action`
+3. `cooling-validated-recovery` (the Ticket Watch recovery view for Cooling Loop B, content area) — `...validated recovery when something goes wrong.`
+
+The third view is from the Cooling Loop B example, not the Transformer T2 example shown in the first two. Both are example operating scenarios, not customer results. Open points: the only copy of the third capture is 1024×640, and it names SAP in a button and three activity entries.
+
 ## 2. Inside Last Mile — show one decision
 
 Directed on 2026-12-01: this section shows one decision from the Transformer T2 example instead of the full-width operations overview (`See the whole operation. Know where to look next.`, `Ops.png`, its caption, its `Enlarge screenshot` control, and its two links, all directed on 2026-11-22). The operations overview stays in the `/platform` product explorer. The full incident is told only on `/how-it-works#transformer-incident`.
@@ -73,11 +89,11 @@ Each tab is labeled “Example use.”
 
 **Heading:** Good Service Remembers... Great Service Anticipates.
 
-**Introduction:** You should feel known, supported, and one step ahead. That’s the relationship we’re building into Last Mile from day one.
+**Introduction (changed 2026-12-02):** We are re-defining what it means to serve enterprise platform customers. You should feel known, supported, and one step ahead. That’s the relationship we’re building into Last Mile from day one.
 
 - People who know you. Named Cloud Operations engineers who get to know your team and operating priorities.
 - A direct line, both ways. Built-in chat connects your team with our operations team.
-- We make the first call. When Last Mile platform health checks flag an issue, we reach out directly.
+- We make the first call. When our internal Last Mile platform health checks flag an issue, WE REACH OUT DIRECTLY to your designated teams. What software vendor or supplier does that? Last Mile does! (Changed 2026-12-02; founder-supplied wording, including the capitals. The comparison with other vendors is not a registered claim.)
 
 **Link:** Explore our service approach — /our-service
 

@@ -10,6 +10,10 @@ Updated: 2026-12-02
 
 Compact `What’s at stake` panel on all four tabs; Accountable Operations Loop image in part 3 of the inline use case; stage number and title on one line; section text at full width; the concept-article link and reference source hidden on this page; the Manufacturing question block and the page's closing section removed. `OperatingUseCaseBody` takes an `embedded` flag for the Industries presentation, so the standalone use-case pages are unchanged. `scripts/prepare-loop-image.py` writes the two smaller loop images. Checked in a browser at 1440 only.
 
+## Home end-to-end view section (2026-12-02, eighteenth change on the same branch)
+
+`HomePage.tsx` has a new `.home-views` section after the hero (`endToEndViews`: `incidentViews.platformOverview`, `incidentViews.workflowCanvas`, `productViews.coolingRecovery`), and the industries section now precedes Inside Last Mile. Styles are in `website-review.css` under `.lm-home`: each figure's flex share is its image proportion, so the three are the same height; they stack at 900 pixels and below. New asset `cooling-validated-recovery` comes from a 1024×640 attachment saved at `assets/originals/2026-12-product-screenshots/cooling-loop-b-validated-recovery.jpg` (its crop box is in that file's pixels). `ServiceTeaser` copy changed and its items are tighter on Home. Open points: a full-resolution cooling capture, SAP named in that view, and the unregistered vendor comparison in the service copy.
+
 ## Home hero headline and portrait (2026-12-02, seventeenth change on the same branch)
 
 Headline is now `The platform industry` / `has been waiting for.`. In `website-review.css` (scoped to `.lm-home`): the heading size is derived from the viewport so each line fits; from 581 pixels up the copy column is `fit-content(60%)` and the portrait card is absolutely positioned and centred in the second column at 100% of the row height, so the copy sets the height. The pale frame on `.hero-visual` is removed.
