@@ -319,6 +319,18 @@ test("transformer incident: all seven captures appear in the walkthrough as crop
     }
     assert.ok(fs.existsSync(path.join(publicDir, `${image.basePath}.jpg`)), `${image.basePath} missing fallback`);
   }
+  // Directed 2026-12-02: Home shows three views at one size in a gallery whose images open at full size,
+  // and its flow designer image keeps the right-hand side of the capture. That one crop shows the
+  // third-party ticket system's name inside the image; no other LC2 crop reaches that far right.
+  const homePage = read("src/app/pages/HomePage.tsx");
+  assert.match(homePage, /<ProductViewGallery items=\{endToEndViews\}/);
+  assert.match(homePage, /view: incidentViews\.platformOverview[\s\S]*view: incidentViews\.workflowDesigner[\s\S]*view: productViews\.coolingRecovery/);
+  const endToEnd = [incidentViews.platformOverview, incidentViews.workflowDesigner, productViews.coolingRecovery];
+  assert.equal(new Set(endToEnd.map((view) => Math.round((view.image.width / view.image.height) * 100))).size, 1, "the three Home views share one proportion");
+  const gallery = read("src/app/components/makeover/ProductViewGallery.tsx");
+  assert.match(gallery, /<dialog/);
+  assert.doesNotMatch(gallery.replace(/\/\*[\s\S]*?\*\//g, ""), />\s*(?:Click|Tap|Enlarge|Zoom|View)[^<]*</, "no visible prompt on the images");
+  assert.match(read("src/styles/product-view-gallery.css"), /backdrop-filter:\s*blur/);
   // The full captures name a third-party ticket system outside the cropped panels, so they stay out of public/.
   assert.ok(!fs.readdirSync(path.join(publicDir, "images", "product-views")).some((file) => /website-lc\d/i.test(file)));
 

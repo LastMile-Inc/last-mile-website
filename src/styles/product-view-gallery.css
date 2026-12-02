@@ -1,0 +1,132 @@
+/* Product view gallery (ProductViewGallery.tsx): images side by side at one size, each opening
+   at full resolution in a centred modal over a blurred page. Same frame as the other product
+   views: thin neutral border, modest radius, the interface's own dark background. */
+
+body.lm-makeover .lm-gallery {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+body.lm-makeover .lm-gallery-item {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+/* The image is the control. No badge or label: the pointer changes over it. */
+body.lm-makeover .lm-gallery-open {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--lm-gallery-aspect);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--lm-steel);
+  border-radius: 8px;
+  background: var(--lm-ink);
+  cursor: zoom-in;
+  transition: border-color 0.15s;
+}
+
+body.lm-makeover .lm-gallery-open:hover {
+  border-color: var(--lm-blue);
+}
+
+body.lm-makeover .lm-gallery-open:focus-visible {
+  outline: 2px solid var(--lm-blue-dark);
+  outline-offset: 3px;
+}
+
+body.lm-makeover .lm-gallery-open picture,
+body.lm-makeover .lm-gallery-open img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+body.lm-makeover .lm-gallery-item figcaption {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--lm-ink);
+}
+
+/* The modal: the image at its delivered resolution, never larger, centred in the window. */
+body.lm-makeover .lm-gallery-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  border: 1px solid var(--lm-steel);
+  border-radius: 10px;
+  background: var(--lm-ink);
+  box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--lm-ink) 60%, transparent);
+  cursor: zoom-out;
+}
+
+body.lm-makeover .lm-gallery-dialog::backdrop {
+  background: color-mix(in srgb, var(--lm-canvas) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+body.lm-makeover .lm-gallery-dialog picture {
+  display: block;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+body.lm-makeover .lm-gallery-dialog img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 90vh;
+}
+
+body.lm-makeover .lm-gallery-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--lm-ink);
+  background: var(--lm-surface);
+  border: 1px solid var(--lm-steel);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+body.lm-makeover .lm-gallery-close:hover {
+  color: var(--lm-blue-dark);
+  border-color: var(--lm-blue);
+}
+
+body.lm-makeover .lm-gallery-close:focus-visible {
+  outline: 2px solid var(--lm-blue-dark);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  body.lm-makeover .lm-gallery {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 26px;
+  }
+
+  body.lm-makeover .lm-gallery-item {
+    flex: none;
+  }
+
+  body.lm-makeover .lm-gallery-close {
+    top: 8px;
+    right: 8px;
+  }
+}

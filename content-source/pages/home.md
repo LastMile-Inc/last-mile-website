@@ -40,11 +40,15 @@ Directly under the hero. **Section order from 2026-12-02:** hero, this section, 
 
 **Heading:** Your end-to-end view as you need to see it
 
-**Visual:** three product views side by side on one shared card, the same height, each with a centred caption; stacked on screens 900 pixels wide and narrower, where the first two use their phone crops.
+**Visual:** three product views side by side on one shared card, all the same size, each with a centred caption; stacked on screens 900 pixels wide and narrower. Each is the content area of its capture, without the navigation rail and application header.
 
-1. `transformer-operations-dashboard` (LC1, the operations overview content area) — `Overview of your entire operational status`
-2. `transformer-workflow-canvas` (LC2, the flow designer from its inputs through its rules; it stops before the Act And Tell column, which names a third-party ticket system) — `...the workflows in action`
-3. `cooling-validated-recovery` (the Ticket Watch recovery view for Cooling Loop B, content area) — `...validated recovery when something goes wrong.`
+1. `transformer-operations-dashboard` (LC1, the operations overview) — `Overview of your entire operational status`
+2. `transformer-workflow-designer` (LC2, the whole flow designer including its right-hand side) — `...the workflows in action`
+3. `cooling-validated-recovery` (the Ticket Watch recovery view for Cooling Loop B) — `...validated recovery when something goes wrong.`
+
+**Full-size view (directed later on 2026-12-02):** selecting an image opens it at its full delivered resolution in a centred modal over a blurred page (`ProductViewGallery`). There is no badge or label on the images; the pointer changes over them. This is an exception, for this section only, to the 2026-12-01 direction that product images have no enlarge control.
+
+**Exception to the ticket-system rule (directed later on 2026-12-02):** the flow designer image is not cut before its right-hand side, so the step that opens a ticket in a named third-party ticket system is visible in the image and legible in the modal. The name stays out of all page text, captions, and alt text. The same image shows the step text `To Infinite Control`. Confirm both before public release.
 
 The third view is from the Cooling Loop B example, not the Transformer T2 example shown in the first two. Both are example operating scenarios, not customer results. Open points: the only copy of the third capture is 1024×640, and it names SAP in a button and three activity entries.
 

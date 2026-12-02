@@ -86,6 +86,21 @@ export const incidentViews = {
     maxDisplayWidth: 760,
   },
 
+  /**
+   * Home, "Your end-to-end view" (directed 2026-12-02): the whole flow designer, without the navigation
+   * rail and application header. This is the one crop that keeps the designer's right-hand column, step
+   * properties and execution trace, where a third-party ticket system is named inside the image.
+   */
+  workflowDesigner: {
+    id: "transformer-workflow-designer",
+    source: "LC2",
+    label: "Flow designer",
+    alt: "The flow designer for the power distribution workflow: inputs, assets and rules lead to the actions taken, with the selected step’s properties and the execution trace alongside.",
+    audience: "customer",
+    published: true,
+    image: crop("transformer-workflow-designer", 2354, 1646, [480, 640, 960, 1280, 1920]),
+  },
+
   temperatureTrend: {
     id: "transformer-temperature-trend",
     source: "LC4",

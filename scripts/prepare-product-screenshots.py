@@ -104,6 +104,11 @@ VIEWS = [
     # LC2 for the Infinit-Flow page: the designer canvas from its inputs through its rules. It stops
     # before the Act And Tell column and above the execution trace, which name a third-party ticket system.
     {"dir": DEC, "source": LC2, "basename": "transformer-workflow-canvas", "box": (502, 204, 1786, 1322)},
+    # LC2 for the Home "Your end-to-end view" section, directed 2026-12-02: the whole content area
+    # beside the navigation rail and below the application header, the same box as the LC1 and LC5
+    # dashboards. Unlike every other LC2 crop it keeps the Act And Tell column, the step properties
+    # and the execution trace, which name a third-party ticket system.
+    {"dir": DEC, "source": LC2, "basename": "transformer-workflow-designer", "box": (502, 130, 2856, 1776)},
     # LC3: Selected Ticket panel.
     {"dir": DEC, "source": LC3, "basename": "transformer-selected-ticket", "box": (502, 1122, 2022, 1776)},
     # LC4: Temperatures, Last 3 Hours panel.

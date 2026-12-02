@@ -2,6 +2,7 @@ import { SEO } from "@/app/components/SEO";
 import { useState } from "react";
 import { ArrowUpRight, ArrowRight, Droplets, Factory, Server, Snowflake } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/app/components/ui/tabs";
+import { ProductViewGallery } from "@/app/components/makeover/ProductViewGallery";
 import { ProductViewFigure } from "@/app/components/makeover/ProductViews";
 import { ServiceTeaser } from "@/app/components/makeover/SiteShell";
 import { productViews } from "@/app/content/productViews";
@@ -10,12 +11,12 @@ import { trackEvent } from "@/app/lib/analytics";
 
 const demoUrl = "/demo";
 const decisionSizes = "(max-width: 1020px) min(calc(100vw - 74px), 620px), 600px";
-// "Your end-to-end view": three product views side by side, each a published crop of its capture.
-// The workflow view stops before the designer's Act And Tell column, which names a third-party ticket system.
-const endToEndSizes = "(max-width: 900px) calc(100vw - 90px), 420px";
+// "Your end-to-end view": three product views side by side at one size, each the content area of its
+// capture. Selecting one opens it at full resolution.
+const endToEndSizes = "(max-width: 900px) calc(100vw - 78px), 420px";
 const endToEndViews = [
   { view: incidentViews.platformOverview, caption: "Overview of your entire operational status" },
-  { view: incidentViews.workflowCanvas, caption: "...the workflows in action" },
+  { view: incidentViews.workflowDesigner, caption: "...the workflows in action" },
   { view: productViews.coolingRecovery, caption: "...validated recovery when something goes wrong." },
 ];
 const industries = [
@@ -73,9 +74,7 @@ export function HomePage() {
           <h2 id="home-views-title">Your end-to-end view as you need to see it</h2>
         </header>
         <div className="home-views-card">
-          {endToEndViews.map(({ view, caption }) => (
-            <ProductViewFigure key={view.id} className="home-view" view={view} caption={caption} sizes={endToEndSizes} />
-          ))}
+          <ProductViewGallery items={endToEndViews} sizes={endToEndSizes} />
         </div>
       </section>
 

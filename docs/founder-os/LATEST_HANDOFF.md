@@ -10,6 +10,10 @@ Updated: 2026-12-02
 
 Compact `What’s at stake` panel on all four tabs; Accountable Operations Loop image in part 3 of the inline use case; stage number and title on one line; section text at full width; the concept-article link and reference source hidden on this page; the Manufacturing question block and the page's closing section removed. `OperatingUseCaseBody` takes an `embedded` flag for the Industries presentation, so the standalone use-case pages are unchanged. `scripts/prepare-loop-image.py` writes the two smaller loop images. Checked in a browser at 1440 only.
 
+## Home end-to-end view: gallery and modal (2026-12-02, nineteenth change on the same branch)
+
+The three images now render through `ProductViewGallery` (`src/app/components/makeover/ProductViewGallery.tsx`, styles in `src/styles/product-view-gallery.css`): equal-size buttons that open a native `<dialog>` with the full-resolution image over a blurred backdrop; Escape, the close button, or any click closes it. The second image is `incidentViews.workflowDesigner` (whole LC2 content area), which by direction shows the third-party ticket system's name inside the image. This supersedes the `endToEndViews` description in the entry below.
+
 ## Home end-to-end view section (2026-12-02, eighteenth change on the same branch)
 
 `HomePage.tsx` has a new `.home-views` section after the hero (`endToEndViews`: `incidentViews.platformOverview`, `incidentViews.workflowCanvas`, `productViews.coolingRecovery`), and the industries section now precedes Inside Last Mile. Styles are in `website-review.css` under `.lm-home`: each figure's flex share is its image proportion, so the three are the same height; they stack at 900 pixels and below. New asset `cooling-validated-recovery` comes from a 1024×640 attachment saved at `assets/originals/2026-12-product-screenshots/cooling-loop-b-validated-recovery.jpg` (its crop box is in that file's pixels). `ServiceTeaser` copy changed and its items are tighter on Home. Open points: a full-resolution cooling capture, SAP named in that view, and the unregistered vendor comparison in the service copy.
