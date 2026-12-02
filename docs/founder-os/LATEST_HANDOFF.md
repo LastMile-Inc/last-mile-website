@@ -10,6 +10,10 @@ Updated: 2026-12-02
 
 Compact `What’s at stake` panel on all four tabs; Accountable Operations Loop image in part 3 of the inline use case; stage number and title on one line; section text at full width; the concept-article link and reference source hidden on this page; the Manufacturing question block and the page's closing section removed. `OperatingUseCaseBody` takes an `embedded` flag for the Industries presentation, so the standalone use-case pages are unchanged. `scripts/prepare-loop-image.py` writes the two smaller loop images. Checked in a browser at 1440 only.
 
+## Industries consolidation (2026-12-02, thirteenth change on the same branch)
+
+All four Industries tabs show their use case on the page; question blocks and links to the use-case pages are gone. The loop image has its six stage names around it and no box (on-light copies from `scripts/prepare-loop-image.py`, blended with `mix-blend-mode: multiply`). Each evidence table has a footnote naming its reference. The standalone `/use-cases/*` pages still exist and are now redundant; retiring them is an open decision (see the decision log for what it touches). Checked in a browser at 1440 only.
+
 ## Footer and legal pages (2026-12-02, tenth change on the same branch)
 
 The footer's `TAKE THE NEXT STEP` column is removed. `/privacy` and `/terms` are removed (routes, page file, sitemap entries), and the inquiry form no longer says `By submitting, you agree to our Privacy Policy and Terms.` Open point for the founder: the site collects contact details and now publishes no privacy policy or terms (see the decision log). `public/sitemap.xml` is committed with this change; it also carries regenerated dates.

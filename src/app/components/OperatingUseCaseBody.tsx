@@ -36,13 +36,19 @@ export function OperatingUseCaseBody({ scenario, embedded = false }: {
   scenario: OperatingScenario;
   /**
    * Set where the use case sits inside another page (the Industries tabs). Part 3 then shows the
-   * Accountable Operations Loop image in place of its arrow heading, and the links out of the page
-   * (the concept article and the reference sources) are left off.
+   * Accountable Operations Loop image in place of its arrow heading, the evidence table gets a
+   * footnote naming its reference, and the links out of the page (the concept article and the
+   * linked reference sources) are left off.
    */
   embedded?: boolean;
 }) {
   const { title: attentionTitle, intro: attentionIntro } = attention[scenario.key];
   const evidenceRows = scenario.incident.map((item) => [item.name, item.value, item.reference, ragLabel(item)]);
+  // Explains the asterisks in the table's "Site reference basis" column, naming the published reference without linking out.
+  const references = scenario.referenceBasis
+    .map((source) => `${source.label} (${source.note.charAt(0).toLowerCase()}${source.note.slice(1).replace(/\.$/, "")})`)
+    .join("; ");
+  const referenceFootnote = `* Example site values for this scenario; each site sets its own limits. Reference: ${references}.`;
   const responseIntro = "The Accountable Operations Loop keeps the issue, approvals, and work connected across teams from the initial warning through post-work verification.";
   const responseStages = (
     <ol className="lm-response-stages" aria-label="Accountable Operations stages, modes, and responsible parties">
@@ -82,6 +88,7 @@ export function OperatingUseCaseBody({ scenario, embedded = false }: {
           headers={["Measurement", "Observed reading", "Site reference basis", "Status"]}
           rows={evidenceRows}
         />
+        {embedded && <p className="lm-use-case-footnote">{referenceFootnote}</p>}
       </EditorialSection>
 
       {/* 2. Who needs to respond */}
@@ -118,17 +125,24 @@ export function OperatingUseCaseBody({ scenario, embedded = false }: {
                 <p className="lm-eyebrow">3. HOW THE RESPONSE STAYS CONNECTED</p>
                 <p>{responseIntro}</p>
               </div>
-              <picture>
-                <source type="image/webp" srcSet="/images/platform/accountable-operations-loop-v3-480.webp 480w, /images/platform/accountable-operations-loop-v3-800.webp 800w" sizes="360px" />
+              {/* The ring with its six stage names around it, in loop order: 1 and 2 above, 3 right, 4 and 5 below, 6 left. */}
+              <figure className="lm-use-case-loop" aria-label="The Accountable Operations Loop: six connected stages">
                 <img
-                  src="/images/platform/accountable-operations-loop-v3.png"
-                  alt="The Accountable Operations Loop, shown as a ring of six connected stages."
-                  width={1672}
-                  height={941}
+                  src="/images/platform/accountable-operations-loop-v3-on-light-800.webp"
+                  srcSet="/images/platform/accountable-operations-loop-v3-on-light-480.webp 480w, /images/platform/accountable-operations-loop-v3-on-light-800.webp 800w"
+                  sizes="300px"
+                  alt=""
+                  width={800}
+                  height={450}
                   loading="lazy"
                   decoding="async"
                 />
-              </picture>
+                <ol>
+                  {scenario.response.map((step, index) => (
+                    <li key={step.stage}><span>{index + 1}</span>{step.stage}</li>
+                  ))}
+                </ol>
+              </figure>
             </header>
             {responseStages}
           </div>

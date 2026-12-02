@@ -1,5 +1,15 @@
 # Decision log
 
+## 2026-12-02 — Industries: every tab shows its use case; loop labels; reference footnote
+
+Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only), on `/industries`:
+- **All four tabs** now show their use case on the page under the introduction, in the format approved for Manufacturing: Manufacturing (compressed air), Data centers (cooling redundancy), Cold storage (refrigeration), Municipal wastewater (lift station). The three remaining question blocks, their demo buttons, and their links to the use-case pages are removed. A tab can be opened directly by address, for example `/industries#cold-storage`.
+- **Accountable Operations Loop.** The six stage names sit around the ring as HTML text in loop order. The pale box is gone: the page uses a copy of the artwork whose backdrop is lifted to white (a white-point adjustment written by `scripts/prepare-loop-image.py`; nothing is redrawn) and blends it into the gridded band. The original artwork and its use on `/how-it-works` are unchanged.
+- **Reference footnote.** Under each evidence table: `* Example site values for this scenario; each site sets its own limits. Reference: …`, naming the scenario's published reference(s) and what each supports, without a link. The wording says the reference supports the approach, not that the example values are taken from it, because the scenario data records the values as site-configured.
+- **Standalone use-case pages: not yet retired.** Their content is now duplicated on `/industries`, so they are redundant as content. They were left in place because removing them also touches: the `/use-cases` index; links from Resources and `/infinit-control`; the sitemap; the permanent redirects from older addresses; the content-control validator and tests, which require the four use-case routes; and the claims and concept maps, which trace wording to those routes. Retiring them (redirecting each address to its Industries tab and updating those records) is a separate change awaiting a decision.
+
+Not authorized by this decision: merge to `main`, publication or deployment, or release of architecture marked `UNDER_REVIEW`.
+
 ## 2026-12-02 — Industries layout trial, second pass
 
 Decision (requested by Rodney, 2026-12-02; review branch `cursor/transformer-incident-walkthrough` only), on `/industries`:

@@ -164,12 +164,17 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.doesNotMatch(article, /claimMaturity|reference_architecture|perspective\s*\//i);
 });
 
-test("industries: four tabs, with the compressed-air use case shown on the page under Manufacturing", () => {
+test("industries: four tabs, each showing its use case on the page", () => {
   const explorer = read("src/app/components/makeover/IndustryExplorer.tsx");
-  const ids = [...explorer.matchAll(/\{id: "([a-z-]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(ids, ["manufacturing", "data-centers", "cold-storage", "municipal-wastewater"]);
-  assert.match(explorer, /id: "manufacturing"[^\n]*inlineScenario: "air"/);
-  assert.match(explorer, /<OperatingUseCaseBody scenario=\{operatingScenarios\[item\.inlineScenario\]\}/);
+  const pairs = [...explorer.matchAll(/\{id: "([a-z-]+)"[^\n]*scenario: "([a-z]+)"\}/g)].map((match) => [match[1], match[2]]);
+  assert.deepEqual(pairs, [["manufacturing", "air"], ["data-centers", "cooling"], ["cold-storage", "refrigeration"], ["municipal-wastewater", "wastewater"]]);
+  assert.match(explorer, /<OperatingUseCaseBody scenario=\{operatingScenarios\[item\.scenario\]\} embedded \/>/);
+  assert.doesNotMatch(explorer, /\/use-cases\//, "industry tabs no longer link out to a use-case page");
+  // Every asterisk in the evidence table is explained by the footnote, which names each reference without linking to it.
+  for (const scenario of operatingScenarioList) {
+    assert.ok(scenario.incident.some((item) => item.reference.includes("*")), `${scenario.key} table has asterisked reference values`);
+    assert.ok(scenario.referenceBasis.length > 0, `${scenario.key} needs a named reference for its footnote`);
+  }
   // The use case is written once and shared with its own page.
   assert.match(read("src/app/pages/OperatingUseCasePage.tsx"), /<OperatingUseCaseBody scenario=\{scenario\}/);
 });

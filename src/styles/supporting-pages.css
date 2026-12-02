@@ -301,27 +301,76 @@ body.lm-makeover .sector-use-case .lm-v2-section__head {
 /* Part 3: the section label and its sentence on the left, the Accountable Operations Loop on the right. */
 body.lm-makeover .sector-use-case .lm-use-case-loop-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 40px;
   align-items: center;
+}
+
+/* The ring with its stage names: 1 and 2 above, 3 to the right, 4 and 5 below, 6 to the left. */
+body.lm-makeover .lm-use-case-loop {
+  display: grid;
+  grid-template-columns: auto 150px 150px auto;
+  align-items: center;
+  column-gap: 6px;
+  margin: 0;
+}
+
+/* No box: the backdrop is white in this copy of the artwork, so multiplying it onto the band
+   leaves only the ring, and the mask fades what remains of the rectangle's edge. */
+body.lm-makeover .lm-use-case-loop img {
+  grid-area: 2 / 2 / 3 / 4;
+  display: block;
+  width: 300px;
+  height: auto;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at center, #000 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at center, #000 78%, transparent 100%);
+}
+
+body.lm-makeover .lm-use-case-loop ol {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.lm-makeover .lm-use-case-loop li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--lm-ink);
+}
+
+body.lm-makeover .lm-use-case-loop li span {
+  font: 700 11px "Roboto Mono", monospace;
+  color: var(--lm-blue-dark);
+}
+
+body.lm-makeover .lm-use-case-loop li:nth-child(1) { grid-area: 1 / 2; justify-content: center; }
+body.lm-makeover .lm-use-case-loop li:nth-child(2) { grid-area: 1 / 3; justify-content: center; }
+/* The artwork has empty margin either side of the ring; the side names sit in over it. */
+body.lm-makeover .lm-use-case-loop li:nth-child(3) { grid-area: 2 / 4; margin-left: -30px; }
+body.lm-makeover .lm-use-case-loop li:nth-child(6) { margin-right: -30px; }
+body.lm-makeover .lm-use-case-loop li:nth-child(4) { grid-area: 3 / 3; justify-content: center; }
+body.lm-makeover .lm-use-case-loop li:nth-child(5) { grid-area: 3 / 2; justify-content: center; }
+body.lm-makeover .lm-use-case-loop li:nth-child(6) { grid-area: 2 / 1; justify-content: flex-end; }
+
+/* Footnote for the asterisks in the evidence table. */
+body.lm-makeover .sector-use-case .lm-use-case-footnote {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--lm-copy);
 }
 
 body.lm-makeover .sector-use-case .lm-use-case-loop-head p:not(.lm-eyebrow) {
   margin-top: 14px;
   font-size: 17px;
   line-height: 1.6;
-}
-
-body.lm-makeover .sector-use-case .lm-use-case-loop-head picture,
-body.lm-makeover .sector-use-case .lm-use-case-loop-head img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-body.lm-makeover .sector-use-case .lm-use-case-loop-head img {
-  border: 1px solid var(--lm-steel);
-  border-radius: 8px;
 }
 
 /* Stage panels: number and title on one line. */
@@ -352,8 +401,18 @@ body.lm-makeover .sector-use-case .lm-response-stages p {
     gap: 20px;
   }
 
-  body.lm-makeover .sector-use-case .lm-use-case-loop-head picture {
-    max-width: 360px;
+  body.lm-makeover .lm-use-case-loop {
+    grid-template-columns: auto 100px 100px auto;
+    justify-content: start;
+  }
+
+  body.lm-makeover .lm-use-case-loop img {
+    width: 200px;
+  }
+
+  body.lm-makeover .lm-use-case-loop li {
+    font-size: 12px;
+    gap: 5px;
   }
 }
 
