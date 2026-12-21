@@ -33,7 +33,9 @@ const routesWithoutReviewChrome = new Set([
 
 function useShowReviewChrome() {
   const { pathname, search } = useLocation();
-  return !routesWithoutReviewChrome.has(pathname) || new URLSearchParams(search).get("review") === "1";
+  // The OTX industry and maker pages (/otx/<name>) are customer-facing, like /otx itself.
+  const customerFacing = routesWithoutReviewChrome.has(pathname) || pathname.startsWith("/otx/");
+  return !customerFacing || new URLSearchParams(search).get("review") === "1";
 }
 
 const platformProducts = [

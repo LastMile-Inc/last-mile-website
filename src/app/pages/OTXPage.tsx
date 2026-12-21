@@ -1,5 +1,6 @@
+import { Link } from "react-router";
 import { SEO } from "@/app/components/SEO";
-import { otx, type OtxCard } from "@/app/content/otx";
+import { otx, otxCanFrame, otxViewPath, type OtxCard } from "@/app/content/otx";
 import "@/styles/otx-page.css";
 
 /** How wide a card picture is drawn: two cards to a row on phones, three on tablets, six on desktop. */
@@ -19,7 +20,11 @@ function CardPicture({ card }: { card: OtxCard }) {
   );
 }
 
-/** One card: the name at the top, the picture or logo beneath it. The whole card is one link when it has a destination. */
+/**
+ * One card: the name at the top, the picture or logo beneath it. The whole card is one link when it has a destination.
+ * With a public link (`embed`) the card opens its page inside this site; with only an address (`link`) it opens that
+ * address in a new tab; with neither it is a plain card.
+ */
 function Card({ card, kind }: { card: OtxCard; kind: "picture" | "logo" }) {
   const content = (
     <>
@@ -32,7 +37,11 @@ function Card({ card, kind }: { card: OtxCard; kind: "picture" | "logo" }) {
   );
   return (
     <li>
-      {card.link ? (
+      {otxCanFrame(card) ? (
+        <Link className="otx-card otx-card--link" to={otxViewPath(card)}>
+          {content}
+        </Link>
+      ) : card.link ? (
         <a className="otx-card otx-card--link" href={card.link} target="_blank" rel="noopener noreferrer">
           {content}
         </a>

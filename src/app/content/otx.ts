@@ -13,7 +13,14 @@
  *   - `imageWidths`  leave empty ([]) for a single file. It lists the smaller copies written by
  *              scripts/prepare-otx-images.py beside the picture.
  *   - `alt`    one sentence saying what the picture shows, for readers who cannot see it.
- *   - `link`   the address the card opens. Leave it empty ("") and the card is not a link.
+ *   - `link`   the address the card opens in a new tab. Leave it empty ("") and, unless `embed`
+ *              is set, the card is not a link.
+ *   - `embed`  the page's public link from Metabase (Sharing, then "Create a public link"); it
+ *              starts with "https://metabase.lastmileinc.ai/public/dashboard/". When it is set the
+ *              card opens a page inside this site (/otx/<name>, for example /otx/khs) that shows
+ *              the Metabase page in a frame, and `link` is no longer used. Leave it empty ("") and
+ *              the card behaves as `link` says. An ordinary Metabase address cannot be shown in a
+ *              frame and asks visitors to sign in; only a public link works here.
  *   - `credit` only where a picture's licence asks for a credit line; it is printed at the foot of the page.
  *
  * `heroImage` is the picture beside the title. While it is empty ("") the hero shows the title
@@ -32,8 +39,22 @@ export type OtxCard = {
   imageWidths: readonly number[];
   alt: string;
   link: string;
+  embed: string;
   credit?: string;
 };
+
+/** The only addresses shown in a frame: public links of the Last Mile Metabase. Anything else is ignored. */
+export const otxEmbedPrefix = "https://metabase.lastmileinc.ai/public/dashboard/";
+
+/** True when the card has a public link that can be shown inside the site. */
+export function otxCanFrame(card: OtxCard) {
+  return card.embed.startsWith(otxEmbedPrefix) && card.embed.length > otxEmbedPrefix.length;
+}
+
+/** The card's in-site address: "Water and Wastewater" is /otx/water-and-wastewater. */
+export function otxViewPath(card: OtxCard) {
+  return `/otx/${card.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
 
 const pictureWidths = [320, 480, 640] as const;
 
@@ -59,6 +80,7 @@ export const otx = {
       imageWidths: pictureWidths,
       alt: "Concept illustration of car bodies on a robotic assembly line with a plant worker in the foreground.",
       link: "",
+      embed: "",
     },
     {
       name: "Brewing",
@@ -66,6 +88,7 @@ export const otx = {
       imageWidths: pictureWidths,
       alt: "Glass bottles moving along the conveyors of a filling line, seen from above.",
       link: "https://metabase.lastmileinc.ai/dashboard/34",
+      embed: "https://metabase.lastmileinc.ai/public/dashboard/b5d391d6-1ee2-4ff5-8297-024b1ed5e1d9",
     },
     {
       name: "Chemicals",
@@ -73,6 +96,7 @@ export const otx = {
       imageWidths: [],
       alt: "",
       link: "",
+      embed: "",
     },
     {
       name: "Dairy",
@@ -80,6 +104,7 @@ export const otx = {
       imageWidths: [],
       alt: "",
       link: "",
+      embed: "",
     },
     {
       name: "Pharmaceuticals",
@@ -87,6 +112,7 @@ export const otx = {
       imageWidths: [],
       alt: "",
       link: "",
+      embed: "",
     },
     {
       name: "Water and Wastewater",
@@ -94,6 +120,7 @@ export const otx = {
       imageWidths: pictureWidths,
       alt: "Concept illustration of a plant engineer overlooking the tanks of a water treatment works.",
       link: "",
+      embed: "",
     },
   ] satisfies OtxCard[] as OtxCard[],
 
@@ -105,6 +132,7 @@ export const otx = {
       imageWidths: [],
       alt: "Alfa Laval logo",
       link: "",
+      embed: "",
     },
     {
       name: "GEA",
@@ -112,6 +140,7 @@ export const otx = {
       imageWidths: [],
       alt: "GEA logo",
       link: "",
+      embed: "",
     },
     {
       name: "KHS",
@@ -119,6 +148,7 @@ export const otx = {
       imageWidths: [],
       alt: "",
       link: "https://metabase.lastmileinc.ai/dashboard/73",
+      embed: "https://metabase.lastmileinc.ai/public/dashboard/07bde980-882b-4b5e-906c-874c92582ab9",
     },
     {
       name: "Krones",
@@ -126,6 +156,7 @@ export const otx = {
       imageWidths: [],
       alt: "Krones logo",
       link: "https://metabase.lastmileinc.ai/dashboard/83",
+      embed: "https://metabase.lastmileinc.ai/public/dashboard/e8e937c7-d4ba-443d-80c0-8a85b679c01a",
     },
     {
       name: "Sidel",
@@ -133,6 +164,7 @@ export const otx = {
       imageWidths: [],
       alt: "",
       link: "https://metabase.lastmileinc.ai/dashboard/93",
+      embed: "https://metabase.lastmileinc.ai/public/dashboard/18209cdd-40bf-4e8f-b0e6-bf9c37b91a8d",
     },
     {
       name: "SMI",
@@ -140,6 +172,7 @@ export const otx = {
       imageWidths: [],
       alt: "",
       link: "https://metabase.lastmileinc.ai/dashboard/103",
+      embed: "https://metabase.lastmileinc.ai/public/dashboard/669aa076-b879-4580-befe-d6321d00c5e6",
     },
   ] satisfies OtxCard[] as OtxCard[],
 };

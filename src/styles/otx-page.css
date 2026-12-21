@@ -38,6 +38,17 @@ body.lm-makeover .lm-otx .otx-card-media--name-picture span{font-size:17px;font-
 body.lm-makeover .lm-otx .otx-card-media--name-logo{background:var(--lm-surface)}
 body.lm-makeover .lm-otx .otx-card-media--name-logo span{font-size:clamp(24px,2.2vw,32px);font-weight:700;letter-spacing:-.04em;color:var(--lm-ink)}
 
+/* An industry or maker page shown inside the site (/otx/<name>): a back link, then the page in a frame.
+   The frame starts one window tall; OTXViewPage then sets it to the height the framed page reports,
+   so the frame has no scroll bar of its own. */
+body.lm-makeover .lm-otx .otx-view{padding-block:28px 36px}
+body.lm-makeover .lm-otx .otx-view-bar{margin-bottom:18px}
+/* The framed page shows its own title, so this heading is kept for screen readers only. */
+body.lm-makeover .lm-otx .otx-view-heading{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.lm-makeover .lm-otx .otx-view-frame{box-sizing:content-box;height:max(640px,calc(100vh - 220px));overflow:hidden;background:var(--lm-surface);border:1px solid var(--lm-steel);border-radius:12px;box-shadow:0 22px 44px -26px color-mix(in srgb,var(--lm-ink) 28%,transparent)}
+body.lm-makeover .lm-otx .otx-view-frame iframe{display:block;width:100%;height:100%;border:0}
+body.lm-makeover .lm-otx .otx-view .otx-small-print{margin-top:20px}
+
 /* Foot of the page: the optional narrative, then the small print. */
 body.lm-makeover .lm-otx .otx-notes{padding-block:26px 40px}
 body.lm-makeover .lm-otx .otx-narrative{max-width:740px;margin-bottom:18px;font-size:16px}
@@ -55,6 +66,8 @@ body.lm-makeover .lm-otx .otx-grid{grid-template-columns:repeat(3,minmax(0,1fr))
 body.lm-makeover .lm-otx .otx-hero--picture{gap:40px}
 }
 @media(max-width:800px){
+body.lm-makeover .lm-otx .otx-view{padding-block:20px 28px}
+body.lm-makeover .lm-otx .otx-view-frame{height:max(560px,calc(100vh - 180px));border-radius:10px}
 body.lm-makeover .lm-otx .otx-hero{padding-block:48px 52px}
 body.lm-makeover .lm-otx .otx-hero--picture{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:44px 48px}
 body.lm-makeover .lm-otx .otx-row{padding-block:42px 48px}

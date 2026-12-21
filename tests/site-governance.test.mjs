@@ -5,7 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { productViews, productViewSets } from "../src/app/content/productViews.ts";
 import { incidentChapters, incidentViews, incidentWalkthroughPath } from "../src/app/content/transformerIncident.ts";
-import { otx } from "../src/app/content/otx.ts";
+import { otx, otxCanFrame, otxEmbedPrefix, otxViewPath } from "../src/app/content/otx.ts";
 import { coolingReference, operatingScenarioList, operatingScenarios } from "../src/app/pages/platformReferenceData.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -424,12 +424,42 @@ test("last mile otx: six industries and six makers, alphabetical, with no badge,
     Object.fromEntries(cards.filter((card) => card.link).map((card) => [card.name, Number(card.link.split("/").pop())])),
     { Brewing: 34, KHS: 73, Krones: 83, Sidel: 93, SMI: 103 },
   );
-  assert.match(page, /card\.link \? \(\s*<a className="otx-card otx-card--link" href=\{card\.link\} target="_blank" rel="noopener noreferrer">/);
+  assert.match(page, /\) : card\.link \? \(\s*<a className="otx-card otx-card--link" href=\{card\.link\} target="_blank" rel="noopener noreferrer">/);
   assert.match(page, /<div className="otx-card">\{content\}<\/div>/, "a card without a destination is a plain card");
   assert.doesNotMatch(page, /href="#"|href=\{?["']#/);
 
-  // No badge or status label, and no internal working name, anywhere in the page, its content, or its styles.
-  const published = [page, read("src/app/content/otx.ts"), read("src/styles/otx-page.css"), sources].join("\n");
+  // Pages shown inside the site (2026-12-21): a card with a public Metabase link opens /otx/<name>, which shows
+  // that link in a frame under the site header. Only public links of the Last Mile Metabase are ever framed.
+  const view = read("src/app/pages/OTXViewPage.tsx");
+  assert.ok(routes.includes(`{ path: "otx/:viewSlug", lazy: lazyPage(() => import("./pages/OTXViewPage"), "OTXViewPage") }`));
+  assert.ok(shell.includes(`pathname.startsWith("/otx/")`), "the framed pages are shown without the design-review bar");
+  assert.equal(otxEmbedPrefix, "https://metabase.lastmileinc.ai/public/dashboard/");
+  assert.match(page, /\{otxCanFrame\(card\) \? \(\s*<Link className="otx-card otx-card--link" to=\{otxViewPath\(card\)\}>/);
+  for (const card of cards) {
+    assert.match(otxViewPath(card), /^\/otx\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    if (card.embed) {
+      assert.match(card.embed, /^https:\/\/metabase\.lastmileinc\.ai\/public\/dashboard\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, `${card.name} frames a public link`);
+      assert.ok(otxCanFrame(card));
+      assert.ok(card.link, `${card.name} keeps its ordinary address beside the public link`);
+    } else {
+      assert.equal(otxCanFrame(card), false);
+    }
+  }
+  assert.equal(new Set(cards.map(otxViewPath)).size, cards.length, "every card has its own in-site address");
+  const framed = cards.filter((card) => card.embed).map((card) => card.embed);
+  assert.equal(new Set(framed).size, framed.length, "no public link is used twice");
+  for (const address of ["https://metabase.lastmileinc.ai/dashboard/73", "https://example.com/public/dashboard/x", otxEmbedPrefix, ""]) {
+    assert.equal(otxCanFrame({ ...cards[0], embed: address }), false, `${address || "an empty address"} is never framed`);
+  }
+  assert.match(view, /if \(!card \|\| !otxCanFrame\(card\)\) return <Navigate to="\/otx" replace \/>;/);
+  assert.match(view, /<iframe ref=\{frame\} src=\{address\} title=/);
+  assert.match(view, /event\.origin !== origin \|\| event\.source !== frame\.current\?\.contentWindow/, "height messages are read only from the framed window at the Metabase address");
+  assert.doesNotMatch(view, /<script|\.js["'`]|innerHTML|eval\(/, "the frame page loads no outside script");
+  assert.match(view, /<h1 className="otx-view-heading">\{card\.name\}<\/h1>/, "the framed page keeps a heading for screen readers");
+  assert.match(view, /canonicalPath=\{otxViewPath\(card\)\} robots="noindex, nofollow"/);
+
+  // No badge or status label, and no internal working name, anywhere in the pages, their content, or their styles.
+  const published = [page, view, read("src/app/content/otx.ts"), read("src/styles/otx-page.css"), sources].join("\n");
   assert.doesNotMatch(published, /\b(?:live|planned|coming soon|beta|badge|status)\b/i);
   assert.doesNotMatch(published, /singularity/i);
 

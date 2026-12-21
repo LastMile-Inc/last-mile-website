@@ -38,11 +38,22 @@ Six cards in one row on desktop, in alphabetical order: Automotive, Brewing, Che
 
 Six cards in one row on desktop, in alphabetical order: Alfa Laval, GEA, KHS, Krones, Sidel, SMI. Each card has the maker's name at the top and its logo beneath it, and the whole card is one link to that maker's machine details page.
 
+## Pages shown inside the site
+
+Directed 2026-12-21, so that a visitor is not dropped from the website into a different application. A card whose page has a public link from Metabase opens that page inside the site, at `/otx/<name>` (for example `/otx/khs`), in the same tab: the Last Mile header and footer stay, a `Last Mile OTX` link leads back, and the page is shown in a frame as tall as its content, so the frame has no scroll bar of its own. The framed page carries its own title, so the site adds no visible heading.
+
+- The public link goes in the card's `embed` field in the content file. Only addresses beginning `https://metabase.lastmileinc.ai/public/dashboard/` are framed; anything else is ignored.
+- A public link can be opened by anyone who has it, without signing in. Creating or deleting one in Metabase is the Founder's decision. Deleting it there, and emptying `embed`, returns the card to its ordinary behavior.
+- A card with an ordinary address and no public link still opens that address in a new tab. An ordinary Metabase address cannot be framed and asks the visitor to sign in.
+- A name with no public link has no page inside the site: `/otx/<name>` returns to `/otx`.
+- The frame pages load no script from any other site, are not in the sitemap, and carry `noindex, nofollow`.
+- Signed embedding was considered and not used: it needs a secret key and a signing service on the web host.
+
 ## Rules
 
 - No badge or status label of any kind on a card.
 - A card with no destination yet looks the same as the others and is not a link. A card with no picture or logo yet shows a plain panel with the name.
-- Links to the data pages open in a new tab with `rel="noopener noreferrer"`.
+- A link to a data page that has no public link opens in a new tab with `rel="noopener noreferrer"`.
 - The page is not in the main navigation, the footer, or the sitemap, and carries `noindex, nofollow`, until the Founder decides where it is linked from.
 - Small print at the foot of this page only: `All product names, logos and brands are the property of their respective owners.`
 - The page makes no statement about the data behind the linked pages. The `narrative` field in the content file is reserved for the Founder's own wording and shows nothing while it is empty. Nothing on the page may present that data as customer data or as measured on a named maker's machines.
