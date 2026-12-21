@@ -3,6 +3,9 @@
  *
  * The page layout is in src/app/pages/OTXPage.tsx and never needs to change for an edit here.
  *
+ * The page has three rows of cards, each kept in alphabetical order: `companies`, `industries` and `oems`.
+ * A row with no cards is not shown.
+ *
  * To change a card:
  *   - `name`   the name shown at the top of the card. Keep each row in alphabetical order.
  *   - `image`  the picture or logo, as a path under public/ (for example
@@ -71,6 +74,18 @@ export const otx = {
   narrative: "",
 
   trademarkNote: "All product names, logos and brands are the property of their respective owners.",
+
+  companiesTitle: "Companies",
+  companies: [
+    {
+      name: "Larkhollow",
+      image: "/images/otx/company-larkhollow.png",
+      imageWidths: [],
+      alt: "Larkhollow logo",
+      link: "https://metabase.lastmileinc.ai/dashboard/41",
+      embed: "https://metabase.lastmileinc.ai/public/dashboard/97995439-9c01-4629-a903-57f4617bb129",
+    },
+  ] satisfies OtxCard[] as OtxCard[],
 
   industriesTitle: "Industries",
   industries: [

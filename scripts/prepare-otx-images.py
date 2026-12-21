@@ -45,6 +45,7 @@ PICTURES = [
 
 LOGO_WIDTH = 640
 LOGOS = [
+    {"source": "larkhollow-logo.png", "basename": "company-larkhollow"},
     {"source": "alfa-laval-logo-960.png", "basename": "oem-alfa-laval"},
     {"source": "gea-logo-2022-960.png", "basename": "oem-gea"},
     {"source": "krones-logo-960.png", "basename": "oem-krones"},
@@ -82,10 +83,11 @@ def write_picture(entry: dict) -> None:
 def write_logo(entry: dict) -> None:
     with Image.open(ORIGINALS / OTX / entry["source"]) as source:
         image = source.convert("RGBA")
-    height = round(image.height * LOGO_WIDTH / image.width)
-    resized = image.resize((LOGO_WIDTH, height), Image.Resampling.LANCZOS)
+    width = min(LOGO_WIDTH, image.width)
+    height = round(image.height * width / image.width)
+    resized = image.resize((width, height), Image.Resampling.LANCZOS)
     resized.save(OUTPUT_DIR / f"{entry['basename']}.png", format="PNG", optimize=True)
-    print(f"{entry['basename']}: {LOGO_WIDTH}x{height}")
+    print(f"{entry['basename']}: {width}x{height}")
 
 
 def main() -> None:

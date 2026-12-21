@@ -148,8 +148,8 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.match(infinitControl, /Completed work is one milestone\. Operating evidence determines\s+whether recovery is established or further response is needed\./);
   // The three use-case introduction photographs went with the standalone pages (2026-12-02).
   // Plus the Cooling Loop B recovery view on Home and the flat-map operations overview on Platform (2026-12-02).
-  // Plus the Last Mile OTX front door (2026-12-21): six industry pictures and three makers' logos.
-  assert.equal(inventory.activeAssets.length, 30);
+  // Plus the Last Mile OTX front door (2026-12-21): six industry pictures, three makers' logos and one company logo.
+  assert.equal(inventory.activeAssets.length, 31);
   assert.equal(inventory.reservedAssets.length, 6);
   assert.match(howItWorks, /accountable-operations-loop-v3\.png/);
   assert.match(howItWorks, /Keep evidence, decisions, coordinated work, and verification\s+connected throughout the response\./);
@@ -392,6 +392,7 @@ test("last mile otx: six industries and six makers, alphabetical, with no badge,
   assert.equal(otx.expansion, "Operating Technology Exchange");
   assert.equal(otx.introduction, "Machine data from the plant floor, in one standard model. Browse by industry or by equipment maker.");
   assert.equal(otx.trademarkNote, "All product names, logos and brands are the property of their respective owners.");
+  assert.equal(otx.companiesTitle, "Companies");
   assert.equal(otx.industriesTitle, "Industries");
 
   // Hero (2026-12-21): no logo panel. The picture frame is rendered only when the content file names a picture.
@@ -409,8 +410,12 @@ test("last mile otx: six industries and six makers, alphabetical, with no badge,
 
   assert.deepEqual(otx.industries.map((card) => card.name), ["Automotive", "Brewing", "Chemicals", "Dairy", "Pharmaceuticals", "Water and Wastewater"]);
   assert.deepEqual(otx.oems.map((card) => card.name), ["Alfa Laval", "GEA", "KHS", "Krones", "Sidel", "SMI"]);
-  const cards = [...otx.industries, ...otx.oems];
-  for (const row of [otx.industries, otx.oems]) {
+  // Companies (2026-12-21): a row of its own above Industries, directly beneath the hero.
+  assert.deepEqual(otx.companies.map((card) => card.name), ["Larkhollow"]);
+  assert.match(page, /<CardRow id="otx-companies"[^>]*\/>\s*<CardRow id="otx-industries"[^>]*\/>\s*<CardRow id="otx-oems"[^>]*\/>/);
+  assert.match(page, /if \(!cards\.length\) return null;/, "a row with no cards is not shown");
+  const cards = [...otx.companies, ...otx.industries, ...otx.oems];
+  for (const row of [otx.companies, otx.industries, otx.oems]) {
     const names = row.map((card) => card.name);
     assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })), "each row stays in alphabetical order");
   }
@@ -422,7 +427,7 @@ test("last mile otx: six industries and six makers, alphabetical, with no badge,
   }
   assert.deepEqual(
     Object.fromEntries(cards.filter((card) => card.link).map((card) => [card.name, Number(card.link.split("/").pop())])),
-    { Brewing: 34, "Alfa Laval": 118, GEA: 117, KHS: 73, Krones: 83, Sidel: 93, SMI: 103 },
+    { Larkhollow: 41, Brewing: 34, "Alfa Laval": 118, GEA: 117, KHS: 73, Krones: 83, Sidel: 93, SMI: 103 },
   );
   assert.match(page, /\) : card\.link \? \(\s*<a className="otx-card otx-card--link" href=\{card\.link\} target="_blank" rel="noopener noreferrer">/);
   assert.match(page, /<div className="otx-card">\{content\}<\/div>/, "a card without a destination is a plain card");
@@ -470,7 +475,7 @@ test("last mile otx: six industries and six makers, alphabetical, with no badge,
   // Every picture named by a card exists in every delivered size, has alt text, and is recorded with its source.
   const delivered = new Set(inventory.activeAssets.flatMap((asset) => asset.deliveryFiles));
   for (const card of cards.filter((item) => item.image)) {
-    assert.match(card.image, /^\/images\/otx\/(?:industry|oem)-[a-z-]+\.(?:jpg|png)$/);
+    assert.match(card.image, /^\/images\/otx\/(?:company|industry|oem)-[a-z-]+\.(?:jpg|png)$/);
     assert.ok(card.alt.length > 5, `${card.name} picture needs alt text`);
     const base = card.image.replace(/\.[a-z]+$/, "");
     const files = [card.image, ...card.imageWidths.flatMap((width) => [`${base}-${width}.avif`, `${base}-${width}.webp`])];

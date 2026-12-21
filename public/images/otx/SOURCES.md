@@ -19,6 +19,12 @@ All six are full-colour pictures supplied by the Founder on 2026-12-21, who conf
 
 Where each picture came from, and the licence Last Mile holds for it, are still to be written into this table in place of "To be recorded". Four of the originals are narrower than 640 pixels (Brewing, Chemicals, Pharmaceuticals, Water and Wastewater) and are delivered once at their own width; originals at least 1,280 pixels wide would look sharper on phones.
 
+## Company logos
+
+| File | Card | Source | Licence | Credit line | Changes made |
+| --- | --- | --- | --- | --- | --- |
+| `company-larkhollow.png` | Larkhollow | The logo shown on the Larkhollow page in the Last Mile Metabase (`https://metabase.lastmileinc.ai/showcase-assets/larkhollow-logo.png`), used at the Founder's direction on 2026-12-21. Original kept as `assets/originals/2026-12-otx/larkhollow-logo.png`, 655 x 645 | To be recorded | To be recorded | Resized to 640 pixels wide |
+
 ## Makers' logos
 
 Each logo is its maker's trade mark. On Wikimedia Commons each file is marked public domain for copyright purposes and carries a "Trademarked" notice: "This work includes material that may be protected as a trademark in some jurisdictions." The logos are shown whole and in their own colours; they are resized only, never recoloured, cropped or redrawn.

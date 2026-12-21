@@ -87,14 +87,14 @@ function FramedPage({ address, name }: { address: string; name: string }) {
 }
 
 /**
- * One industry or maker page of Last Mile OTX, shown inside the site (/otx/<name>).
+ * One company, industry or maker page of Last Mile OTX, shown inside the site (/otx/<name>).
  * The content is that card's public Metabase link (`embed` in the content file) in a frame, so the
  * visitor keeps the Last Mile header and footer. The framed page carries its own title, so the
  * heading here is for screen readers only. A name with no public link goes back to /otx.
  */
 export function OTXViewPage() {
   const { viewSlug } = useParams();
-  const card = [...otx.industries, ...otx.oems].find((item) => otxViewPath(item) === `/otx/${viewSlug}`);
+  const card = [...otx.companies, ...otx.industries, ...otx.oems].find((item) => otxViewPath(item) === `/otx/${viewSlug}`);
   if (!card || !otxCanFrame(card)) return <Navigate to="/otx" replace />;
 
   return (

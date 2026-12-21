@@ -1323,6 +1323,30 @@
     },
     {
       "status": "active",
+      "deliveryBasename": "company-larkhollow",
+      "sourceFilename": "larkhollow-logo.png",
+      "canonicalSpecName": "larkhollow-logo.png",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/larkhollow-logo.png",
+      "originalDimensions": {
+        "width": 655,
+        "height": 645
+      },
+      "originalBytes": 155181,
+      "originalSha256": "0fa1de226127da43",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Companies row, Larkhollow card",
+      "alt": "Larkhollow logo",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/company-larkhollow.png"
+      ],
+      "notes": "The logo shown on the Larkhollow page in the Last Mile Metabase, used at the Founder's direction on 2026-12-21. Resized only. Its ownership and licence are to be recorded in public/images/otx/SOURCES.md."
+    },
+    {
+      "status": "active",
       "deliveryBasename": "oem-alfa-laval",
       "sourceFilename": "alfa-laval-logo-960.png",
       "canonicalSpecName": "AlfaLaval-Logo.svg (Wikimedia Commons, 960-pixel PNG rendering)",

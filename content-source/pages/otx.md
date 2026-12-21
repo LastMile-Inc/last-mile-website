@@ -30,9 +30,13 @@ Every word, card, picture and link is in `src/app/content/otx.ts`. `src/app/page
 
 **Image:** a picture slot beside the title, set by `heroImage` and `heroImageAlt` in the content file. While `heroImage` is empty the hero shows the title block alone, with no empty frame. The frame is 3:2 and the picture fills it; a picture made at 1200 x 800 and saved in `public/images/otx/` (for example `hero.svg`) is shown whole. The Founder will supply his own picture later (directed 2026-12-21); until then the slot stays empty. The Last Mile logo is not in the hero (directed 2026-12-21); the site header keeps its own.
 
+## Companies
+
+Directed 2026-12-21: a row titled `Companies`, directly beneath the hero and above Industries. It has one card, Larkhollow, with the company's name at the top and its logo beneath it; the whole card opens the company's page inside the site (`/otx/larkhollow`). Cards are kept in alphabetical order as more are added. A row with no cards is not shown.
+
 ## Industries
 
-The Industries row follows the hero directly: no rule between them and little space (directed 2026-12-21).
+The first row follows the hero directly: no rule between them and little space (directed 2026-12-21, when Industries was the first row; it now applies to Companies). The usual rule separates the rows from one another.
 
 Six cards in one row on desktop, in alphabetical order: Automotive, Brewing, Chemicals, Dairy, Pharmaceuticals, Water and Wastewater. Each card has the industry name at the top and a picture beneath it, and the whole card is one link to that industry's overview page.
 
@@ -64,6 +68,9 @@ Directed 2026-12-21, so that a visitor is not dropped from the website into a di
 - The six industry cards carry full-colour pictures supplied by the Founder (directed 2026-12-21, an explicit exception to the site palette rule for these pictures). None shows the site's hard-hat worker character. Each picture's source and licence is recorded in `public/images/otx/SOURCES.md`.
 
 ## Open points for the Founder's review
+
+- The Companies row shows Larkhollow by name and logo. Under `GOV-CLAIMS-001`, nothing may present reference or example material as a customer's; whether the page needs wording that says what Larkhollow is, is open. The `narrative` slot is the place for it.
+- The ownership and licence of the Larkhollow logo are not yet recorded.
 
 - The introduction sentence is new wording. It is not yet in the claims registry or the route-use manifest; whether to register it, and at what maturity, is open.
 - The Founder confirmed on 2026-12-21 that Last Mile holds the rights to the six industry pictures; where each came from and its licence are not yet written into `public/images/otx/SOURCES.md`.

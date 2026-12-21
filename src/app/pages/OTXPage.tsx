@@ -53,6 +53,8 @@ function Card({ card, kind }: { card: OtxCard; kind: "picture" | "logo" }) {
 }
 
 function CardRow({ id, title, cards, kind }: { id: string; title: string; cards: OtxCard[]; kind: "picture" | "logo" }) {
+  // A row with no cards is left out altogether, heading included.
+  if (!cards.length) return null;
   return (
     <section className="otx-row wrap" aria-labelledby={id}>
       <h2 id={id}>{title}</h2>
@@ -67,7 +69,7 @@ function CardRow({ id, title, cards, kind }: { id: string; title: string; cards:
 
 export function OTXPage() {
   const narrative = otx.narrative.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
-  const credits = [...otx.industries, ...otx.oems].filter((card) => card.credit);
+  const credits = [...otx.companies, ...otx.industries, ...otx.oems].filter((card) => card.credit);
   // The last word of the title takes the accent colour, as on the other page titles.
   const accentStart = otx.title.lastIndexOf(" ") + 1;
 
@@ -92,6 +94,7 @@ export function OTXPage() {
           )}
         </section>
 
+        <CardRow id="otx-companies" title={otx.companiesTitle} cards={otx.companies} kind="logo" />
         <CardRow id="otx-industries" title={otx.industriesTitle} cards={otx.industries} kind="picture" />
         <CardRow id="otx-oems" title={otx.oemsTitle} cards={otx.oems} kind="logo" />
 
