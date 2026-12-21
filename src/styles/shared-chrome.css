@@ -654,3 +654,19 @@ body.lm-makeover .footer-bottom .service-motto > span,
     width: 120px;
   }
 }
+
+/* 2026-12-21: where the footer is one row, the logo and wordmark sit toward its left side instead of the
+   middle of the free space, and the copyright line beneath is centred on the same vertical line
+   (225px in from the left edge of the content). Narrower layouts keep the stacked footer as it was. */
+@media (min-width: 1021px) {
+  body.lm-makeover .footer-brand,
+  .lm-shared-chrome .footer-brand {
+    flex: 0 0 450px;
+  }
+
+  body.lm-makeover .footer-bottom > span:first-child,
+  .lm-shared-chrome .footer-bottom > span:first-child {
+    flex: 0 0 450px;
+    text-align: center;
+  }
+}
