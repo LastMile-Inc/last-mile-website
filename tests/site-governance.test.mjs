@@ -393,6 +393,18 @@ test("last mile otx: six industries and six makers, alphabetical, with no badge,
   assert.equal(otx.introduction, "Machine data from the plant floor, in one standard model. Browse by industry or by equipment maker.");
   assert.equal(otx.trademarkNote, "All product names, logos and brands are the property of their respective owners.");
   assert.equal(otx.industriesTitle, "Industries");
+
+  // Hero (2026-12-21): no logo panel. The picture frame is rendered only when the content file names a picture.
+  assert.doesNotMatch(page, /last-mile-logo|otx-hero-logo/);
+  assert.match(page, /\{otx\.heroImage && \(\s*<div className="otx-hero-picture">\s*<img src=\{otx\.heroImage\} alt=\{otx\.heroImageAlt\}/);
+  if (otx.heroImage) {
+    assert.match(otx.heroImage, /^\/images\/otx\/[a-z0-9-]+\.(?:svg|jpg|png|webp|avif)$/);
+    assert.ok(fs.existsSync(path.join(root, "public", otx.heroImage)), `${otx.heroImage} is missing`);
+    assert.ok(otx.heroImageAlt.length > 5, "the hero picture needs alt text");
+    assert.ok(sources.includes(`\`${path.basename(otx.heroImage)}\``), "the hero picture has no entry in SOURCES.md");
+  } else {
+    assert.equal(otx.heroImageAlt, "", "no hero picture, so no alt text");
+  }
   assert.equal(otx.oemsTitle, "OEMs");
 
   assert.deepEqual(otx.industries.map((card) => card.name), ["Automotive", "Brewing", "Chemicals", "Dairy", "Pharmaceuticals", "Water and Wastewater"]);

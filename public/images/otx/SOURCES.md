@@ -24,6 +24,10 @@ Each logo is its maker's trade mark. On Wikimedia Commons each file is marked pu
 | `oem-gea.png` | GEA | Wikimedia Commons, `GEA Logo 2022.svg`. File page: https://commons.wikimedia.org/wiki/File:GEA_Logo_2022.svg Direct address: https://upload.wikimedia.org/wikipedia/commons/3/3c/GEA_Logo_2022.svg Retrieved 2026-12-21 as the Commons 960-pixel PNG rendering, kept as `assets/originals/2026-12-otx/gea-logo-2022-960.png` | Public domain; "Trademarked" restriction | None required | Resized to 640 pixels wide |
 | `oem-krones.png` | Krones | Wikimedia Commons, `Krones Logo.svg`. File page: https://commons.wikimedia.org/wiki/File:Krones_Logo.svg Direct address: https://upload.wikimedia.org/wikipedia/commons/7/7e/Krones_Logo.svg Retrieved 2026-12-21 as the Commons 960-pixel PNG rendering, kept as `assets/originals/2026-12-otx/krones-logo-960.png` | Public domain: "This logo image consists only of simple geometric shapes or text. It does not meet the threshold of originality needed for copyright protection, and is therefore in the public domain." Plus the "Trademarked" notice | None required | Resized to 640 pixels wide |
 
+## Hero picture
+
+Not chosen yet; the slot is empty and the hero shows the title block alone. When it is chosen, save it as `hero.svg` (3:2, drawn at 1200 x 800), set `heroImage` to `/images/otx/hero.svg` and `heroImageAlt` to one sentence describing it in `src/app/content/otx.ts`, and record its source and licence here.
+
 ## Cards without a picture or logo
 
 These cards show a plain panel with the name. To give one a picture, save the file here under the name below, put its path in the card's `image` field in `src/app/content/otx.ts`, and add its row above.

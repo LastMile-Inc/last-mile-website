@@ -3,7 +3,8 @@
 ## 2026-12-21 — Last Mile OTX front door (review branch `otx-front-door`)
 
 Decision (requested by the Founder, 2026-12-21; review branch `otx-front-door` only): a new page at `/otx`, publicly named `Last Mile OTX` (Operating Technology Exchange), is the front door to the industry and equipment-maker data pages for prospective customers and the field sales team. The page contract is `content-source/pages/otx.md`.
-- **Hero.** The title `Last Mile OTX`, the line `Operating Technology Exchange`, one introduction sentence, and the Last Mile logo, in the site's own design system. No new colour.
+- **Hero.** The title `Last Mile OTX`, the line `Operating Technology Exchange`, and one introduction sentence, in the site's own design system. No new colour.
+- **Hero picture (changed the same day, after the Founder saw the first version).** The Last Mile logo panel is removed from the hero; the site header keeps its own logo. In its place is a picture slot set by `heroImage` and `heroImageAlt` in the content file. While it is empty the hero shows the title block alone, with no empty frame. The picture is being chosen separately and does not hold up the page. The frame is 3:2; the picture is to be drawn at 1200 x 800 and saved as `public/images/otx/hero.svg`.
 - **Industries.** Six cards in one row on desktop, alphabetical: Automotive, Brewing, Chemicals, Dairy, Pharmaceuticals, Water and Wastewater. The name is at the top and a picture beneath it; the whole card is one link.
 - **OEMs.** Six cards in one row on desktop, alphabetical: Alfa Laval, GEA, KHS, Krones, Sidel, SMI. The name is at the top and the maker's logo beneath it; the whole card is one link.
 - **No badges.** No card carries a status label. A card with no destination yet looks the same and is not a link.
@@ -12,7 +13,7 @@ Decision (requested by the Founder, 2026-12-21; review branch `otx-front-door` o
 - **Pictures.** The site's own approved illustrations come first (Automotive; Water and Wastewater). Brewing uses a public-domain photograph, toned to the site palette because its own colours are green and yellow. Three makers' logos come from Wikimedia Commons, where each is marked public domain with a trade mark notice; they are shown whole and unaltered. Cards with no fitting picture or logo show a plain panel with the name. Sources and licences: `public/images/otx/SOURCES.md`.
 - **Not linked, not indexed.** The page is not in the navigation, footer, or sitemap, and carries `noindex, nofollow`. Where it is linked from, and the planned `otx.lastmileinc.ai` address, are the Founder's later decisions.
 
-Open, to confirm before public release: the introduction sentence is not registered in the claims registry or the route-use manifest; the Brewing photograph shows a mineral-water filling line rather than a brewery; the Automotive illustration was a superseded candidate until this page used it; no maker has been asked about its logo; Chemicals, Dairy, Pharmaceuticals, KHS, Sidel and SMI have no picture or logo; seven of the twelve cards have no destination yet.
+Open, to confirm before public release: the introduction sentence is not registered in the claims registry or the route-use manifest; the Brewing photograph shows a mineral-water filling line rather than a brewery; the Automotive illustration was a superseded candidate until this page used it; no maker has been asked about its logo; Chemicals, Dairy, Pharmaceuticals, KHS, Sidel and SMI have no picture or logo; the hero picture is not chosen; seven of the twelve cards have no destination yet.
 
 Not authorized: merge, publication, or deployment.
 

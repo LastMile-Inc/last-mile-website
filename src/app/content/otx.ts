@@ -16,6 +16,11 @@
  *   - `link`   the address the card opens. Leave it empty ("") and the card is not a link.
  *   - `credit` only where a picture's licence asks for a credit line; it is printed at the foot of the page.
  *
+ * `heroImage` is the picture beside the title. While it is empty ("") the hero shows the title
+ * block alone, with no empty frame. To add the picture, save it as public/images/otx/hero.svg and
+ * set `heroImage` to "/images/otx/hero.svg" and `heroImageAlt` to one sentence describing it.
+ * The frame is 3:2 and the picture fills it, so a picture drawn at 1200 x 800 is shown whole.
+ *
  * `narrative` is an empty slot. While it is empty nothing is shown. Text placed in it appears
  * above the small print at the foot of the page; leave a blank line between paragraphs.
  */
@@ -35,6 +40,10 @@ export const otx = {
   title: "Last Mile OTX",
   expansion: "Operating Technology Exchange",
   introduction: "Machine data from the plant floor, in one standard model. Browse by industry or by equipment maker.",
+
+  /** Hero picture, 3:2 (drawn at 1200 x 800), for example "/images/otx/hero.svg". Empty: the title block stands alone. */
+  heroImage: "",
+  heroImageAlt: "",
 
   /** Empty slot for the Founder's own words about the pages behind this door. Renders nothing while empty. */
   narrative: "",

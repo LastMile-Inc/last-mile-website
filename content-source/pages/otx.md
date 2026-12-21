@@ -28,7 +28,7 @@ Every word, card, picture and link is in `src/app/content/otx.ts`. `src/app/page
 
 **Introduction:** Machine data from the plant floor, in one standard model. Browse by industry or by equipment maker.
 
-**Image:** the Last Mile logo (`/last-mile-logo-hd.png`) on a white panel.
+**Image:** a picture slot beside the title, set by `heroImage` and `heroImageAlt` in the content file. While `heroImage` is empty the hero shows the title block alone, with no empty frame. The frame is 3:2 and the picture fills it; draw the picture at 1200 x 800 and save it as `public/images/otx/hero.svg`. The Last Mile logo is not in the hero (directed 2026-12-21); the site header keeps its own.
 
 ## Industries
 
@@ -57,3 +57,4 @@ Six cards in one row on desktop, in alphabetical order: Alfa Laval, GEA, KHS, Kr
 - The Automotive picture was recorded as a superseded candidate in the image inventory before this page used it.
 - Rights to show the three makers' logos rest on their Wikimedia Commons records only. No maker has been asked.
 - Chemicals, Dairy, Pharmaceuticals, KHS, Sidel and SMI have no picture or logo yet.
+- The hero picture has not been chosen; the slot is empty.

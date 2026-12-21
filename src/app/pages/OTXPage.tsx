@@ -66,7 +66,7 @@ export function OTXPage() {
     <>
       <SEO title={otx.title} description={otx.introduction} canonicalPath="/otx" robots="noindex, nofollow" />
       <main id="main" className="lm-otx">
-        <section className="otx-hero wrap">
+        <section className={otx.heroImage ? "otx-hero otx-hero--picture wrap" : "otx-hero wrap"}>
           <div className="otx-hero-copy">
             <h1>
               {otx.title.slice(0, accentStart)}
@@ -75,9 +75,12 @@ export function OTXPage() {
             <p className="otx-hero-expansion">{otx.expansion}</p>
             <p className="page-lead">{otx.introduction}</p>
           </div>
-          <div className="otx-hero-logo">
-            <img src="/last-mile-logo-hd.png" alt="Last Mile logo" width="710" height="426" />
-          </div>
+          {/* The picture frame exists only when the content file names a picture: no empty box. */}
+          {otx.heroImage && (
+            <div className="otx-hero-picture">
+              <img src={otx.heroImage} alt={otx.heroImageAlt} width="1200" height="800" fetchPriority="high" />
+            </div>
+          )}
         </section>
 
         <CardRow id="otx-industries" title={otx.industriesTitle} cards={otx.industries} kind="picture" />
