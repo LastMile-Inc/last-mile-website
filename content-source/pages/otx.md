@@ -32,6 +32,8 @@ Every word, card, picture and link is in `src/app/content/otx.ts`. `src/app/page
 
 ## Industries
 
+The Industries row follows the hero directly: no rule between them and little space (directed 2026-12-21).
+
 Six cards in one row on desktop, in alphabetical order: Automotive, Brewing, Chemicals, Dairy, Pharmaceuticals, Water and Wastewater. Each card has the industry name at the top and a picture beneath it, and the whole card is one link to that industry's overview page.
 
 ## OEMs

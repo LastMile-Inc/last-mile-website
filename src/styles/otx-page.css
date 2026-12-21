@@ -4,17 +4,19 @@ body.lm-makeover .lm-otx{background:var(--lm-canvas)}
 
 /* Hero: the title at the top of the site's type scale. With no picture the title block stands alone;
    with one (heroImage in the content file) it sits beside the title in a 3:2 frame. */
-body.lm-makeover .lm-otx .otx-hero{padding-block:84px 88px}
+body.lm-makeover .lm-otx .otx-hero{padding-block:72px 36px}
 body.lm-makeover .lm-otx .otx-hero h1{font-size:clamp(64px,6.6vw,100px);font-weight:700;letter-spacing:-.05em;line-height:.98;color:var(--lm-ink)}
 body.lm-makeover .lm-otx .otx-hero h1 span{color:var(--lm-blue-dark)}
 body.lm-makeover .lm-otx .otx-hero-expansion{margin-top:22px;font-size:clamp(22px,2.3vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.2;color:var(--lm-ink)}
 body.lm-makeover .lm-otx .otx-hero .page-lead{max-width:560px;margin-top:22px}
-body.lm-makeover .lm-otx .otx-hero--picture{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:center;padding-block:76px 80px}
+body.lm-makeover .lm-otx .otx-hero--picture{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:center;padding-block:68px 40px}
 body.lm-makeover .lm-otx .otx-hero-picture{aspect-ratio:3/2;overflow:hidden;background:var(--lm-surface);border:1px solid var(--lm-steel);border-radius:12px;box-shadow:0 22px 44px -26px color-mix(in srgb,var(--lm-ink) 28%,transparent)}
 body.lm-makeover .lm-otx .otx-hero-picture img{width:100%;height:100%;object-fit:cover}
 
 /* Card rows: six in one row on desktop, three on tablets, two on phones. Never a sideways scroll. */
 body.lm-makeover .lm-otx .otx-row{padding-block:56px 64px}
+/* The first row follows the hero directly: no rule between them (the site puts one between sections) and little space. */
+body.lm-makeover #main.lm-otx>.otx-hero+.otx-row{border-top:0;padding-top:12px}
 body.lm-makeover .lm-otx .otx-row h2{margin-bottom:28px}
 body.lm-makeover .lm-otx .otx-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
 body.lm-makeover .lm-otx .otx-grid>li{display:flex;min-width:0}
@@ -68,8 +70,8 @@ body.lm-makeover .lm-otx .otx-hero--picture{gap:40px}
 @media(max-width:800px){
 body.lm-makeover .lm-otx .otx-view{padding-block:20px 28px}
 body.lm-makeover .lm-otx .otx-view-frame{height:max(560px,calc(100vh - 180px));border-radius:10px}
-body.lm-makeover .lm-otx .otx-hero{padding-block:48px 52px}
-body.lm-makeover .lm-otx .otx-hero--picture{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:44px 48px}
+body.lm-makeover .lm-otx .otx-hero{padding-block:44px 28px}
+body.lm-makeover .lm-otx .otx-hero--picture{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:44px 32px}
 body.lm-makeover .lm-otx .otx-row{padding-block:42px 48px}
 body.lm-makeover .lm-otx .otx-row h2{margin-bottom:22px}
 }
