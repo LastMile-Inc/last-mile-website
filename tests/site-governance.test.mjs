@@ -422,7 +422,7 @@ test("last mile otx: six industries and six makers, alphabetical, with no badge,
   }
   assert.deepEqual(
     Object.fromEntries(cards.filter((card) => card.link).map((card) => [card.name, Number(card.link.split("/").pop())])),
-    { Brewing: 34, KHS: 73, Krones: 83, Sidel: 93, SMI: 103 },
+    { Brewing: 34, "Alfa Laval": 118, GEA: 117, KHS: 73, Krones: 83, Sidel: 93, SMI: 103 },
   );
   assert.match(page, /\) : card\.link \? \(\s*<a className="otx-card otx-card--link" href=\{card\.link\} target="_blank" rel="noopener noreferrer">/);
   assert.match(page, /<div className="otx-card">\{content\}<\/div>/, "a card without a destination is a plain card");
