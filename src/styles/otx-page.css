@@ -1,0 +1,79 @@
+/* Last Mile OTX front door (/otx). Scoped to main.lm-otx; only the shared --lm-* tokens are used.
+   White panels and cards on the light canvas. Content is in src/app/content/otx.ts. */
+body.lm-makeover .lm-otx{background:var(--lm-canvas)}
+
+/* Hero: the title at the top of the site's type scale, with the Last Mile logo on a white panel beside it. */
+body.lm-makeover .lm-otx .otx-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:center;padding-block:76px 80px}
+body.lm-makeover .lm-otx .otx-hero h1{font-size:clamp(64px,6.6vw,100px);font-weight:700;letter-spacing:-.05em;line-height:.98;color:var(--lm-ink)}
+body.lm-makeover .lm-otx .otx-hero h1 span{color:var(--lm-blue-dark)}
+body.lm-makeover .lm-otx .otx-hero-expansion{margin-top:22px;font-size:clamp(22px,2.3vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.2;color:var(--lm-ink)}
+body.lm-makeover .lm-otx .otx-hero .page-lead{max-width:560px;margin-top:22px}
+body.lm-makeover .lm-otx .otx-hero-logo{display:flex;align-items:center;justify-content:center;padding:56px 40px;background:var(--lm-surface);border:1px solid var(--lm-steel);border-radius:12px;box-shadow:0 22px 44px -26px color-mix(in srgb,var(--lm-ink) 28%,transparent)}
+body.lm-makeover .lm-otx .otx-hero-logo img{width:min(100%,380px);height:auto}
+
+/* Card rows: six in one row on desktop, three on tablets, two on phones. Never a sideways scroll. */
+body.lm-makeover .lm-otx .otx-row{padding-block:56px 64px}
+body.lm-makeover .lm-otx .otx-row h2{margin-bottom:28px}
+body.lm-makeover .lm-otx .otx-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+body.lm-makeover .lm-otx .otx-grid>li{display:flex;min-width:0}
+/* A card with a destination and a card without one look the same; only the first is a link. */
+body.lm-makeover .lm-otx .otx-card{display:flex;flex:1;flex-direction:column;min-width:0;padding:18px 16px 20px;background:var(--lm-surface);border:1px solid var(--lm-steel);border-radius:10px;box-shadow:0 14px 30px -24px color-mix(in srgb,var(--lm-ink) 30%,transparent);color:var(--lm-ink);transition:border-color .2s,box-shadow .2s,transform .2s}
+body.lm-makeover .lm-otx .otx-card--link:hover{border-color:var(--lm-blue);box-shadow:0 20px 40px -22px color-mix(in srgb,var(--lm-blue-dark) 38%,transparent);transform:translateY(-3px)}
+body.lm-makeover .lm-otx .otx-card--link:hover .otx-card-name{color:var(--lm-blue-dark)}
+body.lm-makeover .lm-otx .otx-card-name{margin-bottom:14px;font-size:18px;font-weight:600;letter-spacing:-.4px;line-height:1.25;overflow-wrap:anywhere;transition:color .2s}
+/* The picture area keeps one shape, and sits at the foot of the card so a row stays level when a name takes two lines. */
+body.lm-makeover .lm-otx .otx-card-media{display:flex;align-items:center;justify-content:center;margin-top:auto;aspect-ratio:4/3;border-radius:6px;overflow:hidden}
+body.lm-makeover .lm-otx .otx-card-media picture{display:block;width:100%;height:100%}
+body.lm-makeover .lm-otx .otx-card-media--picture img{width:100%;height:100%;object-fit:cover}
+/* A maker's logo is shown whole, in its own colours, on white. */
+body.lm-makeover .lm-otx .otx-card-media--logo{padding:9%;background:var(--lm-surface);border:1px solid var(--lm-wash)}
+body.lm-makeover .lm-otx .otx-card-media--logo img{width:100%;height:100%;object-fit:contain}
+/* No picture or logo yet: a plain panel that carries the name alone. */
+body.lm-makeover .lm-otx .otx-card-media--name{padding:12px;border:1px solid var(--lm-wash);text-align:center}
+body.lm-makeover .lm-otx .otx-card-media--name span{text-wrap:balance;line-height:1.2}
+body.lm-makeover .lm-otx .otx-card-media--name-picture{background:linear-gradient(180deg,var(--lm-wash),var(--lm-canvas))}
+body.lm-makeover .lm-otx .otx-card-media--name-picture span{font-size:17px;font-weight:600;letter-spacing:-.3px;color:var(--lm-blue-dark)}
+body.lm-makeover .lm-otx .otx-card-media--name-logo{background:var(--lm-surface)}
+body.lm-makeover .lm-otx .otx-card-media--name-logo span{font-size:clamp(24px,2.2vw,32px);font-weight:700;letter-spacing:-.04em;color:var(--lm-ink)}
+
+/* Foot of the page: the optional narrative, then the small print. */
+body.lm-makeover .lm-otx .otx-notes{padding-block:26px 40px}
+body.lm-makeover .lm-otx .otx-narrative{max-width:740px;margin-bottom:18px;font-size:16px}
+body.lm-makeover .lm-otx .otx-small-print{font-size:12px;line-height:1.6;color:var(--lm-copy)}
+
+/* Six narrower cards between the tablet and full desktop widths: the names step down so the longest stays whole. */
+@media(min-width:1100px) and (max-width:1300px){
+body.lm-makeover .lm-otx .otx-grid{gap:16px}
+body.lm-makeover .lm-otx .otx-card{padding:16px 14px 18px}
+body.lm-makeover .lm-otx .otx-card-name{font-size:16px}
+body.lm-makeover .lm-otx .otx-card-media--name-picture span{font-size:15px}
+}
+@media(max-width:1099px){
+body.lm-makeover .lm-otx .otx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.lm-makeover .lm-otx .otx-hero{gap:40px}
+}
+@media(max-width:800px){
+body.lm-makeover .lm-otx .otx-hero{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:40px 48px}
+body.lm-makeover .lm-otx .otx-hero-logo{order:-1;justify-self:start;padding:22px 30px}
+body.lm-makeover .lm-otx .otx-hero-logo img{width:150px}
+body.lm-makeover .lm-otx .otx-row{padding-block:42px 48px}
+body.lm-makeover .lm-otx .otx-row h2{margin-bottom:22px}
+}
+@media(max-width:699px){
+body.lm-makeover .lm-otx .otx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body.lm-makeover .lm-otx .otx-card{padding:14px 12px 14px}
+body.lm-makeover .lm-otx .otx-card-name{margin-bottom:12px;font-size:16px}
+body.lm-makeover .lm-otx .otx-card-media--name{padding:4px}
+body.lm-makeover .lm-otx .otx-card-media--name-picture span{font-size:15px}
+}
+/* The narrowest phones: the longest name still fits on one line. */
+@media(max-width:380px){
+body.lm-makeover .lm-otx .otx-card-name{font-size:14px;letter-spacing:-.3px}
+body.lm-makeover .lm-otx .otx-card-media--name-picture span{font-size:13px}
+}
+/* On a phone the title is sized to stay on one line across the content column. */
+@media(max-width:580px){
+body.lm-makeover .lm-otx .otx-hero h1{font-size:min(77px,calc((100vw - 40px)/6.4))}
+body.lm-makeover .lm-otx .otx-hero-expansion{margin-top:16px;font-size:22px}
+body.lm-makeover .lm-otx .otx-hero-logo img{width:120px}
+}

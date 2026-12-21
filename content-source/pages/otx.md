@@ -1,0 +1,59 @@
+---
+content_id: PAGE-OTX-001
+status: in_review
+owner: Founder
+last_reviewed: 2026-12-21
+claim_maturity: [demonstrated]
+depends_on: [GOV-DOCTRINE-001, GOV-CLAIMS-001, CLAIMS-REGISTRY-001]
+used_by: [/otx]
+---
+
+# Last Mile OTX Page Contract and Copy
+
+Directed by the Founder on 2026-12-21. Under review on branch `otx-front-door`; not approved for merge or publication.
+
+## Job
+
+A front door for prospective customers and the field sales team: one bold page that leads to the industry and equipment-maker data pages. The public name is `Last Mile OTX` (Operating Technology Exchange).
+
+## Where the content lives
+
+Every word, card, picture and link is in `src/app/content/otx.ts`. `src/app/pages/OTXPage.tsx` and `src/styles/otx-page.css` hold the layout only. Image sources and licences are in `public/images/otx/SOURCES.md`.
+
+## Hero
+
+**H1:** Last Mile OTX
+
+**Line beneath:** Operating Technology Exchange
+
+**Introduction:** Machine data from the plant floor, in one standard model. Browse by industry or by equipment maker.
+
+**Image:** the Last Mile logo (`/last-mile-logo-hd.png`) on a white panel.
+
+## Industries
+
+Six cards in one row on desktop, in alphabetical order: Automotive, Brewing, Chemicals, Dairy, Pharmaceuticals, Water and Wastewater. Each card has the industry name at the top and a picture beneath it, and the whole card is one link to that industry's overview page.
+
+## OEMs
+
+Six cards in one row on desktop, in alphabetical order: Alfa Laval, GEA, KHS, Krones, Sidel, SMI. Each card has the maker's name at the top and its logo beneath it, and the whole card is one link to that maker's machine details page.
+
+## Rules
+
+- No badge or status label of any kind on a card.
+- A card with no destination yet looks the same as the others and is not a link. A card with no picture or logo yet shows a plain panel with the name.
+- Links to the data pages open in a new tab with `rel="noopener noreferrer"`.
+- The page is not in the main navigation, the footer, or the sitemap, and carries `noindex, nofollow`, until the Founder decides where it is linked from.
+- Small print at the foot of this page only: `All product names, logos and brands are the property of their respective owners.`
+- The page makes no statement about the data behind the linked pages. The `narrative` field in the content file is reserved for the Founder's own wording and shows nothing while it is empty. Nothing on the page may present that data as customer data or as measured on a named maker's machines.
+- Naming a maker, or showing its logo, states no partnership, certification, or validated integration (`GOV-CLAIMS-001`, integration claims).
+- A maker's logo is shown whole and in its own colours, and only where a file with a recorded source and licence exists. Logos are never drawn, traced, recoloured or imitated.
+- Pictures stay within the site palette. A third-party photograph whose own colours fall outside it is toned to the palette before use.
+
+## Open points for the Founder's review
+
+- The introduction sentence is new wording. It is not yet in the claims registry or the route-use manifest; whether to register it, and at what maturity, is open.
+- The Brewing picture is a public-domain photograph of a mineral-water bottle filling line, not of a brewery.
+- The Automotive picture was recorded as a superseded candidate in the image inventory before this page used it.
+- Rights to show the three makers' logos rest on their Wikimedia Commons records only. No maker has been asked.
+- Chemicals, Dairy, Pharmaceuticals, KHS, Sidel and SMI have no picture or logo yet.

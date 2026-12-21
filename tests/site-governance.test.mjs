@@ -5,6 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { productViews, productViewSets } from "../src/app/content/productViews.ts";
 import { incidentChapters, incidentViews, incidentWalkthroughPath } from "../src/app/content/transformerIncident.ts";
+import { otx } from "../src/app/content/otx.ts";
 import { coolingReference, operatingScenarioList, operatingScenarios } from "../src/app/pages/platformReferenceData.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -147,7 +148,8 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.match(infinitControl, /Completed work is one milestone\. Operating evidence determines\s+whether recovery is established or further response is needed\./);
   // The three use-case introduction photographs went with the standalone pages (2026-12-02).
   // Plus the Cooling Loop B recovery view on Home and the flat-map operations overview on Platform (2026-12-02).
-  assert.equal(inventory.activeAssets.length, 21);
+  // Plus the Last Mile OTX front door (2026-12-21): the Automotive and Brewing pictures and three makers' logos.
+  assert.equal(inventory.activeAssets.length, 26);
   assert.equal(inventory.reservedAssets.length, 6);
   assert.match(howItWorks, /accountable-operations-loop-v3\.png/);
   assert.match(howItWorks, /Keep evidence, decisions, coordinated work, and verification\s+connected throughout the response\./);
@@ -370,4 +372,77 @@ test("transformer incident: all seven captures appear in the walkthrough as crop
   assert.match(incidentContent, /18,400 customers served by feeders F1–F4/);
   assert.doesNotMatch(incidentContent.replace(/18,400 customers served by feeders F1–F4/g, ""), /18,400/);
   assert.match(howItWorks, /peaked\s+at 127\.7 °C\. The earlier projection if the fault continued was\s+128\.5 °C\./);
+});
+
+test("last mile otx: six industries and six makers, alphabetical, with no badge, no dead link, and every picture on file", () => {
+  const page = read("src/app/pages/OTXPage.tsx");
+  const routes = read("src/app/routes.ts");
+  const shell = read("src/app/components/makeover/SiteShell.tsx");
+  const sources = read("public/images/otx/SOURCES.md");
+  const inventory = JSON.parse(read("content-source/image-inventory.json"));
+
+  // The page is routed and lazy-loaded, sits outside the review chrome, and is not in the navigation or the sitemap.
+  assert.ok(routes.includes(`{ path: "otx", lazy: lazyPage(() => import("./pages/OTXPage"), "OTXPage") }`));
+  assert.ok(shell.includes(`"/otx",`), "the OTX page is shown without the design-review bar");
+  assert.doesNotMatch(shell, /href="\/otx"/, "the OTX page is not linked from the header or footer");
+  assert.doesNotMatch(read("public/sitemap.xml"), /lastmileinc\.ai\/otx/);
+  assert.match(page, /canonicalPath="\/otx" robots="noindex, nofollow"/);
+
+  assert.equal(otx.title, "Last Mile OTX");
+  assert.equal(otx.expansion, "Operating Technology Exchange");
+  assert.equal(otx.introduction, "Machine data from the plant floor, in one standard model. Browse by industry or by equipment maker.");
+  assert.equal(otx.trademarkNote, "All product names, logos and brands are the property of their respective owners.");
+  assert.equal(otx.industriesTitle, "Industries");
+  assert.equal(otx.oemsTitle, "OEMs");
+
+  assert.deepEqual(otx.industries.map((card) => card.name), ["Automotive", "Brewing", "Chemicals", "Dairy", "Pharmaceuticals", "Water and Wastewater"]);
+  assert.deepEqual(otx.oems.map((card) => card.name), ["Alfa Laval", "GEA", "KHS", "Krones", "Sidel", "SMI"]);
+  const cards = [...otx.industries, ...otx.oems];
+  for (const row of [otx.industries, otx.oems]) {
+    const names = row.map((card) => card.name);
+    assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })), "each row stays in alphabetical order");
+  }
+
+  // A card is a link only when it has a real destination. Nothing points at "#".
+  for (const card of cards) {
+    if (card.link) assert.match(card.link, /^https:\/\/metabase\.lastmileinc\.ai\/dashboard\/\d+$/, `${card.name} opens a data page`);
+    else assert.equal(card.link, "", `${card.name} has no destination and is not a link`);
+  }
+  assert.deepEqual(
+    Object.fromEntries(cards.filter((card) => card.link).map((card) => [card.name, Number(card.link.split("/").pop())])),
+    { Brewing: 34, KHS: 73, Krones: 83, Sidel: 93, SMI: 103 },
+  );
+  assert.match(page, /card\.link \? \(\s*<a className="otx-card otx-card--link" href=\{card\.link\} target="_blank" rel="noopener noreferrer">/);
+  assert.match(page, /<div className="otx-card">\{content\}<\/div>/, "a card without a destination is a plain card");
+  assert.doesNotMatch(page, /href="#"|href=\{?["']#/);
+
+  // No badge or status label, and no internal working name, anywhere in the page, its content, or its styles.
+  const published = [page, read("src/app/content/otx.ts"), read("src/styles/otx-page.css"), sources].join("\n");
+  assert.doesNotMatch(published, /\b(?:live|planned|coming soon|beta|badge|status)\b/i);
+  assert.doesNotMatch(published, /singularity/i);
+
+  // The narrative slot is empty and renders nothing until it is filled.
+  assert.equal(otx.narrative, "");
+  assert.match(page, /const narrative = otx\.narrative\.split\(.*\.filter\(Boolean\);/, "empty paragraphs are dropped, so an empty slot renders nothing");
+
+  // Every picture named by a card exists in every delivered size, has alt text, and is recorded with its source.
+  const delivered = new Set(inventory.activeAssets.flatMap((asset) => asset.deliveryFiles));
+  for (const card of cards.filter((item) => item.image)) {
+    assert.match(card.image, /^\/images\/otx\/(?:industry|oem)-[a-z-]+\.(?:jpg|png)$/);
+    assert.ok(card.alt.length > 5, `${card.name} picture needs alt text`);
+    const base = card.image.replace(/\.[a-z]+$/, "");
+    const files = [card.image, ...card.imageWidths.flatMap((width) => [`${base}-${width}.avif`, `${base}-${width}.webp`])];
+    for (const file of files) {
+      assert.ok(fs.existsSync(path.join(root, "public", file)), `${file} is missing`);
+      assert.ok(delivered.has(`public${file}`), `${file} is not in the image inventory`);
+    }
+    assert.ok(sources.includes(`\`${path.basename(card.image)}\``), `${card.image} has no entry in SOURCES.md`);
+  }
+  for (const card of cards.filter((item) => !item.image)) assert.equal(card.alt, "", `${card.name} has no picture, so no alt text`);
+
+  // Makers with a logo on file; the others show their name in the site's type.
+  assert.deepEqual(otx.oems.filter((card) => card.image).map((card) => card.name), ["Alfa Laval", "GEA", "Krones"]);
+
+  // Approved tokens only: no hard-coded colour in the page styles.
+  assert.doesNotMatch(read("src/styles/otx-page.css"), /#[0-9a-f]{3,8}\b|rgba?\(/i);
 });

@@ -28,6 +28,7 @@ const routesWithoutReviewChrome = new Set([
   "/signal-to-action",
   "/company/newsroom",
   "/contact",
+  "/otx",
 ]);
 
 function useShowReviewChrome() {

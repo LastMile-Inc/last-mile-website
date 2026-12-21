@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-02",
-  "scope": "Home (/), How it works (/how-it-works), Platform (/platform), Infinit-Signal (/infinit-signal), Singularity (/singularity), Infinit-Flow (/infinit-flow), Infinit-Control (/infinit-control), Our Service (/our-service), and Use Cases (/use-cases/*) approved imagery and reserved supporting-page assets",
+  "lastUpdated": "2026-12-21",
+  "scope": "Home (/), How it works (/how-it-works), Platform (/platform), Infinit-Signal (/infinit-signal), Singularity (/singularity), Infinit-Flow (/infinit-flow), Infinit-Control (/infinit-control), Our Service (/our-service), and Use Cases (/use-cases/*) approved imagery and reserved supporting-page assets; and the pictures and makers' logos on the Last Mile OTX front door (/otx)",
   "activeAssets": [
     {
       "status": "active",
@@ -143,11 +143,12 @@
       },
       "originalBytes": 2632219,
       "originalSha256": "ee3608717f3c001a",
-      "route": "/platform",
+      "route": "/platform, /otx",
       "routes": [
-        "/platform"
+        "/platform",
+        "/otx"
       ],
-      "placement": "Platform Singularity section",
+      "placement": "Platform Singularity section; Last Mile OTX, Industries row, Water and Wastewater card",
       "alt": "Concept illustration of water facility engineers reviewing how equipment, systems, and readings relate",
       "caption": "Concept illustration",
       "deliveryFiles": [
@@ -159,9 +160,16 @@
         "public/images/platform/platform-singularity-1280.webp",
         "public/images/platform/platform-singularity-1448.avif",
         "public/images/platform/platform-singularity-1448.webp",
-        "public/images/platform/platform-singularity.png"
+        "public/images/platform/platform-singularity.png",
+        "public/images/otx/industry-water-and-wastewater-320.avif",
+        "public/images/otx/industry-water-and-wastewater-320.webp",
+        "public/images/otx/industry-water-and-wastewater-480.avif",
+        "public/images/otx/industry-water-and-wastewater-480.webp",
+        "public/images/otx/industry-water-and-wastewater-640.avif",
+        "public/images/otx/industry-water-and-wastewater-640.webp",
+        "public/images/otx/industry-water-and-wastewater.jpg"
       ],
-      "notes": "4:3 aspect ratio (1448x1086 native). Shown in the Platform Singularity section. It was also the /singularity hero until 2026-12-02, when the trend-chart product view replaced it there."
+      "notes": "4:3 aspect ratio (1448x1086 native). Shown in the Platform Singularity section. It was also the /singularity hero until 2026-12-02, when the trend-chart product view replaced it there. From 2026-12-21 the OTX review branch also shows it, resized only, on the Water and Wastewater card (industry-water-and-wastewater files, written by scripts/prepare-otx-images.py)."
     },
     {
       "status": "active",
@@ -1164,6 +1172,138 @@
         "public/images/product-views/transformer-validation-checks.jpg"
       ],
       "notes": "Transformer T2 incident capture with example operating data. 127.7 °C is the observed hot-spot peak; 128.5 °C is the projection if the fault had continued. The ticket closed at 5:09 PM and the capture was taken at 5:16 PM. The crops exclude the header and the activity list, which name a third-party ticket system. The amber Compromised strip in the capture is not published; the remaining T2 status is stated in HTML as Amber."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "industry-automotive",
+      "sourceFilename": "Connected Automotive Assembly Line.png",
+      "canonicalSpecName": "Connected Automotive Assembly Line.png",
+      "preservedOriginalPath": "assets/originals/2026-10-approved/Connected Automotive Assembly Line.png",
+      "originalDimensions": {
+        "width": 1448,
+        "height": 1086
+      },
+      "originalBytes": 2400714,
+      "originalSha256": "9dc10b19729a6446",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Industries row, Automotive card",
+      "alt": "Concept illustration of car bodies on a robotic assembly line with a plant worker in the foreground.",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/industry-automotive-320.avif",
+        "public/images/otx/industry-automotive-320.webp",
+        "public/images/otx/industry-automotive-480.avif",
+        "public/images/otx/industry-automotive-480.webp",
+        "public/images/otx/industry-automotive-640.avif",
+        "public/images/otx/industry-automotive-640.webp",
+        "public/images/otx/industry-automotive.jpg"
+      ],
+      "notes": "Last Mile concept illustration, 4:3 (1448x1086 native), resized only. Recorded as a superseded candidate, not displayed on any route, until 2026-12-21, when the OTX review branch used it for the Automotive card. Confirm before public release."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "industry-brewing",
+      "sourceFilename": "bottle-filling-line-gerolstein.jpg",
+      "canonicalSpecName": "2010.07.21.154023 Abfüllanlage Gerolstein.jpg (Wikimedia Commons)",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/bottle-filling-line-gerolstein.jpg",
+      "originalDimensions": {
+        "width": 1920,
+        "height": 1280
+      },
+      "originalBytes": 855984,
+      "originalSha256": "fce2d77a5882165f",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Industries row, Brewing card",
+      "alt": "Glass bottles moving along the conveyors of a filling line, seen from above.",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/industry-brewing-320.avif",
+        "public/images/otx/industry-brewing-320.webp",
+        "public/images/otx/industry-brewing-480.avif",
+        "public/images/otx/industry-brewing-480.webp",
+        "public/images/otx/industry-brewing-640.avif",
+        "public/images/otx/industry-brewing-640.webp",
+        "public/images/otx/industry-brewing.jpg"
+      ],
+      "notes": "Third-party photograph, public domain as marked on Wikimedia Commons; source and licence are in public/images/otx/SOURCES.md. Cropped from 3:2 to 4:3 and toned to the site palette by scripts/prepare-otx-images.py, because its own colours (green glass, yellow floor) are outside the palette. It shows a mineral-water bottle filling line, not a brewery. Confirm before public release."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "oem-alfa-laval",
+      "sourceFilename": "alfa-laval-logo-960.png",
+      "canonicalSpecName": "AlfaLaval-Logo.svg (Wikimedia Commons, 960-pixel PNG rendering)",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/alfa-laval-logo-960.png",
+      "originalDimensions": {
+        "width": 960,
+        "height": 291
+      },
+      "originalBytes": 23567,
+      "originalSha256": "1d9ffb9aba165396",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, OEMs row, Alfa Laval card",
+      "alt": "Alfa Laval logo",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/oem-alfa-laval.png"
+      ],
+      "notes": "Alfa Laval's logo is its trade mark. The Wikimedia Commons file is marked public domain for copyright purposes and carries a Trademarked notice; source and licence box are in public/images/otx/SOURCES.md. Resized only: never recoloured, cropped or redrawn. The maker has not been asked. Confirm before public release."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "oem-gea",
+      "sourceFilename": "gea-logo-2022-960.png",
+      "canonicalSpecName": "GEA Logo 2022.svg (Wikimedia Commons, 960-pixel PNG rendering)",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/gea-logo-2022-960.png",
+      "originalDimensions": {
+        "width": 960,
+        "height": 292
+      },
+      "originalBytes": 6449,
+      "originalSha256": "5e2543329fd18953",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, OEMs row, GEA card",
+      "alt": "GEA logo",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/oem-gea.png"
+      ],
+      "notes": "GEA's logo is its trade mark. The Wikimedia Commons file is marked public domain for copyright purposes and carries a Trademarked notice; source and licence box are in public/images/otx/SOURCES.md. Resized only: never recoloured, cropped or redrawn. The maker has not been asked. Confirm before public release."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "oem-krones",
+      "sourceFilename": "krones-logo-960.png",
+      "canonicalSpecName": "Krones Logo.svg (Wikimedia Commons, 960-pixel PNG rendering)",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/krones-logo-960.png",
+      "originalDimensions": {
+        "width": 960,
+        "height": 325
+      },
+      "originalBytes": 25309,
+      "originalSha256": "767d0394fa583354",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, OEMs row, Krones card",
+      "alt": "Krones logo",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/oem-krones.png"
+      ],
+      "notes": "Krones's logo is its trade mark. The Wikimedia Commons file is marked public domain for copyright purposes and carries a Trademarked notice; source and licence box are in public/images/otx/SOURCES.md. Resized only: never recoloured, cropped or redrawn. The maker has not been asked. Confirm before public release."
     }
   ],
   "reservedAssets": [
@@ -1257,19 +1397,6 @@
       },
       "originalBytes": 62822,
       "originalSha256": "10107aa47d58871e",
-      "displayedOn": [],
-      "notes": "Superseded candidate asset; preserved in originals only and not displayed on any route."
-    },
-    {
-      "status": "superseded_not_displayed",
-      "sourceFilename": "Connected Automotive Assembly Line.png",
-      "preservedOriginalPath": "assets/originals/2026-10-approved/Connected Automotive Assembly Line.png",
-      "originalDimensions": {
-        "width": 1448,
-        "height": 1086
-      },
-      "originalBytes": 2400714,
-      "originalSha256": "9dc10b19729a6446",
       "displayedOn": [],
       "notes": "Superseded candidate asset; preserved in originals only and not displayed on any route."
     },
