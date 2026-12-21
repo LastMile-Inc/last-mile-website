@@ -26,7 +26,7 @@ Each logo is its maker's trade mark. On Wikimedia Commons each file is marked pu
 
 ## Hero picture
 
-Not chosen yet; the slot is empty and the hero shows the title block alone. When it is chosen, save it as `hero.svg` (3:2, drawn at 1200 x 800), set `heroImage` to `/images/otx/hero.svg` and `heroImageAlt` to one sentence describing it in `src/app/content/otx.ts`, and record its source and licence here.
+None yet; the slot is empty and the hero shows the title block alone. To add one, save it here (for example as `hero.svg`; 3:2, 1200 x 800), set `heroImage` to its path (`/images/otx/hero.svg`) and `heroImageAlt` to one sentence describing it in `src/app/content/otx.ts`, and record its source and licence here.
 
 ## Cards without a picture or logo
 
