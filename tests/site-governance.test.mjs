@@ -148,8 +148,8 @@ test("homepage, platform, and infinit-signal use approved imagery and inventory 
   assert.match(infinitControl, /Completed work is one milestone\. Operating evidence determines\s+whether recovery is established or further response is needed\./);
   // The three use-case introduction photographs went with the standalone pages (2026-12-02).
   // Plus the Cooling Loop B recovery view on Home and the flat-map operations overview on Platform (2026-12-02).
-  // Plus the Last Mile OTX front door (2026-12-21): the Automotive and Brewing pictures and three makers' logos.
-  assert.equal(inventory.activeAssets.length, 26);
+  // Plus the Last Mile OTX front door (2026-12-21): six industry pictures and three makers' logos.
+  assert.equal(inventory.activeAssets.length, 30);
   assert.equal(inventory.reservedAssets.length, 6);
   assert.match(howItWorks, /accountable-operations-loop-v3\.png/);
   assert.match(howItWorks, /Keep evidence, decisions, coordinated work, and verification\s+connected throughout the response\./);

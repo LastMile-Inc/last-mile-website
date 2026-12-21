@@ -61,13 +61,13 @@ Directed 2026-12-21, so that a visitor is not dropped from the website into a di
 - The page makes no statement about the data behind the linked pages. The `narrative` field in the content file is reserved for the Founder's own wording and shows nothing while it is empty. Nothing on the page may present that data as customer data or as measured on a named maker's machines.
 - Naming a maker, or showing its logo, states no partnership, certification, or validated integration (`GOV-CLAIMS-001`, integration claims).
 - A maker's logo is shown whole and in its own colours, and only where a file with a recorded source and licence exists. Logos are never drawn, traced, recoloured or imitated.
-- Pictures stay within the site palette. A third-party photograph whose own colours fall outside it is toned to the palette before use.
+- The six industry cards carry full-colour pictures supplied by the Founder (directed 2026-12-21, an explicit exception to the site palette rule for these pictures). None shows the site's hard-hat worker character. Each picture's source and licence is recorded in `public/images/otx/SOURCES.md`.
 
 ## Open points for the Founder's review
 
 - The introduction sentence is new wording. It is not yet in the claims registry or the route-use manifest; whether to register it, and at what maturity, is open.
-- The Brewing picture is a public-domain photograph of a mineral-water bottle filling line, not of a brewery.
-- The Automotive picture was recorded as a superseded candidate in the image inventory before this page used it.
+- The Founder confirmed on 2026-12-21 that Last Mile holds the rights to the six industry pictures; where each came from and its licence are not yet written into `public/images/otx/SOURCES.md`.
+- Four of the six industry pictures (Brewing, Chemicals, Pharmaceuticals, Water and Wastewater) were supplied narrower than 640 pixels.
 - Rights to show the three makers' logos rest on their Wikimedia Commons records only. No maker has been asked.
-- Chemicals, Dairy, Pharmaceuticals, KHS, Sidel and SMI have no picture or logo yet.
+- KHS, Sidel and SMI have no logo yet.
 - The hero has no picture; the Founder will supply his own later.

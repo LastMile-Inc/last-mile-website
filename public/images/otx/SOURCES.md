@@ -6,13 +6,18 @@ Add a row here whenever a file is added to this folder.
 
 ## Industry pictures
 
-| Files | Card | Source | Licence | Credit line | Changes made |
-| --- | --- | --- | --- | --- | --- |
-| `industry-automotive.jpg`, `industry-automotive-320/480/640.avif`, `.webp` | Automotive | Last Mile's own concept illustration. Original: `assets/originals/2026-10-approved/Connected Automotive Assembly Line.png` | Last Mile property | None needed | Resized only |
-| `industry-brewing.jpg`, `industry-brewing-320/480/640.avif`, `.webp` | Brewing | Wikimedia Commons, `2010.07.21.154023 Abfüllanlage Gerolstein.jpg`. File page: https://commons.wikimedia.org/wiki/File:2010.07.21.154023_Abf%C3%BCllanlage_Gerolstein.jpg Direct address: https://upload.wikimedia.org/wikipedia/commons/2/2b/2010.07.21.154023_Abf%C3%BCllanlage_Gerolstein.jpg Retrieved 2026-12-21. Original kept as `assets/originals/2026-12-otx/bottle-filling-line-gerolstein.jpg` | Public domain, as marked on the Commons file page. No credit is required | Not required. Photographer as named on Commons: Hermann Luyken | Cropped from 3:2 to 4:3 and toned to the site's blue palette (the photograph's own colours are green glass on a yellow floor). Camera data removed. Nothing redrawn |
-| `industry-water-and-wastewater.jpg`, `industry-water-and-wastewater-320/480/640.avif`, `.webp` | Water and Wastewater | Last Mile's own concept illustration, also shown on `/platform`. Original: `assets/originals/2026-10-approved/Smart Water Treatment Plant Monitoring.png` | Last Mile property | None needed | Resized only |
+All six are full-colour pictures supplied by the Founder on 2026-12-21, who confirmed the same day that Last Mile holds the rights to use them. Each is centre-cropped to 4:3 and resized; nothing is recoloured or redrawn. The originals are kept, as supplied, in `assets/originals/2026-12-otx/`.
 
-The Commons description of the bottling photograph is: "Bottle filling plant of mineral water vendor Gerolsteiner Brunnen GmbH in Gerolstein, Germany". It shows glass bottles on a filling line. It is not a photograph of a brewery.
+| Files | Card | Original as supplied | Source and licence | Credit line |
+| --- | --- | --- | --- | --- |
+| `industry-automotive.jpg`, `industry-automotive-320/480/640.avif`, `.webp` | Automotive | `automotive-robot-line.webp`, 740 x 493 | To be recorded | To be recorded |
+| `industry-brewing.jpg` | Brewing | `brewing-brewhouse-vessels.png`, 620 x 413 | To be recorded | To be recorded |
+| `industry-chemicals.jpg` | Chemicals | `chemicals-plant-at-dusk.png`, 350 x 233 | To be recorded | To be recorded |
+| `industry-dairy.jpg`, `industry-dairy-320/480/640.avif`, `.webp` | Dairy | `dairy-cow-and-calf.webp`, 1800 x 1200 | To be recorded | To be recorded |
+| `industry-pharmaceuticals.jpg` | Pharmaceuticals | `pharmaceuticals-molecules.png`, 580 x 325 | To be recorded | To be recorded |
+| `industry-water-and-wastewater.jpg` | Water and Wastewater | `water-treatment-basins.png`, 678 x 452 | To be recorded | To be recorded |
+
+Where each picture came from, and the licence Last Mile holds for it, are still to be written into this table in place of "To be recorded". Four of the originals are narrower than 640 pixels (Brewing, Chemicals, Pharmaceuticals, Water and Wastewater) and are delivered once at their own width; originals at least 1,280 pixels wide would look sharper on phones.
 
 ## Makers' logos
 
@@ -28,17 +33,14 @@ Each logo is its maker's trade mark. On Wikimedia Commons each file is marked pu
 
 None yet; the slot is empty and the hero shows the title block alone. To add one, save it here (for example as `hero.svg`; 3:2, 1200 x 800), set `heroImage` to its path (`/images/otx/hero.svg`) and `heroImageAlt` to one sentence describing it in `src/app/content/otx.ts`, and record its source and licence here.
 
-## Cards without a picture or logo
+## Cards without a logo
 
-These cards show a plain panel with the name. To give one a picture, save the file here under the name below, put its path in the card's `image` field in `src/app/content/otx.ts`, and add its row above.
+These cards show a plain panel with the maker's name. To give one a logo, save the file here under the name below, put its path in the card's `image` field in `src/app/content/otx.ts`, and add its row above.
 
 | Card | File name to use |
 | --- | --- |
-| Chemicals | `industry-chemicals.jpg` |
-| Dairy | `industry-dairy.jpg` |
-| Pharmaceuticals | `industry-pharmaceuticals.jpg` |
 | KHS | `oem-khs.png` |
 | Sidel | `oem-sidel.png` |
 | SMI | `oem-smi.png` |
 
-An industry picture should be 4:3 and at least 640 pixels wide. A logo should be a PNG with a transparent background, supplied or approved by its owner.
+A logo should be a PNG with a transparent background, supplied or approved by its owner. An industry picture should be 4:3 and at least 1,280 pixels wide.

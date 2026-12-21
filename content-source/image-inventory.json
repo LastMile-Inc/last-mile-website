@@ -143,12 +143,11 @@
       },
       "originalBytes": 2632219,
       "originalSha256": "ee3608717f3c001a",
-      "route": "/platform, /otx",
+      "route": "/platform",
       "routes": [
-        "/platform",
-        "/otx"
+        "/platform"
       ],
-      "placement": "Platform Singularity section; Last Mile OTX, Industries row, Water and Wastewater card",
+      "placement": "Platform Singularity section",
       "alt": "Concept illustration of water facility engineers reviewing how equipment, systems, and readings relate",
       "caption": "Concept illustration",
       "deliveryFiles": [
@@ -160,16 +159,9 @@
         "public/images/platform/platform-singularity-1280.webp",
         "public/images/platform/platform-singularity-1448.avif",
         "public/images/platform/platform-singularity-1448.webp",
-        "public/images/platform/platform-singularity.png",
-        "public/images/otx/industry-water-and-wastewater-320.avif",
-        "public/images/otx/industry-water-and-wastewater-320.webp",
-        "public/images/otx/industry-water-and-wastewater-480.avif",
-        "public/images/otx/industry-water-and-wastewater-480.webp",
-        "public/images/otx/industry-water-and-wastewater-640.avif",
-        "public/images/otx/industry-water-and-wastewater-640.webp",
-        "public/images/otx/industry-water-and-wastewater.jpg"
+        "public/images/platform/platform-singularity.png"
       ],
-      "notes": "4:3 aspect ratio (1448x1086 native). Shown in the Platform Singularity section. It was also the /singularity hero until 2026-12-02, when the trend-chart product view replaced it there. From 2026-12-21 the OTX review branch also shows it, resized only, on the Water and Wastewater card (industry-water-and-wastewater files, written by scripts/prepare-otx-images.py)."
+      "notes": "4:3 aspect ratio (1448x1086 native). Shown in the Platform Singularity section. It was also the /singularity hero until 2026-12-02, when the trend-chart product view replaced it there."
     },
     {
       "status": "active",
@@ -1176,21 +1168,21 @@
     {
       "status": "active",
       "deliveryBasename": "industry-automotive",
-      "sourceFilename": "Connected Automotive Assembly Line.png",
-      "canonicalSpecName": "Connected Automotive Assembly Line.png",
-      "preservedOriginalPath": "assets/originals/2026-10-approved/Connected Automotive Assembly Line.png",
+      "sourceFilename": "automotive-robot-line.webp",
+      "canonicalSpecName": "automotive-robot-line.webp",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/automotive-robot-line.webp",
       "originalDimensions": {
-        "width": 1448,
-        "height": 1086
+        "width": 740,
+        "height": 493
       },
-      "originalBytes": 2400714,
-      "originalSha256": "9dc10b19729a6446",
+      "originalBytes": 161360,
+      "originalSha256": "89d473e3769a0172",
       "route": "/otx",
       "routes": [
         "/otx"
       ],
       "placement": "Last Mile OTX, Industries row, Automotive card",
-      "alt": "Concept illustration of car bodies on a robotic assembly line with a plant worker in the foreground.",
+      "alt": "Car bodies moving down an assembly line between rows of red welding robots, seen from above.",
       "caption": null,
       "deliveryFiles": [
         "public/images/otx/industry-automotive-320.avif",
@@ -1201,37 +1193,133 @@
         "public/images/otx/industry-automotive-640.webp",
         "public/images/otx/industry-automotive.jpg"
       ],
-      "notes": "Last Mile concept illustration, 4:3 (1448x1086 native), resized only. Recorded as a superseded candidate, not displayed on any route, until 2026-12-21, when the OTX review branch used it for the Automotive card. Confirm before public release."
+      "notes": "Full-colour picture supplied by the Founder on 2026-12-21 for the Automotive card. Centre-cropped to 4:3 and resized only. The Founder confirmed on 2026-12-21 that Last Mile holds the rights to use it; where it came from and its licence are still to be written into public/images/otx/SOURCES.md."
     },
     {
       "status": "active",
       "deliveryBasename": "industry-brewing",
-      "sourceFilename": "bottle-filling-line-gerolstein.jpg",
-      "canonicalSpecName": "2010.07.21.154023 Abfüllanlage Gerolstein.jpg (Wikimedia Commons)",
-      "preservedOriginalPath": "assets/originals/2026-12-otx/bottle-filling-line-gerolstein.jpg",
+      "sourceFilename": "brewing-brewhouse-vessels.png",
+      "canonicalSpecName": "brewing-brewhouse-vessels.png",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/brewing-brewhouse-vessels.png",
       "originalDimensions": {
-        "width": 1920,
-        "height": 1280
+        "width": 620,
+        "height": 413
       },
-      "originalBytes": 855984,
-      "originalSha256": "fce2d77a5882165f",
+      "originalBytes": 488397,
+      "originalSha256": "47d0de2e51b6cfd7",
       "route": "/otx",
       "routes": [
         "/otx"
       ],
       "placement": "Last Mile OTX, Industries row, Brewing card",
-      "alt": "Glass bottles moving along the conveyors of a filling line, seen from above.",
+      "alt": "Polished stainless steel brewing vessels in a brewhouse with a brick wall behind them.",
       "caption": null,
       "deliveryFiles": [
-        "public/images/otx/industry-brewing-320.avif",
-        "public/images/otx/industry-brewing-320.webp",
-        "public/images/otx/industry-brewing-480.avif",
-        "public/images/otx/industry-brewing-480.webp",
-        "public/images/otx/industry-brewing-640.avif",
-        "public/images/otx/industry-brewing-640.webp",
         "public/images/otx/industry-brewing.jpg"
       ],
-      "notes": "Third-party photograph, public domain as marked on Wikimedia Commons; source and licence are in public/images/otx/SOURCES.md. Cropped from 3:2 to 4:3 and toned to the site palette by scripts/prepare-otx-images.py, because its own colours (green glass, yellow floor) are outside the palette. It shows a mineral-water bottle filling line, not a brewery. Confirm before public release."
+      "notes": "Full-colour picture supplied by the Founder on 2026-12-21 for the Brewing card. Centre-cropped to 4:3 and resized only. The original is narrower than 640 pixels, so it is delivered once at its own width; a larger original would look sharper on phones. The Founder confirmed on 2026-12-21 that Last Mile holds the rights to use it; where it came from and its licence are still to be written into public/images/otx/SOURCES.md."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "industry-chemicals",
+      "sourceFilename": "chemicals-plant-at-dusk.png",
+      "canonicalSpecName": "chemicals-plant-at-dusk.png",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/chemicals-plant-at-dusk.png",
+      "originalDimensions": {
+        "width": 350,
+        "height": 233
+      },
+      "originalBytes": 138539,
+      "originalSha256": "dbc0eba7d35b11f7",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Industries row, Chemicals card",
+      "alt": "An industrial plant with tall silos and lit process towers beside the water at dusk.",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/industry-chemicals.jpg"
+      ],
+      "notes": "Full-colour picture supplied by the Founder on 2026-12-21 for the Chemicals card. Centre-cropped to 4:3 and resized only. The original is narrower than 640 pixels, so it is delivered once at its own width; a larger original would look sharper on phones. The Founder confirmed on 2026-12-21 that Last Mile holds the rights to use it; where it came from and its licence are still to be written into public/images/otx/SOURCES.md."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "industry-dairy",
+      "sourceFilename": "dairy-cow-and-calf.webp",
+      "canonicalSpecName": "dairy-cow-and-calf.webp",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/dairy-cow-and-calf.webp",
+      "originalDimensions": {
+        "width": 1800,
+        "height": 1200
+      },
+      "originalBytes": 432858,
+      "originalSha256": "7a22f19a74b993fd",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Industries row, Dairy card",
+      "alt": "A brown and white dairy cow nuzzling her calf in a green pasture under a blue sky.",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/industry-dairy-320.avif",
+        "public/images/otx/industry-dairy-320.webp",
+        "public/images/otx/industry-dairy-480.avif",
+        "public/images/otx/industry-dairy-480.webp",
+        "public/images/otx/industry-dairy-640.avif",
+        "public/images/otx/industry-dairy-640.webp",
+        "public/images/otx/industry-dairy.jpg"
+      ],
+      "notes": "Full-colour picture supplied by the Founder on 2026-12-21 for the Dairy card. Centre-cropped to 4:3 and resized only. The Founder confirmed on 2026-12-21 that Last Mile holds the rights to use it; where it came from and its licence are still to be written into public/images/otx/SOURCES.md."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "industry-pharmaceuticals",
+      "sourceFilename": "pharmaceuticals-molecules.png",
+      "canonicalSpecName": "pharmaceuticals-molecules.png",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/pharmaceuticals-molecules.png",
+      "originalDimensions": {
+        "width": 580,
+        "height": 325
+      },
+      "originalBytes": 309531,
+      "originalSha256": "37307f5f13a354bd",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Industries row, Pharmaceuticals card",
+      "alt": "Illustration of molecular models in glass and gold against a soft blue background.",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/industry-pharmaceuticals.jpg"
+      ],
+      "notes": "Full-colour picture supplied by the Founder on 2026-12-21 for the Pharmaceuticals card. Centre-cropped to 4:3 and resized only. The original is narrower than 640 pixels, so it is delivered once at its own width; a larger original would look sharper on phones. The Founder confirmed on 2026-12-21 that Last Mile holds the rights to use it; where it came from and its licence are still to be written into public/images/otx/SOURCES.md."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "industry-water-and-wastewater",
+      "sourceFilename": "water-treatment-basins.png",
+      "canonicalSpecName": "water-treatment-basins.png",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/water-treatment-basins.png",
+      "originalDimensions": {
+        "width": 678,
+        "height": 452
+      },
+      "originalBytes": 470966,
+      "originalSha256": "029c1d12d11e72c1",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Industries row, Water and Wastewater card",
+      "alt": "Treatment basins and a blue steel walkway at a water treatment works, with tanks on the horizon.",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/industry-water-and-wastewater.jpg"
+      ],
+      "notes": "Full-colour picture supplied by the Founder on 2026-12-21 for the Water and Wastewater card. Centre-cropped to 4:3 and resized only. The original is narrower than 640 pixels, so it is delivered once at its own width; a larger original would look sharper on phones. The Founder confirmed on 2026-12-21 that Last Mile holds the rights to use it; where it came from and its licence are still to be written into public/images/otx/SOURCES.md."
     },
     {
       "status": "active",
@@ -1397,6 +1485,19 @@
       },
       "originalBytes": 62822,
       "originalSha256": "10107aa47d58871e",
+      "displayedOn": [],
+      "notes": "Superseded candidate asset; preserved in originals only and not displayed on any route."
+    },
+    {
+      "status": "superseded_not_displayed",
+      "sourceFilename": "Connected Automotive Assembly Line.png",
+      "preservedOriginalPath": "assets/originals/2026-10-approved/Connected Automotive Assembly Line.png",
+      "originalDimensions": {
+        "width": 1448,
+        "height": 1086
+      },
+      "originalBytes": 2400714,
+      "originalSha256": "9dc10b19729a6446",
       "displayedOn": [],
       "notes": "Superseded candidate asset; preserved in originals only and not displayed on any route."
     },
