@@ -45,6 +45,10 @@ export const router = createBrowserRouter([
       { path: "ssom", loader: redirectTo("/singularity") },
       { path: "infinit-flow", lazy: lazyPage(() => import("./pages/InfinitFlowPage"), "InfinitFlowPage") },
       { path: "infinit-control", lazy: lazyPage(() => import("./pages/InfinitControlPage"), "InfinitControlPage") },
+      // Last Mile OTX front door. It is not in the navigation; its content is in content/otx.ts.
+      { path: "otx", lazy: lazyPage(() => import("./pages/OTXPage"), "OTXPage") },
+      // One industry or maker page shown inside the site in a frame (a card with a public link in content/otx.ts).
+      { path: "otx/:viewSlug", lazy: lazyPage(() => import("./pages/OTXViewPage"), "OTXViewPage") },
     ],
   },
 

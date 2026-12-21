@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-02",
-  "scope": "Home (/), How it works (/how-it-works), Platform (/platform), Infinit-Signal (/infinit-signal), Singularity (/singularity), Infinit-Flow (/infinit-flow), Infinit-Control (/infinit-control), Our Service (/our-service), and Use Cases (/use-cases/*) approved imagery and reserved supporting-page assets",
+  "lastUpdated": "2026-12-21",
+  "scope": "Home (/), How it works (/how-it-works), Platform (/platform), Infinit-Signal (/infinit-signal), Singularity (/singularity), Infinit-Flow (/infinit-flow), Infinit-Control (/infinit-control), Our Service (/our-service), and Use Cases (/use-cases/*) approved imagery and reserved supporting-page assets; and the pictures and makers' logos on the Last Mile OTX front door (/otx)",
   "activeAssets": [
     {
       "status": "active",
@@ -1164,6 +1164,258 @@
         "public/images/product-views/transformer-validation-checks.jpg"
       ],
       "notes": "Transformer T2 incident capture with example operating data. 127.7 °C is the observed hot-spot peak; 128.5 °C is the projection if the fault had continued. The ticket closed at 5:09 PM and the capture was taken at 5:16 PM. The crops exclude the header and the activity list, which name a third-party ticket system. The amber Compromised strip in the capture is not published; the remaining T2 status is stated in HTML as Amber."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "industry-automotive",
+      "sourceFilename": "automotive-robot-line.webp",
+      "canonicalSpecName": "automotive-robot-line.webp",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/automotive-robot-line.webp",
+      "originalDimensions": {
+        "width": 740,
+        "height": 493
+      },
+      "originalBytes": 161360,
+      "originalSha256": "89d473e3769a0172",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Industries row, Automotive card",
+      "alt": "Car bodies moving down an assembly line between rows of red welding robots, seen from above.",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/industry-automotive-320.avif",
+        "public/images/otx/industry-automotive-320.webp",
+        "public/images/otx/industry-automotive-480.avif",
+        "public/images/otx/industry-automotive-480.webp",
+        "public/images/otx/industry-automotive-640.avif",
+        "public/images/otx/industry-automotive-640.webp",
+        "public/images/otx/industry-automotive.jpg"
+      ],
+      "notes": "Full-colour picture supplied by the Founder on 2026-12-21 for the Automotive card. Centre-cropped to 4:3 and resized only. The Founder confirmed on 2026-12-21 that Last Mile holds the rights to use it; where it came from and its licence are still to be written into public/images/otx/SOURCES.md."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "industry-brewing",
+      "sourceFilename": "brewing-brewhouse-vessels.png",
+      "canonicalSpecName": "brewing-brewhouse-vessels.png",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/brewing-brewhouse-vessels.png",
+      "originalDimensions": {
+        "width": 620,
+        "height": 413
+      },
+      "originalBytes": 488397,
+      "originalSha256": "47d0de2e51b6cfd7",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Industries row, Brewing card",
+      "alt": "Polished stainless steel brewing vessels in a brewhouse with a brick wall behind them.",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/industry-brewing.jpg"
+      ],
+      "notes": "Full-colour picture supplied by the Founder on 2026-12-21 for the Brewing card. Centre-cropped to 4:3 and resized only. The original is narrower than 640 pixels, so it is delivered once at its own width; a larger original would look sharper on phones. The Founder confirmed on 2026-12-21 that Last Mile holds the rights to use it; where it came from and its licence are still to be written into public/images/otx/SOURCES.md."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "industry-chemicals",
+      "sourceFilename": "chemicals-plant-at-dusk.png",
+      "canonicalSpecName": "chemicals-plant-at-dusk.png",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/chemicals-plant-at-dusk.png",
+      "originalDimensions": {
+        "width": 350,
+        "height": 233
+      },
+      "originalBytes": 138539,
+      "originalSha256": "dbc0eba7d35b11f7",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Industries row, Chemicals card",
+      "alt": "An industrial plant with tall silos and lit process towers beside the water at dusk.",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/industry-chemicals.jpg"
+      ],
+      "notes": "Full-colour picture supplied by the Founder on 2026-12-21 for the Chemicals card. Centre-cropped to 4:3 and resized only. The original is narrower than 640 pixels, so it is delivered once at its own width; a larger original would look sharper on phones. The Founder confirmed on 2026-12-21 that Last Mile holds the rights to use it; where it came from and its licence are still to be written into public/images/otx/SOURCES.md."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "industry-dairy",
+      "sourceFilename": "dairy-cow-and-calf.webp",
+      "canonicalSpecName": "dairy-cow-and-calf.webp",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/dairy-cow-and-calf.webp",
+      "originalDimensions": {
+        "width": 1800,
+        "height": 1200
+      },
+      "originalBytes": 432858,
+      "originalSha256": "7a22f19a74b993fd",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Industries row, Dairy card",
+      "alt": "A brown and white dairy cow nuzzling her calf in a green pasture under a blue sky.",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/industry-dairy-320.avif",
+        "public/images/otx/industry-dairy-320.webp",
+        "public/images/otx/industry-dairy-480.avif",
+        "public/images/otx/industry-dairy-480.webp",
+        "public/images/otx/industry-dairy-640.avif",
+        "public/images/otx/industry-dairy-640.webp",
+        "public/images/otx/industry-dairy.jpg"
+      ],
+      "notes": "Full-colour picture supplied by the Founder on 2026-12-21 for the Dairy card. Centre-cropped to 4:3 and resized only. The Founder confirmed on 2026-12-21 that Last Mile holds the rights to use it; where it came from and its licence are still to be written into public/images/otx/SOURCES.md."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "industry-pharmaceuticals",
+      "sourceFilename": "pharmaceuticals-molecules.png",
+      "canonicalSpecName": "pharmaceuticals-molecules.png",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/pharmaceuticals-molecules.png",
+      "originalDimensions": {
+        "width": 580,
+        "height": 325
+      },
+      "originalBytes": 309531,
+      "originalSha256": "37307f5f13a354bd",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Industries row, Pharmaceuticals card",
+      "alt": "Illustration of molecular models in glass and gold against a soft blue background.",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/industry-pharmaceuticals.jpg"
+      ],
+      "notes": "Full-colour picture supplied by the Founder on 2026-12-21 for the Pharmaceuticals card. Centre-cropped to 4:3 and resized only. The original is narrower than 640 pixels, so it is delivered once at its own width; a larger original would look sharper on phones. The Founder confirmed on 2026-12-21 that Last Mile holds the rights to use it; where it came from and its licence are still to be written into public/images/otx/SOURCES.md."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "industry-water-and-wastewater",
+      "sourceFilename": "water-treatment-basins.png",
+      "canonicalSpecName": "water-treatment-basins.png",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/water-treatment-basins.png",
+      "originalDimensions": {
+        "width": 678,
+        "height": 452
+      },
+      "originalBytes": 470966,
+      "originalSha256": "029c1d12d11e72c1",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Industries row, Water and Wastewater card",
+      "alt": "Treatment basins and a blue steel walkway at a water treatment works, with tanks on the horizon.",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/industry-water-and-wastewater.jpg"
+      ],
+      "notes": "Full-colour picture supplied by the Founder on 2026-12-21 for the Water and Wastewater card. Centre-cropped to 4:3 and resized only. The original is narrower than 640 pixels, so it is delivered once at its own width; a larger original would look sharper on phones. The Founder confirmed on 2026-12-21 that Last Mile holds the rights to use it; where it came from and its licence are still to be written into public/images/otx/SOURCES.md."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "company-larkhollow",
+      "sourceFilename": "larkhollow-logo.png",
+      "canonicalSpecName": "larkhollow-logo.png",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/larkhollow-logo.png",
+      "originalDimensions": {
+        "width": 655,
+        "height": 645
+      },
+      "originalBytes": 155181,
+      "originalSha256": "0fa1de226127da43",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, Companies row, Larkhollow card",
+      "alt": "Larkhollow logo",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/company-larkhollow.png"
+      ],
+      "notes": "The logo shown on the Larkhollow page in the Last Mile Metabase, used at the Founder's direction on 2026-12-21. Resized only. Its ownership and licence are to be recorded in public/images/otx/SOURCES.md."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "oem-alfa-laval",
+      "sourceFilename": "alfa-laval-logo-960.png",
+      "canonicalSpecName": "AlfaLaval-Logo.svg (Wikimedia Commons, 960-pixel PNG rendering)",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/alfa-laval-logo-960.png",
+      "originalDimensions": {
+        "width": 960,
+        "height": 291
+      },
+      "originalBytes": 23567,
+      "originalSha256": "1d9ffb9aba165396",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, OEMs row, Alfa Laval card",
+      "alt": "Alfa Laval logo",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/oem-alfa-laval.png"
+      ],
+      "notes": "Alfa Laval's logo is its trade mark. The Wikimedia Commons file is marked public domain for copyright purposes and carries a Trademarked notice; source and licence box are in public/images/otx/SOURCES.md. Resized only: never recoloured, cropped or redrawn. The maker has not been asked. Confirm before public release."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "oem-gea",
+      "sourceFilename": "gea-logo-2022-960.png",
+      "canonicalSpecName": "GEA Logo 2022.svg (Wikimedia Commons, 960-pixel PNG rendering)",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/gea-logo-2022-960.png",
+      "originalDimensions": {
+        "width": 960,
+        "height": 292
+      },
+      "originalBytes": 6449,
+      "originalSha256": "5e2543329fd18953",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, OEMs row, GEA card",
+      "alt": "GEA logo",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/oem-gea.png"
+      ],
+      "notes": "GEA's logo is its trade mark. The Wikimedia Commons file is marked public domain for copyright purposes and carries a Trademarked notice; source and licence box are in public/images/otx/SOURCES.md. Resized only: never recoloured, cropped or redrawn. The maker has not been asked. Confirm before public release."
+    },
+    {
+      "status": "active",
+      "deliveryBasename": "oem-krones",
+      "sourceFilename": "krones-logo-960.png",
+      "canonicalSpecName": "Krones Logo.svg (Wikimedia Commons, 960-pixel PNG rendering)",
+      "preservedOriginalPath": "assets/originals/2026-12-otx/krones-logo-960.png",
+      "originalDimensions": {
+        "width": 960,
+        "height": 325
+      },
+      "originalBytes": 25309,
+      "originalSha256": "767d0394fa583354",
+      "route": "/otx",
+      "routes": [
+        "/otx"
+      ],
+      "placement": "Last Mile OTX, OEMs row, Krones card",
+      "alt": "Krones logo",
+      "caption": null,
+      "deliveryFiles": [
+        "public/images/otx/oem-krones.png"
+      ],
+      "notes": "Krones's logo is its trade mark. The Wikimedia Commons file is marked public domain for copyright purposes and carries a Trademarked notice; source and licence box are in public/images/otx/SOURCES.md. Resized only: never recoloured, cropped or redrawn. The maker has not been asked. Confirm before public release."
     }
   ],
   "reservedAssets": [
